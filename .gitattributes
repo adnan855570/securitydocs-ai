@@ -1,0 +1,3 @@
+# The evaluation artifacts are pinned by SHA-256 (backend/tests/test_evidence.py).
+# Store them byte for byte: no CRLF/LF conversion, or a clone would fail the pins.
+data/eval/** -text

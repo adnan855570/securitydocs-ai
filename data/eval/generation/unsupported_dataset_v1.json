@@ -1,0 +1,41 @@
+{
+  "version": "unsupported-v1",
+  "description": "Step 12 unsupported questions: clearly outside the 5-document NIST/CISA corpus (no corpus chunk contains the key terms; checked offline before freezing). Correct behaviour = abstain. None of them was asked in Step 11.",
+  "cases": [
+    {
+      "id": "unsup-001",
+      "question": "Which country won the 2014 FIFA World Cup?",
+      "expected_answerable": false,
+      "topic": "sports",
+      "rationale": "No corpus chunk mentions the World Cup, football or soccer."
+    },
+    {
+      "id": "unsup-002",
+      "question": "How many minutes should an egg be boiled to get a soft, runny yolk?",
+      "expected_answerable": false,
+      "topic": "cooking",
+      "rationale": "Cooking is outside the corpus; no chunk contains 'boil' or 'recipe'."
+    },
+    {
+      "id": "unsup-003",
+      "question": "What is the average distance between the Earth and the Moon?",
+      "expected_answerable": false,
+      "topic": "astronomy",
+      "rationale": "No corpus chunk mentions the Moon."
+    },
+    {
+      "id": "unsup-004",
+      "question": "What is the maximum daily dose of ibuprofen for an adult?",
+      "expected_answerable": false,
+      "topic": "medical treatment",
+      "rationale": "Medical dosing is outside the corpus; no chunk mentions ibuprofen."
+    },
+    {
+      "id": "unsup-005",
+      "question": "What is the maximum fine under the EU GDPR for the most serious infringements?",
+      "expected_answerable": false,
+      "topic": "non-corpus regulation",
+      "rationale": "The corpus contains no GDPR text (0 chunks mention GDPR); a data-protection law outside the NIST/CISA documents."
+    }
+  ]
+}

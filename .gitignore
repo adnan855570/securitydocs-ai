@@ -1,0 +1,65 @@
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+# Step 14: private keys/certificates must never be committed.
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- Local AI-tool state (logs/profiles of coding assistants; never source) ---
+.jolli/
+.claude/
+# Private working notes of the project owner: kept locally, not published (Step 15A.1).
+CLAUDE.md
+CLAUDE.local.md
+
+# --- Local source documents (often large/licensed; keep folder via .gitkeep) ---
+data/raw/*
+!data/raw/.gitkeep
+
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Test / coverage output ---
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini

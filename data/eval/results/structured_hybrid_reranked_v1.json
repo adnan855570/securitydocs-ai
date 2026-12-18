@@ -1,0 +1,3089 @@
+{
+  "timestamp": "2026-10-21T17:25:01.689052Z",
+  "retriever": "reranked / pinecone bge-reranker-v2-m3 over top-20 of hybrid / rrf k=60 depth=20 (dense pinecone + bm25) / structured-v1",
+  "embedding_model": "openai/text-embedding-3-small",
+  "pinecone_index": "securitydocs-rag",
+  "pinecone_namespace": "structured-v1",
+  "top_k": 10,
+  "dataset_version": "retrieval-structured-v1",
+  "question_count": 25,
+  "overall": {
+    "question_count": 25,
+    "recall_at_k": {
+      "1": 0.76,
+      "3": 0.88,
+      "5": 0.92,
+      "10": 0.96
+    },
+    "mrr": 0.8140000000000001
+  },
+  "per_category": {
+    "cross_section": {
+      "question_count": 2,
+      "recall_at_k": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 0.6666666666666666
+    },
+    "definition": {
+      "question_count": 4,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 1.0
+    },
+    "document_specific": {
+      "question_count": 2,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 1.0
+    },
+    "exact_identifier": {
+      "question_count": 5,
+      "recall_at_k": {
+        "1": 0.4,
+        "3": 0.4,
+        "5": 0.6,
+        "10": 0.8
+      },
+      "mrr": 0.47000000000000003
+    },
+    "list": {
+      "question_count": 6,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 1.0
+    },
+    "semantic": {
+      "question_count": 6,
+      "recall_at_k": {
+        "1": 0.6666666666666666,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "mrr": 0.7777777777777778
+    }
+  },
+  "questions": [
+    {
+      "id": "eval-001",
+      "question": "What are the six Functions of the NIST Cybersecurity Framework 2.0 Core?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p31-s1",
+        "nist-csf-2-0-p8-s1",
+        "nist-sp-800-61-r3-p13-s0",
+        "nist-sp-800-61-r3-p7-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-csf-2-0-p31-s1",
+          "score": 0.9987405,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF ",
+          "dense_rank": null,
+          "lexical_rank": 1,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-csf-2-0-p8-s1",
+          "score": 0.99808073,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nFig. 1. CSF Core structure\nThe CSF Core Functions — GOVERN, IDENTIFY, PROTECT, DETECT, R",
+          "dense_rank": 4,
+          "lexical_rank": 2,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-csf-2-0-p8-s2",
+          "score": 0.996503,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nestablishment of cybersecurity strategy and cybersecurity supply chain risk\nmanagement; ",
+          "dense_rank": 11,
+          "lexical_rank": 5,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-csf-2-0-p9-s0",
+          "score": 0.9955835,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nand practices that support cybersecurity risk management to inform efforts under all six",
+          "dense_rank": 1,
+          "lexical_rank": 6,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-csf-2-0-p10-s0",
+          "score": 0.9912209,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nand DETECT should all happen continuously, and actions that support RESPOND and RECOVER\n",
+          "dense_rank": 7,
+          "lexical_rank": 17,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-csf-2-0-p9-s1",
+          "score": 0.98498523,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\n• DETECT (DE) — Possible cybersecurity attacks and compromises are found and analyzed.\nD",
+          "dense_rank": 14,
+          "lexical_rank": null,
+          "hybrid_rank": 20
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-csf-2-0-p9-s3",
+          "score": 0.9757161,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nWhile many cybersecurity risk management activities focus on preventing negative events\n",
+          "dense_rank": 3,
+          "lexical_rank": 16,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-csf-2-0-p6-s0",
+          "score": 0.9750598,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 1 Cybersecurity Framework (CSF) Overview\nThis document is version 2.0 of the NIST Cybersecurity Framework (Framework or",
+          "dense_rank": 9,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-csf-2-0-p6-s3",
+          "score": 0.9588471,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 1 Cybersecurity Framework (CSF) Overview\n• Community Profiles and Organizational Profile Templates that help an organiz",
+          "dense_rank": 12,
+          "lexical_rank": 20,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-csf-2-0-p7-s1",
+          "score": 0.8789391,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 1 Cybersecurity Framework (CSF) Overview\nand outside of the United States.\nThe CSF should be used in conjunction with o",
+          "dense_rank": 13,
+          "lexical_rank": 15,
+          "hybrid_rank": 12
+        }
+      ]
+    },
+    {
+      "id": "eval-002",
+      "question": "What is the purpose of the GOVERN function in NIST CSF 2.0?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p21-s0",
+        "nist-csf-2-0-p8-s1",
+        "nist-sp-800-61-r3-p13-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-csf-2-0-p8-s1",
+          "score": 0.99828595,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nFig. 1. CSF Core structure\nThe CSF Core Functions — GOVERN, IDENTIFY, PROTECT, DETECT, R",
+          "dense_rank": 2,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-csf-2-0-p16-s0",
+          "score": 0.97482115,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 5.1 Improving Risk Management Communication\nshared through risk registers and progress reports. As part of ongoing asse",
+          "dense_rank": 12,
+          "lexical_rank": 14,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-csf-2-0-p8-s2",
+          "score": 0.9727791,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nestablishment of cybersecurity strategy and cybersecurity supply chain risk\nmanagement; ",
+          "dense_rank": 20,
+          "lexical_rank": 11,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-csf-2-0-p9-s2",
+          "score": 0.9649213,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nFigure 2 shows the CSF Functions as a wheel because all of the Functions relate to one a",
+          "dense_rank": 8,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-csf-2-0-p10-s0",
+          "score": 0.9646559,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nand DETECT should all happen continuously, and actions that support RESPOND and RECOVER\n",
+          "dense_rank": 15,
+          "lexical_rank": 4,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-csf-2-0-p21-s0",
+          "score": 0.9480585,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | GOVERN (GV)\nGOVERN (GV): The organization’s cybersecurity risk management strategy, expectations, and\npolicy are establ",
+          "dense_rank": 1,
+          "lexical_rank": 5,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-csf-2-0-p31-s1",
+          "score": 0.92944044,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF ",
+          "dense_rank": 13,
+          "lexical_rank": 2,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-csf-2-0-p5-s2",
+          "score": 0.8873999,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0\nchoose to automate some of their processes. The QSGs suggest initial ways to use the CSF and\ninvite the reader to explore",
+          "dense_rank": 11,
+          "lexical_rank": null,
+          "hybrid_rank": 19
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-csf-2-0-p9-s3",
+          "score": 0.8794577,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nWhile many cybersecurity risk management activities focus on preventing negative events\n",
+          "dense_rank": 9,
+          "lexical_rank": null,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-61-r3-p18-s1",
+          "score": 0.7916601,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3 CSF 2.0 Community Profile for Cyber Incident Risk Management\nCommunity Profile is split into two tables: Table 2 cov",
+          "dense_rank": null,
+          "lexical_rank": 10,
+          "hybrid_rank": 18
+        }
+      ]
+    },
+    {
+      "id": "eval-003",
+      "question": "What does the RECOVER function of the Cybersecurity Framework do?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p27-s5",
+        "nist-csf-2-0-p9-s1",
+        "nist-sp-800-61-r3-p13-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-csf-2-0-p9-s1",
+          "score": 0.98549646,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\n• DETECT (DE) — Possible cybersecurity attacks and compromises are found and analyzed.\nD",
+          "dense_rank": 4,
+          "lexical_rank": 2,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-csf-2-0-p10-s0",
+          "score": 0.9508692,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nand DETECT should all happen continuously, and actions that support RESPOND and RECOVER\n",
+          "dense_rank": 2,
+          "lexical_rank": 3,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-csf-2-0-p27-s5",
+          "score": 0.947381,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | RECOVER (RC)\nRECOVER (RC): Assets and operations affected by a cybersecurity incident are restored",
+          "dense_rank": 1,
+          "lexical_rank": 5,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-csf-2-0-p8-s1",
+          "score": 0.9272316,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nFig. 1. CSF Core structure\nThe CSF Core Functions — GOVERN, IDENTIFY, PROTECT, DETECT, R",
+          "dense_rank": 9,
+          "lexical_rank": 1,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-61-r3-p7-s0",
+          "score": 0.86488205,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\nsuch patent claims have been identified to ITL.\nNo representation is made or implied by ITL that licenses are not requir",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-csf-2-0-p9-s2",
+          "score": 0.8558512,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nFigure 2 shows the CSF Functions as a wheel because all of the Functions relate to one a",
+          "dense_rank": 10,
+          "lexical_rank": 8,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-csf-2-0-p27-s6",
+          "score": 0.84606963,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | RECOVER (RC) > Incident Recovery Plan Execution (RC.RP)\n• Incident Recovery Plan Execution (RC.RP): Restoration activit",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-csf-2-0-p28-s0",
+          "score": 0.7981868,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | RECOVER (RC) > Incident Recovery Communication (RC.CO)\n• Incident Recovery Communication (RC.CO): Restoration activitie",
+          "dense_rank": 5,
+          "lexical_rank": 14,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-csf-2-0-p9-s3",
+          "score": 0.7318259,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nWhile many cybersecurity risk management activities focus on preventing negative events\n",
+          "dense_rank": 6,
+          "lexical_rank": 20,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-61-r3-p13-s0",
+          "score": 0.67490816,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nwhich organize cybersecurity outcomes at their highest level:\n• Govern (GV): Th",
+          "dense_rank": 18,
+          "lexical_rank": 15,
+          "hybrid_rank": 8
+        }
+      ]
+    },
+    {
+      "id": "eval-004",
+      "question": "What are the four CSF Tiers?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p12-s2",
+        "nist-csf-2-0-p31-s2"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-csf-2-0-p31-s2",
+          "score": 0.99373454,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nCSF Subcategory\nA group of more specific outcomes of technical and management cybersecurity activit",
+          "dense_rank": 5,
+          "lexical_rank": 2,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-csf-2-0-p12-s2",
+          "score": 0.9882676,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 3.2 CSF Tiers\nAn organization can choose to use the Tiers to inform its Current and Target Profiles. Tiers\ncharacterize",
+          "dense_rank": 3,
+          "lexical_rank": 7,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-csf-2-0-p29-s0",
+          "score": 0.9467938,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix B CSF Tiers\nTable 2 contains a notional illustration of the CSF Tiers discussed in Sec. 3. The Tiers\ncharacter",
+          "dense_rank": 1,
+          "lexical_rank": 4,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-csf-2-0-p30-s0",
+          "score": 0.71102977,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix B CSF Tiers\ncybersecurity risks associated with its suppliers and the\nproducts and services it acquires and us",
+          "dense_rank": 6,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-csf-2-0-p29-s2",
+          "score": 0.69832945,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix B CSF Tiers\nThere is an awareness of cybersecurity risks at the\norganizational level, but an organization-wide",
+          "dense_rank": 10,
+          "lexical_rank": 19,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-csf-2-0-p31-s1",
+          "score": 0.5851011,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF ",
+          "dense_rank": 18,
+          "lexical_rank": 15,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-csf-2-0-p29-s1",
+          "score": 0.52597755,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix B CSF Tiers\nThere is limited awareness of cybersecurity risks at the\norganizational level.\nThe organization im",
+          "dense_rank": 12,
+          "lexical_rank": 14,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-csf-2-0-p13-s0",
+          "score": 0.5252471,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 3.2 CSF Tiers\nFig. 4. CSF Tiers for cybersecurity risk governance and management\nTiers should complement an organizatio",
+          "dense_rank": 4,
+          "lexical_rank": 5,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-csf-2-0-p6-s3",
+          "score": 0.43524128,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 1 Cybersecurity Framework (CSF) Overview\n• Community Profiles and Organizational Profile Templates that help an organiz",
+          "dense_rank": 20,
+          "lexical_rank": 12,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-csf-2-0-p30-s2",
+          "score": 0.286269,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix B CSF Tiers\nbased on previous and current cybersecurity activities,\nincluding lessons learned and predictive i",
+          "dense_rank": 7,
+          "lexical_rank": 13,
+          "hybrid_rank": 8
+        }
+      ]
+    },
+    {
+      "id": "eval-005",
+      "question": "What is a CSF Organizational Profile?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p11-s1",
+        "nist-csf-2-0-p31-s1",
+        "nist-csf-2-0-p6-s0",
+        "nist-csf-2-0-p6-s1"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-csf-2-0-p11-s1",
+          "score": 0.99958104,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 3.1 CSF Profiles\nA CSF Organizational Profile describes an organization’s current and/or target cybersecurity\nposture i",
+          "dense_rank": 1,
+          "lexical_rank": 3,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-csf-2-0-p6-s1",
+          "score": 0.996503,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 1 Cybersecurity Framework (CSF) Overview\nmission considerations.\n• CSF Organizational Profiles, which are a mechanism f",
+          "dense_rank": 9,
+          "lexical_rank": 15,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-csf-2-0-p11-s3",
+          "score": 0.9801673,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 3.1 CSF Profiles\nA Community Profile is a baseline of CSF outcomes that is created and published to address\nshared inte",
+          "dense_rank": 3,
+          "lexical_rank": 8,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-csf-2-0-p31-s1",
+          "score": 0.9744834,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF ",
+          "dense_rank": 16,
+          "lexical_rank": 6,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-csf-2-0-p6-s3",
+          "score": 0.9712385,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 1 Cybersecurity Framework (CSF) Overview\n• Community Profiles and Organizational Profile Templates that help an organiz",
+          "dense_rank": 10,
+          "lexical_rank": 18,
+          "hybrid_rank": 13
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-csf-2-0-p31-s2",
+          "score": 0.96253246,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nCSF Subcategory\nA group of more specific outcomes of technical and management cybersecurity activit",
+          "dense_rank": 19,
+          "lexical_rank": 11,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-csf-2-0-p31-s0",
+          "score": 0.9587699,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nCSF Category\nA group of related cybersecurity outcomes that collectively comprise a CSF Function.\nC",
+          "dense_rank": 7,
+          "lexical_rank": 1,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-csf-2-0-p11-s4",
+          "score": 0.95379424,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 3.1 CSF Profiles\nFig. 3. Steps for creating and using a CSF Organizational Profile\n1. Scope the Organizational Profile.",
+          "dense_rank": 2,
+          "lexical_rank": 7,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-csf-2-0-p15-s3",
+          "score": 0.94509614,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 5.1 Improving Risk Management Communication\nFig. 5. Using the CSF to improve risk management communication\nPreparing to",
+          "dense_rank": 8,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-csf-2-0-p12-s0",
+          "score": 0.91715443,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 3.1 CSF Profiles\nrequirements and standards followed by the organization, practices and tools (e.g.,\nprocedures and saf",
+          "dense_rank": 4,
+          "lexical_rank": 2,
+          "hybrid_rank": 2
+        }
+      ]
+    },
+    {
+      "id": "eval-006",
+      "question": "What does the CSF category GV.SC cover?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p22-s3"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-csf-2-0-p22-s3",
+          "score": 0.95846003,
+          "is_relevant": true,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | GOVERN (GV) > Cybersecurity Supply Chain Risk Management (GV.SC)\n• Cybersecurity Supply Chain Risk Management (GV.SC): ",
+          "dense_rank": 1,
+          "lexical_rank": 2,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-csf-2-0-p18-s3",
+          "score": 0.9546474,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 5.2 Improving Integration with Other Risk Management Programs\nsystematic process for managing exposure to cybersecurity",
+          "dense_rank": 11,
+          "lexical_rank": 4,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-csf-2-0-p23-s0",
+          "score": 0.92827886,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | GOVERN (GV) > Cybersecurity Supply Chain Risk Management (GV.SC)\nresponse, and recovery activities\no GV.SC-09: Supply c",
+          "dense_rank": 4,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-csf-2-0-p22-s4",
+          "score": 0.91383046,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | GOVERN (GV) > Cybersecurity Supply Chain Risk Management (GV.SC)\no GV.SC-04: Suppliers are known and prioritized by cri",
+          "dense_rank": 6,
+          "lexical_rank": 5,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-csf-2-0-p20-s1",
+          "score": 0.7089184,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix A CSF Core\nThe CSF Core, Informative References, and Implementation Examples are available on the CSF\n2.0 webs",
+          "dense_rank": 5,
+          "lexical_rank": 1,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-61-r3-p22-s1",
+          "score": 0.45953086,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nGV.SC\n(Cybersecurity\nSupply Chain Risk\nManagement)\nCyber supply chain risk\nmanagem",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-61-r3-p22-s0",
+          "score": 0.3190153,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nGV.OV-01\nCybersecurity risk management\nstrategy outcomes are reviewed\nto inform an",
+          "dense_rank": null,
+          "lexical_rank": 7,
+          "hybrid_rank": 18
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-csf-2-0-p8-s1",
+          "score": 0.2856708,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | 2 Introduction to the CSF Core\nFig. 1. CSF Core structure\nThe CSF Core Functions — GOVERN, IDENTIFY, PROTECT, DETECT, R",
+          "dense_rank": 19,
+          "lexical_rank": 9,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-csf-2-0-p21-s0",
+          "score": 0.21783626,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | GOVERN (GV)\nGOVERN (GV): The organization’s cybersecurity risk management strategy, expectations, and\npolicy are establ",
+          "dense_rank": 10,
+          "lexical_rank": 12,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-csf-2-0-p31-s0",
+          "score": 0.20561503,
+          "is_relevant": false,
+          "text_preview": "NIST Cybersecurity Framework (CSF) 2.0 | Appendix C Glossary\nCSF Category\nA group of related cybersecurity outcomes that collectively comprise a CSF Function.\nC",
+          "dense_rank": 3,
+          "lexical_rank": 11,
+          "hybrid_rank": 6
+        }
+      ]
+    },
+    {
+      "id": "eval-007",
+      "question": "What is AC-2 Account Management?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p46-s0",
+        "nist-sp-800-53-r5-p46-s1"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 10,
+      "reciprocal_rank": 0.1,
+      "hit_at_k": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-53-r5-p47-s3",
+          "score": 0.93071055,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2(1) ACCOUNT MANAGEMENT | AUTOMATED SYSTEM ACCOUNT MANAGEMENT\nSupport the management of system accounts",
+          "dense_rank": 5,
+          "lexical_rank": 13,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p47-s4",
+          "score": 0.9300781,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2(2) ACCOUNT MANAGEMENT | AUTOMATED TEMPORARY AND EMERGENCY ACCOUNT MANAGEMENT\nAutomatically [Selection",
+          "dense_rank": 10,
+          "lexical_rank": 15,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p48-s0",
+          "score": 0.90105337,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2(4) ACCOUNT MANAGEMENT | AUTOMATED AUDIT ACTIONS\nAutomatically audit account creation, modification, e",
+          "dense_rank": 4,
+          "lexical_rank": 14,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-53-r5-p456-s0",
+          "score": 0.86385167,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix C CONTROL SUMMARIES\nAC-2(1)\nAUTOMATED SYSTEM ACCOUNT MANAGEMENT\nO\n\nAC-2(2)\nAUTOMATED TEMPORARY AN",
+          "dense_rank": 11,
+          "lexical_rank": 19,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-53-r5-p48-s4",
+          "score": 0.8482194,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2(7) ACCOUNT MANAGEMENT | PRIVILEGED USER ACCOUNTS\n(a) Establish and administer privileged user account",
+          "dense_rank": 14,
+          "lexical_rank": null,
+          "hybrid_rank": 20
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-53-r5-p49-s1",
+          "score": 0.8080672,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2(8) ACCOUNT MANAGEMENT | DYNAMIC ACCOUNT MANAGEMENT\nCreate, activate, manage, and deactivate [Assignme",
+          "dense_rank": 2,
+          "lexical_rank": null,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-53-r5-p50-s0",
+          "score": 0.7876047,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2(12) ACCOUNT MANAGEMENT | ACCOUNT MONITORING FOR ATYPICAL USAGE\nusage in their privacy impact assessme",
+          "dense_rank": 9,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-53-r5-p163-s3",
+          "score": 0.7599387,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-4 IDENTIFIER MANAGEMENT\nidentifiers is not applicable to shared system accounts. Typically, individual ",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p63-s1",
+          "score": 0.70089483,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-5 SEPARATION OF DUTIES\nBecause separation of duty violations can span systems and application domains, ",
+          "dense_rank": 17,
+          "lexical_rank": 1,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p46-s0",
+          "score": 0.65423226,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-2 ACCOUNT MANAGEMENT\nControl:\na. Define and document the types of accounts allowed and specifically pro",
+          "dense_rank": 3,
+          "lexical_rank": 8,
+          "hybrid_rank": 1
+        }
+      ]
+    },
+    {
+      "id": "eval-008",
+      "question": "What does control IR-4 Incident Handling require?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p179-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 4,
+      "reciprocal_rank": 0.25,
+      "hit_at_k": {
+        "1": false,
+        "3": false,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-53-r5-p181-s0",
+          "score": 0.9870297,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4(7) INCIDENT HANDLING | INSIDER THREATS — INTRA-ORGANIZATION COORDINATION\nCoordinate an incident handl",
+          "dense_rank": 15,
+          "lexical_rank": 11,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p180-s2",
+          "score": 0.9598375,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4(3) INCIDENT HANDLING | CONTINUITY OF OPERATIONS\nemploying deceptive measures, alternate information f",
+          "dense_rank": 12,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p180-s5",
+          "score": 0.95150405,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4(6) INCIDENT HANDLING | INSIDER THREATS\nImplement an incident handling capability for incidents involv",
+          "dense_rank": 10,
+          "lexical_rank": 13,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-53-r5-p179-s0",
+          "score": 0.93033177,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4 INCIDENT HANDLING\nControl:\na. Implement an incident handling capability for incidents that is consist",
+          "dense_rank": 2,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-53-r5-p180-s3",
+          "score": 0.9235924,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4(4) INCIDENT HANDLING | INFORMATION CORRELATION\nCorrelate incident information and individual incident",
+          "dense_rank": 13,
+          "lexical_rank": null,
+          "hybrid_rank": 18
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-53-r5-p179-s4",
+          "score": 0.9187722,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4(1) INCIDENT HANDLING | AUTOMATED INCIDENT HANDLING PROCESSES\nSupport the incident handling process us",
+          "dense_rank": 3,
+          "lexical_rank": 12,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-53-r5-p183-s2",
+          "score": 0.90414387,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-5 INCIDENT MONITORING\nControl:  Track and document incidents.\nDiscussion:  Documenting incidents includ",
+          "dense_rank": 6,
+          "lexical_rank": 2,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-53-r5-p179-s3",
+          "score": 0.8620035,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4 INCIDENT HANDLING\ninformation or an authorized user accesses or potentially accesses such information",
+          "dense_rank": 7,
+          "lexical_rank": 4,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p181-s5",
+          "score": 0.84556025,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-4(11) INCIDENT HANDLING | INTEGRATED INCIDENT RESPONSE TEAM\nEstablish and maintain an integrated incide",
+          "dense_rank": 9,
+          "lexical_rank": 20,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p184-s0",
+          "score": 0.7981868,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IR-6 INCIDENT REPORTING\nControl:\na. Require personnel to report suspected incidents to the organizational ",
+          "dense_rank": 11,
+          "lexical_rank": 7,
+          "hybrid_rank": 8
+        }
+      ]
+    },
+    {
+      "id": "eval-009",
+      "question": "What does IA-2 Identification and Authentication (Organizational Users) require?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p159-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-53-r5-p159-s0",
+          "score": 0.9985335,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2 IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS)\nControl:  Uniquely identify and authenticate",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p159-s1",
+          "score": 0.9953904,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2 IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS)\nexecute on behalf of groups and roles, organ",
+          "dense_rank": 3,
+          "lexical_rank": 2,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p170-s5",
+          "score": 0.9893885,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-8 IDENTIFICATION AND AUTHENTICATION (NON-ORGANIZATIONAL USERS)\nControl:  Uniquely identify and authenti",
+          "dense_rank": 2,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-53-r5-p159-s2",
+          "score": 0.9763105,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2 IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS)\norganizational systems by users (or processe",
+          "dense_rank": 5,
+          "lexical_rank": 4,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-53-r5-p160-s3",
+          "score": 0.97608364,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(5) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | INDIVIDUAL AUTHENTICATION WITH GROUP AU",
+          "dense_rank": 6,
+          "lexical_rank": 6,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-53-r5-p161-s1",
+          "score": 0.97161794,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(10) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | SINGLE SIGN-ON\nProvide a single sign-o",
+          "dense_rank": 13,
+          "lexical_rank": 19,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-53-r5-p160-s0",
+          "score": 0.96073127,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(2) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | MULTI-FACTOR AUTHENTICATION TO NON-PRIV",
+          "dense_rank": 10,
+          "lexical_rank": null,
+          "hybrid_rank": 18
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-53-r5-p160-s1",
+          "score": 0.95695716,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(2) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | MULTI-FACTOR AUTHENTICATION TO NON-PRIV",
+          "dense_rank": 4,
+          "lexical_rank": 18,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p159-s4",
+          "score": 0.9512329,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(1) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | MULTI-FACTOR AUTHENTICATION TO PRIVILEG",
+          "dense_rank": 8,
+          "lexical_rank": null,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p159-s3",
+          "score": 0.947381,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(1) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | MULTI-FACTOR AUTHENTICATION TO PRIVILEG",
+          "dense_rank": 12,
+          "lexical_rank": 20,
+          "hybrid_rank": 11
+        }
+      ]
+    },
+    {
+      "id": "eval-010",
+      "question": "What does control enhancement IA-2(1) require?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p159-s3"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "hit_at_k": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "10": false
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-53-r5-p467-s0",
+          "score": 0.8050198,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix C CONTROL SUMMARIES\nCP-10(5)\nFAILOVER CAPABILITY\nW: Incorporated into SI-13.\nCP-10(6)\nCOMPONENT P",
+          "dense_rank": 19,
+          "lexical_rank": 1,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p468-s2",
+          "score": 0.6686639,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix C CONTROL SUMMARIES\nIA-5(6)\nPROTECTION OF AUTHENTICATORS\nO\n\nIA-5(7)\nNO EMBEDDED UNENCRYPTED STATI",
+          "dense_rank": 14,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p21-s1",
+          "score": 0.64097303,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls\nEditorial\nControl IA-1a.1.: Change “organization-level; mission/business\nprocess-level; system-level” to “Or",
+          "dense_rank": 8,
+          "lexical_rank": 2,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-53-r5-p469-s1",
+          "score": 0.42274293,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix C CONTROL SUMMARIES\nIA-12(1)\nSUPERVISOR AUTHORIZATION\nO\n\nIA-12(2)\nIDENTITY EVIDENCE\nO\n\nIA-12(3)\nI",
+          "dense_rank": 7,
+          "lexical_rank": null,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-53-r5-p455-s2",
+          "score": 0.30054024,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix C CONTROL SUMMARIES\nto their base controls. Control enhancements either add functionality or spec",
+          "dense_rank": null,
+          "lexical_rank": 7,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-53-r5-p37-s2",
+          "score": 0.099996306,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AU-4 AUDIT STORAGE CAPACITY\naugment a base control. The control enhancements are numbered sequentially wit",
+          "dense_rank": 1,
+          "lexical_rank": 5,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-53-r5-p455-s1",
+          "score": 0.037326887,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix C CONTROL SUMMARIES\nan individual through nontechnical means) is indicated by an “O” in the imple",
+          "dense_rank": null,
+          "lexical_rank": 9,
+          "hybrid_rank": 18
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-53-r5-p37-s0",
+          "score": 0.033907957,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AU-4 AUDIT STORAGE CAPACITY\nControl enhancements may also include a separate discussion section when the d",
+          "dense_rank": 5,
+          "lexical_rank": 16,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p37-s1",
+          "score": 0.03085051,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AU-4 AUDIT STORAGE CAPACITY\nthe related control is only associated with the specific control enhancement).",
+          "dense_rank": 6,
+          "lexical_rank": null,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p23-s0",
+          "score": 0.024940254,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls\nControl Enhancement PT-2(1): Change “permissible” to\n“authorized”\n230\n12-10-2020\nEditorial\nControl PT-2 Refe",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 10
+        }
+      ]
+    },
+    {
+      "id": "eval-011",
+      "question": "What should a system do after a user enters the wrong password too many times in a row?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p66-s0"
+      ],
+      "needs_review": true,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-53-r5-p66-s1",
+          "score": 0.10743748,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-7 UNSUCCESSFUL LOGON ATTEMPTS\nmaximum number of attempts is exceeded applies regardless of whether the ",
+          "dense_rank": 1,
+          "lexical_rank": null,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p66-s2",
+          "score": 0.06596494,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-7 UNSUCCESSFUL LOGON ATTEMPTS\nnumber of allowed consecutive invalid logon attempts is exceeded include ",
+          "dense_rank": 2,
+          "lexical_rank": null,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p66-s0",
+          "score": 0.034036152,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-7 UNSUCCESSFUL LOGON ATTEMPTS\nControl:\na. Enforce a limit of [Assignment: organization-defined number] ",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p44-s0",
+          "score": 0.03179867,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.3.3 Injection Attack Detection\nThe biometric system SHALL allow no more than five consecutiv",
+          "dense_rank": 4,
+          "lexical_rank": null,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-63b-4-p27-s0",
+          "score": 0.015906392,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\n[Managers].\nTo help the claimant successfully enter a password, the v",
+          "dense_rank": 8,
+          "lexical_rank": 5,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p100-s3",
+          "score": 0.014117893,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nOnline password-guessing attacks are a similar threat to centra",
+          "dense_rank": 9,
+          "lexical_rank": null,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-53-r5-p67-s1",
+          "score": 0.01302049,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-7(4) UNSUCCESSFUL LOGON ATTEMPTS | USE OF ALTERNATE AUTHENTICATION FACTOR\n(a) Allow the use of [Assignm",
+          "dense_rank": 5,
+          "lexical_rank": null,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p80-s3",
+          "score": 0.0123361,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.1 Common Usability Considerations for Authenticators\noutcomes. Therefore, organizations shou",
+          "dense_rank": null,
+          "lexical_rank": 2,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-63b-4-p26-s2",
+          "score": 0.012288597,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\nblocklist as it discourages trivial modifications of listed weak pass",
+          "dense_rank": 11,
+          "lexical_rank": null,
+          "hybrid_rank": 19
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-63b-4-p99-s0",
+          "score": 0.0069306716,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nOffline attacks are possible when the attacker obtains one or m",
+          "dense_rank": null,
+          "lexical_rank": 9,
+          "hybrid_rank": 17
+        }
+      ]
+    },
+    {
+      "id": "eval-012",
+      "question": "Which principle says users and processes should only get the access needed for their assigned tasks?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p289-s4",
+        "nist-sp-800-53-r5-p314-s3",
+        "nist-sp-800-53-r5-p63-s2"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-53-r5-p63-s2",
+          "score": 0.9845754,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-6 LEAST PRIVILEGE\nControl:  Employ the principle of least privilege, allowing only authorized accesses ",
+          "dense_rank": 6,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p297-s5",
+          "score": 0.3351332,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-8(33) SECURITY AND PRIVACY ENGINEERING PRINCIPLES | MINIMIZATION\nImplement the privacy principle of min",
+          "dense_rank": null,
+          "lexical_rank": 2,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p286-s3",
+          "score": 0.24544658,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-8(6) SECURITY AND PRIVACY ENGINEERING PRINCIPLES | MINIMIZED SHARING\nImplement the security design prin",
+          "dense_rank": 2,
+          "lexical_rank": null,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-53-r5-p290-s0",
+          "score": 0.09252366,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-8(15) SECURITY AND PRIVACY ENGINEERING PRINCIPLES | PREDICATE PERMISSION\nImplement the security design ",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-53-r5-p289-s4",
+          "score": 0.0751764,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-8(14) SECURITY AND PRIVACY ENGINEERING PRINCIPLES | LEAST PRIVILEGE\nImplement the security design princ",
+          "dense_rank": 1,
+          "lexical_rank": 17,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-53-r5-p314-s3",
+          "score": 0.05165378,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-17(7) DEVELOPER SECURITY AND PRIVACY ARCHITECTURE AND DESIGN | STRUCTURE FOR LEAST PRIVILEGE\nRequire th",
+          "dense_rank": 5,
+          "lexical_rank": null,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-53-r5-p52-s4",
+          "score": 0.045352582,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | AC-3(7) ACCESS ENFORCEMENT | ROLE-BASED ACCESS CONTROL\nEnforce a role-based access control policy over def",
+          "dense_rank": null,
+          "lexical_rank": 3,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-53-r5-p285-s1",
+          "score": 0.041462272,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-8(2) SECURITY AND PRIVACY ENGINEERING PRINCIPLES | LEAST COMMON MECHANISM\nImplement the security design",
+          "dense_rank": 10,
+          "lexical_rank": null,
+          "hybrid_rank": 18
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p286-s1",
+          "score": 0.038683496,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | SA-8(5) SECURITY AND PRIVACY ENGINEERING PRINCIPLES | EFFICIENTLY MEDIATED ACCESS\nImplement the security d",
+          "dense_rank": 4,
+          "lexical_rank": null,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p449-s2",
+          "score": 0.031026179,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | Appendix A GLOSSARY\npolicy. This mechanism can only be activated by the user or the\nsecurity functions of ",
+          "dense_rank": null,
+          "lexical_rank": 4,
+          "hybrid_rank": 8
+        }
+      ]
+    },
+    {
+      "id": "eval-013",
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p12-s4",
+        "nist-sp-800-63b-4-p13-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-63b-4-p13-s0",
+          "score": 0.99664956,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 1 Introduction\nmulti-factor authentication options. Successful authentication requires the claim",
+          "dense_rank": 9,
+          "lexical_rank": null,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-63b-4-p6-s1",
+          "score": 0.9853279,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management\npatent infringement in the use of this publication.\nPreface\nThis publication and its companion vol",
+          "dense_rank": 6,
+          "lexical_rank": 2,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-63b-4-p17-s0",
+          "score": 0.92643696,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 2.2 Authentication Assurance Level 2\nAAL2 provides high confidence that the claimant controls on",
+          "dense_rank": 7,
+          "lexical_rank": null,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p5-s0",
+          "score": 0.9064877,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management\nbe used locally by the system performing the authentication or asserted elsewhere in a\nfederated i",
+          "dense_rank": 2,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-63b-4-p15-s0",
+          "score": 0.8578872,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 2 Authentication Assurance Levels\nThis section is normative.\nTo satisfy the requirements of a gi",
+          "dense_rank": 5,
+          "lexical_rank": 12,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p15-s1",
+          "score": 0.8213309,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 2 Authentication Assurance Levels\nPersonal information collected during and after identity proof",
+          "dense_rank": 1,
+          "lexical_rank": 14,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-63b-4-p15-s3",
+          "score": 0.82118756,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 2 Authentication Assurance Levels\nvalidated by the Cryptography Module Validation Program [CMVP]",
+          "dense_rank": 3,
+          "lexical_rank": 3,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p12-s2",
+          "score": 0.7897206,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 1 Introduction\nadditional attributes to the RP.\nThis guideline provides recommendations on types",
+          "dense_rank": null,
+          "lexical_rank": 7,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p171-s2",
+          "score": 0.7690802,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-8(2) IDENTIFICATION AND AUTHENTICATION (NON-ORGANIZATIONAL USERS) | ACCEPTANCE OF EXTERNAL AUTHENTICATO",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-63b-4-p114-s1",
+          "score": 0.64768684,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix D Glossary\nby the recipient is verified by the initiator. Unless otherwise specified, a",
+          "dense_rank": 20,
+          "lexical_rank": 4,
+          "hybrid_rank": 7
+        }
+      ]
+    },
+    {
+      "id": "eval-014",
+      "question": "According to SP 800-63B-4, what is the minimum length for a password used as a single authentication factor?",
+      "category": "document_specific",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p25-s1"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-63b-4-p25-s1",
+          "score": 0.9984452,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\nThe following requirements apply to passwords.\n1. Verifiers and CSPs ",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-63b-4-p38-s3",
+          "score": 0.98076576,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.6.2 Single-Factor Cryptographic Verifiers\nThe authentication key and its algorithm SHALL pro",
+          "dense_rank": 13,
+          "lexical_rank": 6,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-63b-4-p34-s4",
+          "score": 0.9656413,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.4.1 Single-Factor OTP Authenticators\nSingle-factor OTP authenticators and verifiers contain ",
+          "dense_rank": null,
+          "lexical_rank": 5,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.95506835,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.1 Passwords\n– Clearly communicate password requirements, as specified in Sec. 3.1.1.\n– All",
+          "dense_rank": 2,
+          "lexical_rank": null,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-63b-4-p49-s2",
+          "score": 0.9353465,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.10 Activation Secrets\nA password used locally as an activation factor for a multi-factor aut",
+          "dense_rank": null,
+          "lexical_rank": 12,
+          "hybrid_rank": 20
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p36-s1",
+          "score": 0.82204634,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.5.1 Multi-Factor OTP Authenticators\nMulti-factor OTP authenticators operate similarly to sin",
+          "dense_rank": null,
+          "lexical_rank": 7,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-63b-4-p27-s2",
+          "score": 0.74816835,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\nattacker who has obtained a hashed password file, thereby making the ",
+          "dense_rank": 18,
+          "lexical_rank": 8,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p98-s1",
+          "score": 0.44420308,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nconstructed using a mix of character types (e.g., at least one ",
+          "dense_rank": 8,
+          "lexical_rank": null,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-63b-4-p128-s0",
+          "score": 0.42059958,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix E Change Log\nThis appendix is informative.\nThis appendix provides an overview of the ch",
+          "dense_rank": null,
+          "lexical_rank": 11,
+          "hybrid_rank": 19
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p166-s1",
+          "score": 0.35064372,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-5(1) AUTHENTICATOR MANAGEMENT | PASSWORD-BASED AUTHENTICATION\nprintable characters;\n(g) Employ automate",
+          "dense_rank": 14,
+          "lexical_rank": 2,
+          "hybrid_rank": 4
+        }
+      ]
+    },
+    {
+      "id": "eval-015",
+      "question": "Should organizations force users to change their passwords periodically?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p25-s2"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-63b-4-p25-s2",
+          "score": 0.82233185,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\nevaluating password length.\n5. Verifiers and CSPs SHALL NOT impose ot",
+          "dense_rank": 17,
+          "lexical_rank": 1,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p173-s2",
+          "score": 0.7210562,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-11 RE-AUTHENTICATION\nControl:  Require users to re-authenticate when [Assignment: organization-defined\n",
+          "dense_rank": 10,
+          "lexical_rank": 6,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.69688743,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.1 Passwords\n– Clearly communicate password requirements, as specified in Sec. 3.1.1.\n– All",
+          "dense_rank": 2,
+          "lexical_rank": 4,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-53-r5-p166-s1",
+          "score": 0.11777492,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-5(1) AUTHENTICATOR MANAGEMENT | PASSWORD-BASED AUTHENTICATION\nprintable characters;\n(g) Employ automate",
+          "dense_rank": 11,
+          "lexical_rank": null,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-53-r5-p166-s0",
+          "score": 0.09534947,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-5(1) AUTHENTICATOR MANAGEMENT | PASSWORD-BASED AUTHENTICATION\nFor password-based authentication:\n(a) Ma",
+          "dense_rank": 1,
+          "lexical_rank": null,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p83-s0",
+          "score": 0.064653486,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.1 Passwords\nTypical Usage\nUsers often manually input the password (sometimes referred to a",
+          "dense_rank": 15,
+          "lexical_rank": 8,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-63b-4-p99-s0",
+          "score": 0.058024745,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nOffline attacks are possible when the attacker obtains one or m",
+          "dense_rank": 9,
+          "lexical_rank": 7,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p101-s0",
+          "score": 0.043936532,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nA.5.\nSummary\nLength and complexity requirements beyond those re",
+          "dense_rank": 6,
+          "lexical_rank": 5,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-63b-4-p83-s1",
+          "score": 0.02665774,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.1 Passwords\n– The likelihood of a recall failure increases if there are more items for use",
+          "dense_rank": 3,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-53-r5-p170-s0",
+          "score": 0.024376597,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-5(18) AUTHENTICATOR MANAGEMENT | PASSWORD MANAGERS\n(a) Employ [Assignment: organization-defined passwor",
+          "dense_rank": 5,
+          "lexical_rank": null,
+          "hybrid_rank": 12
+        }
+      ]
+    },
+    {
+      "id": "eval-016",
+      "question": "Should new passwords be checked against a list of commonly used or compromised passwords?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p26-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-63b-4-p26-s0",
+          "score": 0.9762654,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\naffect their ability to authenticate successfully.\nWhen processing a ",
+          "dense_rank": 1,
+          "lexical_rank": 3,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-53-r5-p166-s0",
+          "score": 0.9608783,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-5(1) AUTHENTICATOR MANAGEMENT | PASSWORD-BASED AUTHENTICATION\nFor password-based authentication:\n(a) Ma",
+          "dense_rank": 3,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-53-r5-p166-s2",
+          "score": 0.90000373,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-5(1) AUTHENTICATOR MANAGEMENT | PASSWORD-BASED AUTHENTICATION\ncertain circumstances and can enforce thi",
+          "dense_rank": 8,
+          "lexical_rank": 2,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p25-s0",
+          "score": 0.8736466,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.1 Password Authenticators\nPasswords SHALL either be chosen by the subscriber or assigned r",
+          "dense_rank": 16,
+          "lexical_rank": 5,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-63b-4-p99-s3",
+          "score": 0.80882335,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nmay introduce usability issues (e.g., the undetected use of two",
+          "dense_rank": 2,
+          "lexical_rank": 4,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.13330235,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.1 Passwords\n– Clearly communicate password requirements, as specified in Sec. 3.1.1.\n– All",
+          "dense_rank": 15,
+          "lexical_rank": 19,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-63b-4-p99-s4",
+          "score": 0.12357699,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix A Strength of Passwords\nthe service itself) that users are likely to choose. Since a mi",
+          "dense_rank": 4,
+          "lexical_rank": 17,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p83-s0",
+          "score": 0.09401018,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.1 Passwords\nTypical Usage\nUsers often manually input the password (sometimes referred to a",
+          "dense_rank": null,
+          "lexical_rank": 9,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-63b-4-p26-s1",
+          "score": 0.0689125,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\nselect a different secret and SHALL provide the reason for rejection.",
+          "dense_rank": 20,
+          "lexical_rank": 8,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-63b-4-p27-s3",
+          "score": 0.03234433,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.1.2 Password Verifiers\namong stored hashes (i.e., to prevent multiple subscriber accounts fr",
+          "dense_rank": null,
+          "lexical_rank": 12,
+          "hybrid_rank": 19
+        }
+      ]
+    },
+    {
+      "id": "eval-017",
+      "question": "What is phishing resistance in authentication?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p46-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-63b-4-p46-s0",
+          "score": 0.999566,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.5 Phishing Resistance\nPhishing attacks, previously referred to in SP 800-63B as “verifier im",
+          "dense_rank": 1,
+          "lexical_rank": 3,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-63b-4-p46-s4",
+          "score": 0.9698426,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.5.1 Channel Binding\nAn example of a phishing-resistant authentication protocol that uses cha",
+          "dense_rank": 6,
+          "lexical_rank": 5,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-63b-4-p46-s2",
+          "score": 0.96210754,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.5 Phishing Resistance\nthe manual entry does not bind the authenticator output to the specifi",
+          "dense_rank": 3,
+          "lexical_rank": 1,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p18-s2",
+          "score": 0.9492005,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 2.2.2 Authenticator and Verifier Requirements\nspecified.\nVerifiers SHALL offer at least one phis",
+          "dense_rank": 5,
+          "lexical_rank": 15,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-63b-4-p122-s0",
+          "score": 0.9313377,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix D Glossary\nwebsite, typically a fraudulent verifier/RP in the context of authentication",
+          "dense_rank": 9,
+          "lexical_rank": 7,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p46-s1",
+          "score": 0.92892635,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.5 Phishing Resistance\nrelevant. For example, regardless of whether the claimant was directed",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-63b-4-p47-s1",
+          "score": 0.92775697,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.5.2 Verifier Name Binding\nwith the verifier identifier, or using similar cryptographically s",
+          "dense_rank": null,
+          "lexical_rank": 9,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p39-s0",
+          "score": 0.84695786,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.7 Multi-Factor Cryptographic Authentication\nauthenticators used at AAL3 SHALL use public-key",
+          "dense_rank": 13,
+          "lexical_rank": 19,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-63b-4-p46-s3",
+          "score": 0.8352149,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.5.1 Channel Binding\nAn authentication protocol with channel binding SHALL establish an authe",
+          "dense_rank": 18,
+          "lexical_rank": 10,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-63b-4-p106-s1",
+          "score": 0.83318895,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | Appendix B Syncable Authenticators\nAAL2 requirements:\nPhishing resistance (recommended, required",
+          "dense_rank": 11,
+          "lexical_rank": 6,
+          "hybrid_rank": 7
+        }
+      ]
+    },
+    {
+      "id": "eval-018",
+      "question": "Is using SMS or voice calls over the telephone network for out-of-band authentication restricted?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p33-s2",
+        "nist-sp-800-63b-4-p33-s3"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-63b-4-p32-s0",
+          "score": 0.8435088,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.3.1 Out-of-Band Authenticators\nchannel (e.g., client-authenticated transport layer security ",
+          "dense_rank": 3,
+          "lexical_rank": 1,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-63b-4-p90-s1",
+          "score": 0.78249633,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.2 Customer Success Considerations\nA primary aspect of customer experience is anticipating the ",
+          "dense_rank": null,
+          "lexical_rank": 5,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-63b-4-p33-s2",
+          "score": 0.7814974,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.3.3 Authentication Using the Public Switched Telephone Network\nUse of the PSTN for out-of-ba",
+          "dense_rank": 2,
+          "lexical_rank": 4,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p29-s0",
+          "score": 0.605799,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.3 Out-of-Band Devices\nAn out-of-band authenticator is a physical device that is uniquely add",
+          "dense_rank": 12,
+          "lexical_rank": 6,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-63b-4-p33-s3",
+          "score": 0.6025879,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.3.3 Authentication Using the Public Switched Telephone Network\nof-band authenticators before",
+          "dense_rank": 1,
+          "lexical_rank": 2,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-63b-4-p48-s3",
+          "score": 0.48604184,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.9 Restricted Authenticators\nauthenticator: the use of the PSTN for out-of-band authenticatio",
+          "dense_rank": 15,
+          "lexical_rank": 12,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-63b-4-p31-s2",
+          "score": 0.42286208,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.3.1 Out-of-Band Authenticators\nThe out-of-band authenticator SHALL establish a separate chan",
+          "dense_rank": 4,
+          "lexical_rank": 3,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-63b-4-p48-s2",
+          "score": 0.3316607,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.2.9 Restricted Authenticators\nAs threats evolve, authenticators’ ability to resist attacks typ",
+          "dense_rank": 11,
+          "lexical_rank": 19,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-53-r5-p162-s0",
+          "score": 0.28766775,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-53 Rev. 5 Security and Privacy Controls | IA-2(13) IDENTIFICATION AND AUTHENTICATION (ORGANIZATIONAL USERS) | OUT-OF-BAND AUTHENTICATION\nuser authen",
+          "dense_rank": 6,
+          "lexical_rank": 11,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-63b-4-p84-s1",
+          "score": 0.23510839,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 8.1.2.3 Out-of-Band\nTypical Usage\nOut-of-band authentication requires that users have access to ",
+          "dense_rank": 8,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        }
+      ]
+    },
+    {
+      "id": "eval-019",
+      "question": "How do the phases of the previous SP 800-61 incident response life cycle map to CSF 2.0 Functions?",
+      "category": "cross_section",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p14-s0"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 3,
+      "reciprocal_rank": 0.3333333333333333,
+      "hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-61-r3-p13-s3",
+          "score": 0.99390244,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nall Functions are fed into Improvement, and those lessons are analyzed, priorit",
+          "dense_rank": 1,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-61-r3-p11-s1",
+          "score": 0.92093205,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 1.1 Purpose and Scope\ncybersecurity risk management for all of the NIST Cybersecurity Framework (CSF) 2.0 Functions\n[C",
+          "dense_rank": 6,
+          "lexical_rank": 14,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-61-r3-p14-s0",
+          "score": 0.89805347,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nPrevious Incident Response Life Cycle Model Phase\nCSF 2.0 Functions\nPreparation",
+          "dense_rank": 4,
+          "lexical_rank": 2,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-61-r3-p13-s2",
+          "score": 0.89533985,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nFig. 2. Incident response life cycle model based on CSF 2.0 Functions\nThe botto",
+          "dense_rank": 3,
+          "lexical_rank": 7,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-61-r3-p9-s0",
+          "score": 0.8773718,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\neradicate, and recover from cybersecurity incidents, as well as perform incident\nreporting, notification, and other inci",
+          "dense_rank": 12,
+          "lexical_rank": 9,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-61-r3-p12-s0",
+          "score": 0.84479356,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2 Incident Response as Part of Cybersecurity Risk Management\nThis section explains the fundamental concepts of inciden",
+          "dense_rank": null,
+          "lexical_rank": 5,
+          "hybrid_rank": 13
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-61-r3-p9-s1",
+          "score": 0.84038997,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\nThis publication uses the CSF 2.0 Functions, Categories, and Subcategories to organize its\nrecommendations, consideratio",
+          "dense_rank": 2,
+          "lexical_rank": 8,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-61-r3-p9-s2",
+          "score": 0.840259,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\nOrganizations should use the incident response life cycle framework or model that suits them\nbest. The model in this doc",
+          "dense_rank": 8,
+          "lexical_rank": 4,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-61-r3-p11-s0",
+          "score": 0.8030194,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 1.1 Purpose and Scope\nThis publication seeks to help organizations incorporate cybersecurity incident response\nrecomme",
+          "dense_rank": null,
+          "lexical_rank": 11,
+          "hybrid_rank": 16
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-61-r3-p12-s3",
+          "score": 0.7849791,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nHowever, the current state of incident response has greatly changed since then.",
+          "dense_rank": 7,
+          "lexical_rank": 10,
+          "hybrid_rank": 8
+        }
+      ]
+    },
+    {
+      "id": "eval-020",
+      "question": "In SP 800-61 Rev. 3, which CSF Functions cover incident response preparation activities?",
+      "category": "cross_section",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p13-s2",
+        "nist-sp-800-61-r3-p13-s3",
+        "nist-sp-800-61-r3-p14-s0",
+        "nist-sp-800-61-r3-p18-s0",
+        "nist-sp-800-61-r3-p18-s1"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-61-r3-p18-s1",
+          "score": 0.99528164,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3 CSF 2.0 Community Profile for Cyber Incident Risk Management\nCommunity Profile is split into two tables: Table 2 cov",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-61-r3-p13-s2",
+          "score": 0.99101454,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nFig. 2. Incident response life cycle model based on CSF 2.0 Functions\nThe botto",
+          "dense_rank": 8,
+          "lexical_rank": 3,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-61-r3-p11-s0",
+          "score": 0.9700135,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 1.1 Purpose and Scope\nThis publication seeks to help organizations incorporate cybersecurity incident response\nrecomme",
+          "dense_rank": null,
+          "lexical_rank": 8,
+          "hybrid_rank": 13
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-61-r3-p11-s1",
+          "score": 0.9605836,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 1.1 Purpose and Scope\ncybersecurity risk management for all of the NIST Cybersecurity Framework (CSF) 2.0 Functions\n[C",
+          "dense_rank": 4,
+          "lexical_rank": null,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-61-r3-p18-s0",
+          "score": 0.95719784,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3 CSF 2.0 Community Profile for Cyber Incident Risk Management\nA CSF Community Profile is a baseline of CSF outcomes t",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-61-r3-p9-s0",
+          "score": 0.9407897,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\neradicate, and recover from cybersecurity incidents, as well as perform incident\nreporting, notification, and other inci",
+          "dense_rank": 5,
+          "lexical_rank": null,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-61-r3-p14-s0",
+          "score": 0.93674946,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nPrevious Incident Response Life Cycle Model Phase\nCSF 2.0 Functions\nPreparation",
+          "dense_rank": 16,
+          "lexical_rank": 5,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-61-r3-p31-s1",
+          "score": 0.89029425,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.2 Incident Response\nTable 3 contains the second part of the Community Profile: Incident Response.\nNote: All of the C",
+          "dense_rank": 3,
+          "lexical_rank": 12,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-61-r3-p13-s3",
+          "score": 0.88700897,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nall Functions are fed into Improvement, and those lessons are analyzed, priorit",
+          "dense_rank": 1,
+          "lexical_rank": 4,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-61-r3-p27-s2",
+          "score": 0.8782099,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nresponse program itself (e.g., plan, policy,\nprocesses, procedures) or to other as",
+          "dense_rank": null,
+          "lexical_rank": 10,
+          "hybrid_rank": 16
+        }
+      ]
+    },
+    {
+      "id": "eval-021",
+      "question": "Who is involved in incident response according to SP 800-61 Rev. 3, and what are their roles?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p14-s2",
+        "nist-sp-800-61-r3-p15-s0",
+        "nist-sp-800-61-r3-p15-s1",
+        "nist-sp-800-61-r3-p15-s2",
+        "nist-sp-800-61-r3-p15-s3",
+        "nist-sp-800-61-r3-p15-s4"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-61-r3-p15-s4",
+          "score": 0.99540824,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\nsituation.\n• Human resources. Certain human resources practices shoul",
+          "dense_rank": 5,
+          "lexical_rank": 10,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-61-r3-p15-s0",
+          "score": 0.98913974,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\n• Leadership. The organization’s leadership team oversees incident re",
+          "dense_rank": 2,
+          "lexical_rank": null,
+          "hybrid_rank": 10
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-61-r3-p15-s2",
+          "score": 0.98752034,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\ncoordinated entity (e.g., a federation) to ensure that incident respo",
+          "dense_rank": 6,
+          "lexical_rank": 7,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-61-r3-p16-s0",
+          "score": 0.98365986,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\nowners) may have valuable insights on response and recovery prioritie",
+          "dense_rank": 4,
+          "lexical_rank": 8,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-61-r3-p38-s1",
+          "score": 0.98159516,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.2 Incident Response\nroles and responsibilities. Incident\nnotification involves formally informing\naffected customers",
+          "dense_rank": 8,
+          "lexical_rank": 2,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-61-r3-p15-s1",
+          "score": 0.97891515,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\nsecurity services provider [MSSP] or leveraging a cloud service provi",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 11
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-61-r3-p15-s3",
+          "score": 0.9753431,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\nwhen there are incident response implications. In addition, incident ",
+          "dense_rank": 7,
+          "lexical_rank": null,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-61-r3-p9-s0",
+          "score": 0.96628344,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\neradicate, and recover from cybersecurity incidents, as well as perform incident\nreporting, notification, and other inci",
+          "dense_rank": 11,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-61-r3-p14-s2",
+          "score": 0.96432143,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\nIn the past, incident response activities were performed almost exclu",
+          "dense_rank": 1,
+          "lexical_rank": 5,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-61-r3-p16-s2",
+          "score": 0.95938325,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.2 Incident Response Roles and Responsibilities\nbecause it can correlate events across its customers. In some situati",
+          "dense_rank": 9,
+          "lexical_rank": null,
+          "hybrid_rank": 15
+        }
+      ]
+    },
+    {
+      "id": "eval-022",
+      "question": "When should lessons learned from incident response be shared?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p12-s3",
+        "nist-sp-800-61-r3-p13-s2"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "nist-sp-800-61-r3-p12-s3",
+          "score": 0.99268264,
+          "is_relevant": true,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\nHowever, the current state of incident response has greatly changed since then.",
+          "dense_rank": null,
+          "lexical_rank": 1,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-61-r3-p10-s3",
+          "score": 0.82118756,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 1 Introduction\ncustomers, business partners, and others, it is vital to respond quickly and effectively when an\nincide",
+          "dense_rank": null,
+          "lexical_rank": 5,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 3,
+          "vector_id": "nist-sp-800-61-r3-p27-s2",
+          "score": 0.7153245,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nresponse program itself (e.g., plan, policy,\nprocesses, procedures) or to other as",
+          "dense_rank": 1,
+          "lexical_rank": 2,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-61-r3-p28-s1",
+          "score": 0.68246794,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nwith incident response plans since incidents\ncan undermine business resilience.\nR2",
+          "dense_rank": 13,
+          "lexical_rank": 16,
+          "hybrid_rank": 6
+        },
+        {
+          "rank": 5,
+          "vector_id": "nist-sp-800-61-r3-p7-s0",
+          "score": 0.4174496,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response\nsuch patent claims have been identified to ITL.\nNo representation is made or implied by ITL that licenses are not requir",
+          "dense_rank": null,
+          "lexical_rank": 6,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 6,
+          "vector_id": "nist-sp-800-61-r3-p28-s0",
+          "score": 0.36274344,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nmeeting can help identify and prioritize\npotential improvements to the\norganizatio",
+          "dense_rank": 16,
+          "lexical_rank": 19,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 7,
+          "vector_id": "nist-sp-800-61-r3-p13-s1",
+          "score": 0.35499188,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 2.1 Incident Response Life Cycle Model\norganizations prevent some incidents, prepare to handle incidents that do occur",
+          "dense_rank": null,
+          "lexical_rank": 8,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 8,
+          "vector_id": "nist-sp-800-61-r3-p26-s0",
+          "score": 0.33458942,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\nHigh\nR1: Organizations with mechanisms in place\nfor estimating cybersecurity risk ",
+          "dense_rank": 7,
+          "lexical_rank": 12,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 9,
+          "vector_id": "nist-sp-800-61-r3-p21-s1",
+          "score": 0.30642325,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\ncybersecurity incident response typically\nexist throughout an organization and oft",
+          "dense_rank": 8,
+          "lexical_rank": 3,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-61-r3-p26-s1",
+          "score": 0.28696787,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-61 Rev. 3 Incident Response | 3.1 Preparation and Lessons Learned\n(e.g., criteria) for making decisions\nregarding appropriate risk responses in\nvari",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 10
+        }
+      ]
+    },
+    {
+      "id": "eval-023",
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "cisa-zero-trust-maturity-model-v2-p10-s0",
+        "cisa-zero-trust-maturity-model-v2-p6-s2"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p6-s2",
+          "score": 0.99960953,
+          "is_relevant": true,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nThe ZTMM represents a gradient of implementation across five distinct pillars, in which minor\nad",
+          "dense_rank": 5,
+          "lexical_rank": 1,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 2,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p10-s0",
+          "score": 0.9991959,
+          "is_relevant": true,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nThese maturity stages and the details associated with each pillar allow agencies to assess, plan",
+          "dense_rank": 2,
+          "lexical_rank": 2,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 3,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p12-s1",
+          "score": 0.9958175,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n20 These considerations span pillars and functions such as trusting credentials, assessing suppl",
+          "dense_rank": 1,
+          "lexical_rank": 3,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 4,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p29-s0",
+          "score": 0.9896718,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5.6 Cross-Cutting Capabilities\nThe cross-cutting capabilities Visibility and Analytics, Automation and Orchestration, and Go",
+          "dense_rank": 18,
+          "lexical_rank": 9,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 5,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p7-s0",
+          "score": 0.9840936,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n2. All communication is secured regardless of network location.\n3. Access to individual enterpri",
+          "dense_rank": 3,
+          "lexical_rank": 17,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 6,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p9-s1",
+          "score": 0.98087597,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nconfigurations and policies with cross-pillar coordination; centralized visibility and identity\n",
+          "dense_rank": 10,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 7,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p11-s1",
+          "score": 0.96891505,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nGovernance: Governance refers to the definition and associated enforcement of agency cybersecuri",
+          "dense_rank": 15,
+          "lexical_rank": 10,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 8,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p11-s0",
+          "score": 0.9593071,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n\nVisibility and Analytics: Visibility refers to the observable artifacts that result from the\nc",
+          "dense_rank": 12,
+          "lexical_rank": 14,
+          "hybrid_rank": 13
+        },
+        {
+          "rank": 9,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p9-s0",
+          "score": 0.94639885,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\none pillar at a time with discrete dependencies on external systems; least privilege established",
+          "dense_rank": 7,
+          "lexical_rank": 11,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 10,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p6-s3",
+          "score": 0.9455002,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n7 Agencies should review CISA’s, United States Digital Services’, and FedRAMP’s jointly authored",
+          "dense_rank": 13,
+          "lexical_rank": 13,
+          "hybrid_rank": 14
+        }
+      ]
+    },
+    {
+      "id": "eval-024",
+      "question": "What are the maturity stages in the CISA Zero Trust Maturity Model?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "cisa-zero-trust-maturity-model-v2-p8-s0",
+        "cisa-zero-trust-maturity-model-v2-p8-s2",
+        "cisa-zero-trust-maturity-model-v2-p9-s0",
+        "cisa-zero-trust-maturity-model-v2-p9-s1"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+          "score": 0.9953904,
+          "is_relevant": true,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nagencies in identifying existing capabilities to support further zero trust maturity and gaps fo",
+          "dense_rank": 6,
+          "lexical_rank": 2,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 2,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p10-s0",
+          "score": 0.9940659,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nThese maturity stages and the details associated with each pillar allow agencies to assess, plan",
+          "dense_rank": 2,
+          "lexical_rank": 4,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 3,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+          "score": 0.9722044,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nFigure 2: Zero Trust Maturity Journey\nAs seen in Figure 2, agencies should expect that required ",
+          "dense_rank": 11,
+          "lexical_rank": 1,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 4,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p8-s2",
+          "score": 0.96138906,
+          "is_relevant": true,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n9 NIST White Paper. Planning for a Zero Trust Architecture: A Planning Guide for Federal Adminis",
+          "dense_rank": 3,
+          "lexical_rank": 8,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 5,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p6-s2",
+          "score": 0.9380106,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nThe ZTMM represents a gradient of implementation across five distinct pillars, in which minor\nad",
+          "dense_rank": 10,
+          "lexical_rank": 17,
+          "hybrid_rank": 12
+        },
+        {
+          "rank": 6,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p11-s2",
+          "score": 0.93686515,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nspecific to operational technologies,15 certain classes of internet of things (IoT) devices,16 o",
+          "dense_rank": 7,
+          "lexical_rank": null,
+          "hybrid_rank": 17
+        },
+        {
+          "rank": 7,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p12-s1",
+          "score": 0.93593454,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n20 These considerations span pillars and functions such as trusting credentials, assessing suppl",
+          "dense_rank": 1,
+          "lexical_rank": 6,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 8,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p11-s1",
+          "score": 0.93220687,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nGovernance: Governance refers to the definition and associated enforcement of agency cybersecuri",
+          "dense_rank": 15,
+          "lexical_rank": 13,
+          "hybrid_rank": 13
+        },
+        {
+          "rank": 9,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p4-s0",
+          "score": 0.91715443,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 1 Introduction\nThe Cybersecurity and Infrastructure Security Agency (CISA) leads the nation’s effort to understand,\nmanage, ",
+          "dense_rank": 17,
+          "lexical_rank": 16,
+          "hybrid_rank": 14
+        },
+        {
+          "rank": 10,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p11-s0",
+          "score": 0.9094255,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\n\nVisibility and Analytics: Visibility refers to the observable artifacts that result from the\nc",
+          "dense_rank": 9,
+          "lexical_rank": null,
+          "hybrid_rank": 19
+        }
+      ]
+    },
+    {
+      "id": "eval-025",
+      "question": "At which zero trust maturity stage does an agency use phishing-resistant MFA for identity authentication?",
+      "category": "document_specific",
+      "relevant_vector_ids": [
+        "cisa-zero-trust-maturity-model-v2-p13-s1"
+      ],
+      "needs_review": false,
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p13-s1",
+          "score": 0.938124,
+          "is_relevant": true,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5.1 Identity\nGovernance within the context of identity.\nTable 2: Identity Pillar\nFunction\nTraditional\nInitial\nAdvanced\nOptim",
+          "dense_rank": 2,
+          "lexical_rank": 1,
+          "hybrid_rank": 1
+        },
+        {
+          "rank": 2,
+          "vector_id": "nist-sp-800-63b-4-p18-s2",
+          "score": 0.5369807,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 2.2.2 Authenticator and Verifier Requirements\nspecified.\nVerifiers SHALL offer at least one phis",
+          "dense_rank": null,
+          "lexical_rank": 2,
+          "hybrid_rank": 8
+        },
+        {
+          "rank": 3,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p13-s2",
+          "score": 0.43950677,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5.1 Identity\n21 CISA resources for MFA available at: https://www.cisa.gov/mfa.\nFunction\nTraditional\nInitial\nAdvanced\nOptimal",
+          "dense_rank": 1,
+          "lexical_rank": 4,
+          "hybrid_rank": 2
+        },
+        {
+          "rank": 4,
+          "vector_id": "nist-sp-800-63b-4-p39-s0",
+          "score": 0.22918998,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 3.1.7 Multi-Factor Cryptographic Authentication\nauthenticators used at AAL3 SHALL use public-key",
+          "dense_rank": null,
+          "lexical_rank": 8,
+          "hybrid_rank": 15
+        },
+        {
+          "rank": 5,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p15-s2",
+          "score": 0.22490549,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5.1 Identity\nAgency implements identity\npolicies (authentication,\ncredentials, access, lifecycle,\netc.) with enforcement via",
+          "dense_rank": 4,
+          "lexical_rank": 10,
+          "hybrid_rank": 3
+        },
+        {
+          "rank": 6,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+          "score": 0.17161581,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nFigure 2: Zero Trust Maturity Journey\nAs seen in Figure 2, agencies should expect that required ",
+          "dense_rank": 12,
+          "lexical_rank": 5,
+          "hybrid_rank": 4
+        },
+        {
+          "rank": 7,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p14-s0",
+          "score": 0.16371268,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5.1 Identity\nidentity is compromised).\nAgency determines identity\nrisk using manual methods\nand static rules to support\nvisi",
+          "dense_rank": 3,
+          "lexical_rank": null,
+          "hybrid_rank": 9
+        },
+        {
+          "rank": 8,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+          "score": 0.16211456,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5 Zero Trust Maturity Model\nagencies in identifying existing capabilities to support further zero trust maturity and gaps fo",
+          "dense_rank": 8,
+          "lexical_rank": 14,
+          "hybrid_rank": 7
+        },
+        {
+          "rank": 9,
+          "vector_id": "cisa-zero-trust-maturity-model-v2-p13-s0",
+          "score": 0.1606607,
+          "is_relevant": false,
+          "text_preview": "CISA Zero Trust Maturity Model v2 | 5.1 Identity\nAn identity refers to an attribute or set of attributes that uniquely describes an agency user or entity, inclu",
+          "dense_rank": 6,
+          "lexical_rank": 12,
+          "hybrid_rank": 5
+        },
+        {
+          "rank": 10,
+          "vector_id": "nist-sp-800-63b-4-p13-s0",
+          "score": 0.11818139,
+          "is_relevant": false,
+          "text_preview": "NIST SP 800-63B-4 Authentication and Authenticator Management | 1 Introduction\nmulti-factor authentication options. Successful authentication requires the claim",
+          "dense_rank": null,
+          "lexical_rank": 11,
+          "hybrid_rank": 18
+        }
+      ]
+    }
+  ]
+}

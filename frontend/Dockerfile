@@ -1,0 +1,62 @@
+# syntax=docker/dockerfile:1
+# SecurityDocs AI frontend (Next.js) - production-style image (Step 15).
+#
+# Three stages: "deps" installs node_modules, "build" runs `next build`, and
+# the final "runtime" stage copies ONLY the standalone server output. Compilers,
+# dev dependencies (Vitest, ESLint, TypeScript) and source files never reach
+# the image that runs.
+
+# Node 24 LTS, exact version + digest so every rebuild starts from the same bytes.
+ARG NODE_IMAGE=node:24.22.1-bookworm-slim@sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205
+
+# --- Stage 1: install dependencies exactly as locked ---------------------------
+FROM ${NODE_IMAGE} AS deps
+WORKDIR /app
+# .npmrc carries legacy-peer-deps (works around an npm 11 resolver crash).
+COPY package.json package-lock.json .npmrc ./
+# npm ci: install exactly package-lock.json, fail if it disagrees with package.json.
+RUN npm ci --no-audit --no-fund
+
+# --- Stage 2: production build -------------------------------------------------
+FROM ${NODE_IMAGE} AS build
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+# NEXT_PUBLIC_* values are inlined into the JavaScript at BUILD time, so the
+# API address is a build argument (public URL only: never put secrets here).
+# ENABLE_HSTS is also read at build time (next.config.ts is serialized into
+# the standalone server); leave it empty for local http.
+ARG NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+ARG ENABLE_HSTS=
+ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL} \
+    ENABLE_HSTS=${ENABLE_HSTS} \
+    NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
+
+# --- Stage 3: minimal runtime ---------------------------------------------------
+FROM ${NODE_IMAGE} AS runtime
+WORKDIR /app
+# NODE_ENV=production: the strict CSP (no 'unsafe-eval') and production React.
+# HOSTNAME=0.0.0.0: listen on the container's network interface.
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000
+# server.js + traced node_modules, then the static assets it serves itself.
+# Files stay owned by root (read-only for the app user).
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+
+# The official Node image ships an unprivileged "node" user (uid 1000).
+USER node
+
+# Documentation only: the port server.js listens on inside the container.
+EXPOSE 3000
+
+# Healthy once the page renders (node's built-in fetch; the slim image has no curl).
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD ["node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+
+# The Next.js production server (never `next dev`).
+CMD ["node", "server.js"]

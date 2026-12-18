@@ -1,0 +1,19 @@
+# Development/test-only dependencies (never needed in production).
+# Install with:  pip install -r requirements-dev.txt -c constraints.txt   (includes requirements.txt)
+-r requirements.txt
+
+# Test runner (moved here from requirements.txt in Step 15: not needed at runtime).
+pytest==9.1.1
+
+# Step 13: in-process Redis imitation that also runs Lua scripts (via `lupa`),
+# so the atomic RedisRateLimitStore is tested without any Redis server or network.
+fakeredis[lua]==2.39.0
+
+# Step 14: security tooling (run manually; see docs/security/STEP14_SECURITY_AUDIT.md).
+# pip-audit: known-vulnerability check of the pinned packages (sends only package
+#            names/versions to the PyPI/OSV advisory database, never source code).
+# bandit: local static analysis for risky Python patterns (eval, subprocess, ...).
+# detect-secrets: local scan for committed keys/passwords.
+pip-audit==2.10.1
+bandit==1.9.4
+detect-secrets==1.5.0

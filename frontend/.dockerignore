@@ -1,0 +1,27 @@
+# Files kept out of the frontend build context (Step 15).
+
+# Secrets / local env files (the image needs only the public API URL build arg)
+.env
+.env.*
+*.pem
+
+# Installed and generated output: the image installs and builds its own
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests and tooling that the production build does not need
+**/*.test.ts
+**/*.test.tsx
+vitest.config.mts
+vitest.setup.ts
+
+# Local tool state and docs
+.jolli/
+README.md
+AGENTS.md
+Dockerfile
+.dockerignore

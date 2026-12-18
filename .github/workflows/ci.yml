@@ -1,0 +1,106 @@
+# Continuous integration (Step 15A.1): runs every offline check on GitHub's servers.
+#
+# It needs no API keys, makes no paid calls, does not need the source PDFs (tests that
+# read them are skipped and listed) and never deploys anything.
+name: CI
+
+# When the workflow runs.
+on:
+  push:
+    branches: [main]
+  # "pull_request" runs code from a fork WITHOUT access to repository secrets. The similar
+  # "pull_request_target" would give untrusted code those rights, so it is not used here.
+  pull_request:
+    branches: [main]
+  # Adds a "Run workflow" button on the Actions page.
+  workflow_dispatch:
+
+# The automatic GITHUB_TOKEN may only read the code. Every other permission is off.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to a full commit SHA: a tag such as "v7" can later be moved to other
+# code, a SHA cannot. The comment says which release it is. To update an action, look up
+# the new release's SHA in the action's own repository.
+jobs:
+  backend:
+    name: Backend (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15          # stop a hanging run instead of using up minutes
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false   # later steps cannot use the Git token
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip                   # reuse downloaded packages between runs
+          cache-dependency-path: |
+            backend/requirements*.txt
+            backend/constraints.txt
+
+      # constraints.txt = the exact versions the Docker image uses.
+      - name: Install the tested package versions
+        run: pip install -r requirements-dev.txt -c constraints.txt
+
+      - name: Check that the installed packages fit together
+        run: pip check
+
+      # The benchmark files are pinned by SHA-256. A separate step makes it obvious when
+      # a change (or a line-ending conversion) altered historical results.
+      - name: Verify the frozen evaluation files
+        run: python -m pytest -q tests/test_evidence.py
+
+      # -rs prints the reason for every skipped test.
+      - name: Run all backend tests (offline)
+        run: python -m pytest -q -rs
+
+  frontend:
+    name: Frontend (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"     # no anonymous usage data from the build
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"           # the LTS line the Docker image uses
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # npm ci installs exactly package-lock.json and fails if it does not match package.json.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      # The script first generates Next.js route types, which a fresh clone does not have.
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Run all frontend tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build

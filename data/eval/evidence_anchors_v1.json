@@ -1,0 +1,110 @@
+{
+  "version": "evidence-v1",
+  "description": "Chunking-independent evidence anchors for the 25 retrieval-v1 questions (Step 8). Each anchor = source PDF + physical page + a short VERBATIM quote of answer-bearing text, taken from the chunks verified as relevant in retrieval-v1 (Step 6). A chunk of ANY chunking is relevant to a case when it comes from that source, its page range covers the anchor page, and its whitespace-normalized text contains the quote. Validated by reproducing the retrieval-v1 (baseline-v1) and retrieval-cleaned-v1 (cleaned-v1) ground truth: python -m scripts.build_ground_truth --verify-history. Quotes come from the corpus only, never from retrieval results.",
+  "cases": [
+    {"id": "eval-001", "evidence": [
+      {"source": "nist-csf-2.0.pdf", "page": 8, "quote": "GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER"},
+      {"source": "nist-csf-2.0.pdf", "page": 31, "quote": "There are six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 9, "quote": "All six NIST Cybersecurity Framework (CSF) 2.0 Functions play vital roles in incident response"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 13, "quote": "Respond (RS): Actions regarding a detected cybersecurity incident are taken"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 13, "quote": "All six Functions have vital roles in incident response"}
+    ]},
+    {"id": "eval-002", "evidence": [
+      {"source": "nist-csf-2.0.pdf", "page": 8, "quote": "The GOVERN Function provides outcomes to inform what an organization may do"},
+      {"source": "nist-csf-2.0.pdf", "page": 21, "quote": "risk management strategy, expectations, and policy are established, communicated, and monitored"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 13, "quote": "risk management strategy, expectations, and policy are established, communicated, and monitored"}
+    ]},
+    {"id": "eval-003", "evidence": [
+      {"source": "nist-csf-2.0.pdf", "page": 9, "quote": "RECOVER supports the timely restoration of normal operations"},
+      {"source": "nist-csf-2.0.pdf", "page": 27, "quote": "RECOVER (RC): Assets and operations affected by a cybersecurity incident are restored"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 13, "quote": "Recover (RC): Assets and operations affected by a cybersecurity incident are restored"}
+    ]},
+    {"id": "eval-004", "evidence": [
+      {"source": "nist-csf-2.0.pdf", "page": 12, "quote": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4)"},
+      {"source": "nist-csf-2.0.pdf", "page": 31, "quote": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4)"}
+    ]},
+    {"id": "eval-005", "evidence": [
+      {"source": "nist-csf-2.0.pdf", "page": 11, "quote": "A CSF Organizational Profile describes an organization"},
+      {"source": "nist-csf-2.0.pdf", "page": 31, "quote": "CSF Organizational Profile A mechanism for describing an organization"},
+      {"source": "nist-csf-2.0.pdf", "page": 6, "quote": "CSF Organizational Profiles, which are a mechanism for describing an organization"}
+    ]},
+    {"id": "eval-006", "evidence": [
+      {"source": "nist-csf-2.0.pdf", "page": 22, "quote": "Cyber supply chain risk management processes are identified, established, managed, monitored, and improved by organizational stakeholders"}
+    ]},
+    {"id": "eval-007", "evidence": [
+      {"source": "nist-sp-800-53-r5.pdf", "page": 46, "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the system"},
+      {"source": "nist-sp-800-53-r5.pdf", "page": 46, "quote": "Review accounts for compliance with account management requirements"}
+    ]},
+    {"id": "eval-008", "evidence": [
+      {"source": "nist-sp-800-53-r5.pdf", "page": 179, "quote": "Implement an incident handling capability for incidents that is consistent with the incident response plan"},
+      {"source": "nist-sp-800-53-r5.pdf", "page": 179, "quote": "Ensure the rigor, intensity, scope, and results of incident handling activities are comparable"}
+    ]},
+    {"id": "eval-009", "evidence": [
+      {"source": "nist-sp-800-53-r5.pdf", "page": 159, "quote": "Uniquely identify and authenticate organizational users and associate that unique identification"}
+    ]},
+    {"id": "eval-010", "evidence": [
+      {"source": "nist-sp-800-53-r5.pdf", "page": 159, "quote": "Implement multi-factor authentication for access to privileged accounts."}
+    ]},
+    {"id": "eval-011", "evidence": [
+      {"source": "nist-sp-800-53-r5.pdf", "page": 66, "quote": "consecutive invalid logon attempts by a user during a"}
+    ]},
+    {"id": "eval-012", "evidence": [
+      {"source": "nist-sp-800-53-r5.pdf", "page": 63, "quote": "Employ the principle of least privilege, allowing only authorized accesses for users"},
+      {"source": "nist-sp-800-53-r5.pdf", "page": 289, "quote": "The principle of least privilege states that each system component is allocated sufficient privileges"},
+      {"source": "nist-sp-800-53-r5.pdf", "page": 314, "quote": "The principle of least privilege states that each component is allocated sufficient privileges"}
+    ]},
+    {"id": "eval-013", "evidence": [
+      {"source": "nist-sp-800-63b-4.pdf", "page": 13, "quote": "AAL1 provides basic confidence that the claimant controls an authenticator"},
+      {"source": "nist-sp-800-63b-4.pdf", "page": 13, "quote": "AAL3 provides very high confidence that the claimant controls"}
+    ]},
+    {"id": "eval-014", "evidence": [
+      {"source": "nist-sp-800-63b-4.pdf", "page": 25, "quote": "to be a minimum of 15 characters in length"}
+    ]},
+    {"id": "eval-015", "evidence": [
+      {"source": "nist-sp-800-63b-4.pdf", "page": 25, "quote": "SHALL NOT require subscribers to change passwords periodically"}
+    ]},
+    {"id": "eval-016", "evidence": [
+      {"source": "nist-sp-800-63b-4.pdf", "page": 26, "quote": "the prospective secret against a blocklist that contains known commonly used"}
+    ]},
+    {"id": "eval-017", "evidence": [
+      {"source": "nist-sp-800-63b-4.pdf", "page": 46, "quote": "phishing resistance is the ability of the authentication protocol to prevent the disclosure of authentication secrets"}
+    ]},
+    {"id": "eval-018", "evidence": [
+      {"source": "nist-sp-800-63b-4.pdf", "page": 33, "quote": "Use of the PSTN for out-of-band verification is restricted"},
+      {"source": "nist-sp-800-63b-4.pdf", "page": 34, "quote": "NIST may adjust the restricted status of out-of-band authentication using the PSTN"}
+    ]},
+    {"id": "eval-019", "evidence": [
+      {"source": "nist-sp-800-61-r3.pdf", "page": 14, "quote": "Preparation Govern Identify (all Categories) Protect Detection & Analysis Detect Identify (Improvement Category) Containment, Eradication & Recovery Respond Recover Identify (Improvement Category) Post-Incident Activity Identify (Improvement Category)"}
+    ]},
+    {"id": "eval-020", "evidence": [
+      {"source": "nist-sp-800-61-r3.pdf", "page": 13, "quote": "the preparation activities of Govern, Identify, and Protect are not part of the incident response itself"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 14, "quote": "Preparation Govern Identify (all Categories) Protect"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 18, "quote": "Table 2 covers Preparation (Govern, Identify, and Protect)"}
+    ]},
+    {"id": "eval-021", "evidence": [
+      {"source": "nist-sp-800-61-r3.pdf", "page": 15, "quote": "leadership team oversees incident response, allocates funding"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 15, "quote": "Available when needed (e.g., from a parent organization"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 15, "quote": "Legal experts can review incident response plans, policies, and procedures"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 15, "quote": "Depending on the nature and impact of an incident, it may be necessary to inform the media"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 16, "quote": "Certain human resources practices should consider cybersecurity risk management"}
+    ]},
+    {"id": "eval-022", "evidence": [
+      {"source": "nist-sp-800-61-r3.pdf", "page": 12, "quote": "should often be shared as soon as they are identified, not delayed until after recovery concludes"},
+      {"source": "nist-sp-800-61-r3.pdf", "page": 13, "quote": "Lessons learned from performing all activities in all Functions are fed into Improvement"}
+    ]},
+    {"id": "eval-023", "evidence": [
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 6, "quote": "The pillars, depicted in Figure 1, include Identity, Devices, Networks, Applications and Workloads, and Data"},
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 10, "quote": "across the five different pillars: Identity, Devices, Networks, Applications and Workloads, and Data"}
+    ]},
+    {"id": "eval-024", "evidence": [
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 8, "quote": "advance from a Traditional starting point to Initial, Advanced, and Optimal"},
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 9, "quote": "manually configured lifecycles (i.e., from establishment to decommissioning)"},
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 9, "quote": "starting automation of attribute assignment and configuration of lifecycles"},
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 9, "quote": "wherever applicable, automated controls for lifecycle and assignment of configurations"},
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 9, "quote": "fully automated, just-in-time lifecycles"}
+    ]},
+    {"id": "eval-025", "evidence": [
+      {"source": "cisa-zero-trust-maturity-model-v2.pdf", "page": 13, "quote": "Agency begins to authenticate all identity using phishing-resistant MFA"}
+    ]}
+  ]
+}

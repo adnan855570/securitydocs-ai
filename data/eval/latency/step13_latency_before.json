@@ -1,0 +1,358 @@
+{
+  "label": "before",
+  "created_utc": "2026-10-22T13:16:52Z",
+  "repeats": 3,
+  "startup_ms": null,
+  "runs": [
+    {
+      "question": "What does control IR-4 Incident Handling require?",
+      "repeat": 0,
+      "cold": true,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 10950.9,
+        "lexical_retrieve": 10957.8,
+        "embed_query": 2688.6,
+        "pinecone_client": 765.2,
+        "pinecone_ensure_index": 2896.3,
+        "pinecone_search": 2210.0,
+        "dense_retrieve_total": 8564.5,
+        "rrf_fusion": 0.5,
+        "rerank": 2683.0,
+        "retrieval_total": 22206.0
+      }
+    },
+    {
+      "question": "Should organizations force users to change their passwords periodically?",
+      "repeat": 0,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 5.5,
+        "embed_query": 2175.7,
+        "pinecone_client": 719.5,
+        "pinecone_ensure_index": 2939.6,
+        "pinecone_search": 1507.9,
+        "dense_retrieve_total": 7346.4,
+        "rrf_fusion": 0.6,
+        "rerank": 1317.7,
+        "retrieval_total": 8670.5
+      }
+    },
+    {
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "repeat": 0,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 2.2,
+        "embed_query": 2207.7,
+        "pinecone_client": 708.1,
+        "pinecone_ensure_index": 2557.0,
+        "pinecone_search": 1480.8,
+        "dense_retrieve_total": 6955.3,
+        "rrf_fusion": 0.4,
+        "rerank": 1231.6,
+        "retrieval_total": 8189.8
+      }
+    },
+    {
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "repeat": 0,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 25.3,
+        "embed_query": 1875.5,
+        "pinecone_client": 694.0,
+        "pinecone_ensure_index": 2417.6,
+        "pinecone_search": 1480.5,
+        "dense_retrieve_total": 6470.7,
+        "rrf_fusion": 0.6,
+        "rerank": 1505.5,
+        "retrieval_total": 8002.3
+      }
+    },
+    {
+      "question": "What does control IR-4 Incident Handling require?",
+      "repeat": 1,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 10.0,
+        "embed_query": 2135.9,
+        "pinecone_client": 718.7,
+        "pinecone_ensure_index": 2471.6,
+        "pinecone_search": 1461.3,
+        "dense_retrieve_total": 6790.1,
+        "rrf_fusion": 0.5,
+        "rerank": 1076.7,
+        "retrieval_total": 7877.5
+      }
+    },
+    {
+      "question": "Should organizations force users to change their passwords periodically?",
+      "repeat": 1,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 13.3,
+        "embed_query": 2202.2,
+        "pinecone_client": 710.8,
+        "pinecone_ensure_index": 2476.0,
+        "pinecone_search": 1455.9,
+        "dense_retrieve_total": 6848.2,
+        "rrf_fusion": 0.7,
+        "rerank": 920.1,
+        "retrieval_total": 7782.6
+      }
+    },
+    {
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "repeat": 1,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 1.8,
+        "embed_query": 2149.8,
+        "pinecone_client": 868.5,
+        "pinecone_ensure_index": 2519.4,
+        "pinecone_search": 1464.8,
+        "dense_retrieve_total": 7004.6,
+        "rrf_fusion": 0.3,
+        "rerank": 970.4,
+        "retrieval_total": 7977.4
+      }
+    },
+    {
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "repeat": 1,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 22.8,
+        "embed_query": 2140.4,
+        "pinecone_client": 750.7,
+        "pinecone_ensure_index": 2107.0,
+        "pinecone_search": 1470.6,
+        "dense_retrieve_total": 6472.1,
+        "rrf_fusion": 0.3,
+        "rerank": 955.2,
+        "retrieval_total": 7450.6
+      }
+    },
+    {
+      "question": "What does control IR-4 Incident Handling require?",
+      "repeat": 2,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 6.5,
+        "embed_query": 2236.8,
+        "pinecone_client": 744.2,
+        "pinecone_ensure_index": 2628.3,
+        "pinecone_search": 1761.0,
+        "dense_retrieve_total": 7373.7,
+        "rrf_fusion": 0.7,
+        "rerank": 1018.7,
+        "retrieval_total": 8400.0
+      }
+    },
+    {
+      "question": "Should organizations force users to change their passwords periodically?",
+      "repeat": 2,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 12.5,
+        "embed_query": 2376.8,
+        "pinecone_client": 741.6,
+        "pinecone_ensure_index": 2362.0,
+        "pinecone_search": 1396.7,
+        "dense_retrieve_total": 6880.5,
+        "rrf_fusion": 0.7,
+        "rerank": 1236.1,
+        "retrieval_total": 8130.2
+      }
+    },
+    {
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "repeat": 2,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 2.7,
+        "embed_query": 2140.5,
+        "pinecone_client": 761.3,
+        "pinecone_ensure_index": 2746.5,
+        "pinecone_search": 1504.8,
+        "dense_retrieve_total": 7156.2,
+        "rrf_fusion": 0.5,
+        "rerank": 1040.8,
+        "retrieval_total": 8200.4
+      }
+    },
+    {
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "repeat": 2,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 20.6,
+        "embed_query": 2094.6,
+        "pinecone_client": 734.6,
+        "pinecone_ensure_index": 2636.8,
+        "pinecone_search": 1573.8,
+        "dense_retrieve_total": 7043.3,
+        "rrf_fusion": 0.7,
+        "rerank": 1030.9,
+        "retrieval_total": 8095.7
+      }
+    },
+    {
+      "question": "What does control IR-4 Incident Handling require?",
+      "repeat": 3,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 12.8,
+        "embed_query": 2114.2,
+        "pinecone_client": 713.6,
+        "pinecone_ensure_index": 2804.8,
+        "pinecone_search": 1565.3,
+        "dense_retrieve_total": 7201.5,
+        "rrf_fusion": 0.7,
+        "rerank": 1006.0,
+        "retrieval_total": 8221.2
+      }
+    },
+    {
+      "question": "Should organizations force users to change their passwords periodically?",
+      "repeat": 3,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 10.0,
+        "embed_query": 2650.6,
+        "pinecone_client": 760.2,
+        "pinecone_ensure_index": 2003.7,
+        "pinecone_search": 1440.0,
+        "dense_retrieve_total": 6858.1,
+        "rrf_fusion": 0.3,
+        "rerank": 993.8,
+        "retrieval_total": 7862.3
+      }
+    },
+    {
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "repeat": 3,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 2.6,
+        "embed_query": 2219.9,
+        "pinecone_client": 357.2,
+        "pinecone_ensure_index": 2659.0,
+        "pinecone_search": 1795.2,
+        "dense_retrieve_total": 7033.7,
+        "rrf_fusion": 0.4,
+        "rerank": 1084.6,
+        "retrieval_total": 8121.5
+      }
+    },
+    {
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "repeat": 3,
+      "cold": false,
+      "generation": false,
+      "stages_ms": {
+        "bm25_build_or_cache": 0.0,
+        "lexical_retrieve": 28.4,
+        "embed_query": 2116.6,
+        "pinecone_client": 670.9,
+        "pinecone_ensure_index": 2544.8,
+        "pinecone_search": 1535.7,
+        "dense_retrieve_total": 6871.8,
+        "rrf_fusion": 0.6,
+        "rerank": 960.4,
+        "retrieval_total": 7861.3
+      }
+    }
+  ],
+  "warm_summary": {
+    "bm25_build_or_cache": {
+      "n": 15,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "dense_retrieve_total": {
+      "n": 15,
+      "mean": 6953.7,
+      "p50": 6955.3,
+      "p95": 7354.6
+    },
+    "embed_query": {
+      "n": 15,
+      "mean": 2189.1,
+      "p50": 2149.8,
+      "p95": 2458.9
+    },
+    "lexical_retrieve": {
+      "n": 15,
+      "mean": 11.8,
+      "p50": 10.0,
+      "p95": 26.2
+    },
+    "pinecone_client": {
+      "n": 15,
+      "mean": 710.3,
+      "p50": 719.5,
+      "p95": 793.5
+    },
+    "pinecone_ensure_index": {
+      "n": 15,
+      "mean": 2524.9,
+      "p50": 2544.8,
+      "p95": 2845.2
+    },
+    "pinecone_search": {
+      "n": 15,
+      "mean": 1526.3,
+      "p50": 1480.8,
+      "p95": 1771.3
+    },
+    "rerank": {
+      "n": 15,
+      "mean": 1089.9,
+      "p50": 1030.9,
+      "p95": 1374.0
+    },
+    "retrieval_total": {
+      "n": 15,
+      "mean": 8056.2,
+      "p50": 8095.7,
+      "p95": 8481.1
+    },
+    "rrf_fusion": {
+      "n": 15,
+      "mean": 0.5,
+      "p50": 0.6,
+      "p95": 0.7
+    }
+  }
+}

@@ -1,0 +1,2467 @@
+{
+  "version": "e2e-review-v1",
+  "raw_sha256": "891d55663c870c9f0b36d798d439e4765ee9103e5c19c68dc462c28d7966a6ac",
+  "status": "COMPLETE",
+  "reviewer": "Claude (Step 12 session); eval-007 F4-F6 and eval-011 F1 decided by the owner",
+  "questions": [
+    {
+      "id": "eval-001",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F5",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F6",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "The six Functions of the CSF 2.0 Core are Govern, Identify, Protect, Detect, Respond, and Recover.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p31-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p8-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-002",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "GOVERN serves to establish, communicate, and monitor the organization's cybersecurity risk management strategy, expectations, and policies.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p8-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "It acts as the center of the CSF Core, informing how an organization implements the other five functions in the context of its mission and stakeholder expectations.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p8-s1",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p9-s2",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Strategic alignment: incorporating cybersecurity into the organization's broader ERM strategy.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p8-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Governance oversight: organizational context, cybersecurity strategy, supply chain risk management, roles, responsibilities, authorities, and policy oversight.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p8-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p16-s0",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p8-s2",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Risk communication: dialogue with executives on risk appetite, accountability, resources and how cybersecurity uncertainties affect objectives.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p16-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Incident management: helping to prevent, prepare for, discover, and manage cybersecurity incidents.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-csf-2-0-p10-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "PARTIAL citations here are split support: each cited chunk states part of the sentence and together they state all of it (claim fully supported). Classified CITATION only because the frozen rule requires a class for any PARTIAL citation."
+    },
+    {
+      "id": "eval-003",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "RECOVER focuses on restoring assets and operations affected by a cybersecurity incident.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p9-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p27-s5",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "It supports timely restoration of normal operations to reduce the impact of incidents and enables appropriate communication during recovery.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p9-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "RECOVER, with DETECT and RESPOND, helps organizations discover, manage, prioritize, contain, eradicate and recover from incidents and perform incident reporting/communications.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-61-r3-p7-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Actions supporting RECOVER should be ready at all times and occur when incidents take place.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p10-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-004",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Partial (Tier 1): practices are managed in an ad hoc manner.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p31-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p12-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p29-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Risk Informed (Tier 2): awareness of cybersecurity risks, but no organization-wide management approach.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p31-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p12-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-csf-2-0-p29-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": "Source 5 holds this text directly above the 'Tier 3: Repeatable' heading (the Tier 2 row of Appendix B Table 2); attribution inferred from the table layout."
+        },
+        {
+          "claim": "Repeatable (Tier 3): practices formally approved, expressed as policy, defined, implemented and reviewed.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p31-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p12-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-csf-2-0-p29-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Adaptive (Tier 4): organization-wide approach using risk-informed policies, processes and procedures that are continuously monitored and reviewed.",
+          "requires_citation": true,
+          "supported_by_evidence": "PARTIAL",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p31-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p12-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p30-s0",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": "'continuously monitored and reviewed' belongs to the Tier 3 supply-chain text at the top of source 4, not to Tier 4."
+        },
+        {
+          "claim": "Tiers characterize the rigor of risk governance/management practices; a progression from ad hoc to agile, risk-informed, continuously improving.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p31-s2",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p12-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "GENERATION",
+      "secondary_failures": [
+        "CITATION"
+      ],
+      "notes": "All four Tier names correct. Minor unfaithful detail: a Tier 3 phrase attached to Tier 4."
+    },
+    {
+      "id": "eval-005",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "An Organizational Profile is a mechanism to describe current and/or target cybersecurity posture in terms of CSF Core outcomes.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-csf-2-0-p6-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p31-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Profiles are used to understand, assess, prioritize, and communicate cybersecurity risks, capabilities, needs, and expectations.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-csf-2-0-p6-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Considering mission objectives, stakeholder expectations, threat landscape and requirements, an organization can use profiles to tailor and prioritize its actions.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p11-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Current Profile: specifies Core outcomes currently achieved (or attempted) and characterizes the extent of achievement.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p11-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p31-s1",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Target Profile: specifies desired outcomes selected and prioritized for risk management objectives.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p11-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "PARTIAL citations here are split support: each cited chunk states part of the sentence and together they state all of it (claim fully supported). Classified CITATION only because the frozen rule requires a class for any PARTIAL citation."
+    },
+    {
+      "id": "eval-006",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "GV.SC covers identification, establishment, management, monitoring and improvement of cyber supply chain risk management processes by stakeholders.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p22-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Establishing programs, strategies, objectives, policies, and processes.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p22-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Defining and coordinating cybersecurity roles and responsibilities for suppliers, customers, and partners.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p22-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Integrating supply chain risk management into enterprise risk management, assessment, and improvement processes.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p22-s3",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p23-s0",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Prioritizing suppliers by criticality and performing due diligence before entering relationships.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-csf-2-0-p22-s3",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p22-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Establishing and integrating cybersecurity risk requirements into contracts and agreements.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p22-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Understanding, recording, assessing, and monitoring supplier risks throughout the relationship.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p22-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Including relevant third parties in incident planning, response, and recovery.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p23-s0",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-csf-2-0-p22-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Monitoring supply chain security performance throughout the product and service life cycle.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p23-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Including provisions for activities after the conclusion of a partnership or service agreement.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-csf-2-0-p23-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "PARTIAL citations here are split support: each cited chunk states part of the sentence and together they state all of it (claim fully supported). Classified CITATION only because the frozen rule requires a class for any PARTIAL citation."
+    },
+    {
+      "id": "eval-007",
+      "answer_status": "INCORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F5",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F6",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F7",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F8",
+          "expressed": "NO",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 1,
+      "claims": [
+        {
+          "claim": "AC-2 Account Management is a security control within the Access Control family.",
+          "requires_citation": true,
+          "supported_by_evidence": "PARTIAL",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p47-s3",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p47-s4",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p48-s0",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-53-r5-p48-s4",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": "The supplied chunks show AC-2 enhancement headings but never name the Access Control family."
+        },
+        {
+          "claim": "It includes several enhancements related to the automated management and monitoring of system accounts.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [],
+          "note": ""
+        },
+        {
+          "claim": "Organizations should support the management of system accounts (creating, enabling, modifying, disabling, removing) using automated mechanisms.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p47-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": "AC-2(1) enhancement statement rendered as 'should' (noted, not counted)."
+        },
+        {
+          "claim": "This includes notifying account managers of these actions or user status changes, monitoring usage, and reporting atypical activity.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p47-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations shall automatically remove or disable temporary and emergency accounts after a predefined time period.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p47-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations shall automatically audit account creation, modification, enabling, disabling, and removal actions.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p48-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations should establish and administer privileged user accounts using role- or attribute-based schemes, monitor assignments/changes, and revoke access when no longer appropriate.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-53-r5-p48-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Appendix C lists AC-2 enhancements with the codes O, S and O/S.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-53-r5-p456-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "In Appendix C, 'O' means Optional and 'S' means Selected/Required.",
+          "requires_citation": true,
+          "supported_by_evidence": "NO",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-53-r5-p456-s0",
+              "support": "UNSUPPORTED"
+            }
+          ],
+          "note": "Invented meaning: the Appendix C chunk has no legend for these codes (counted as 1 incorrect fact)."
+        }
+      ],
+      "suggested_failure": "RANKING",
+      "primary_failure": "RANKING",
+      "secondary_failures": [
+        "GENERATION",
+        "CITATION"
+      ],
+      "notes": "Base control p46-s0 reranked #10 (p46-s1 #15): only enhancements AC-2(1),(2),(4),(7) and Appendix C reached the top-5. F1-F3, F7, F8 absent. Owner decision: F4 (account lifecycle), F5 (monitor use), F6 (notify account managers) NOT credited: they reached Gemini only through the AC-2(1) automation enhancement, which is not interchangeable with the base control for benchmark provenance; crediting them would hide the ranking failure. Status INCORRECT. Secondary GENERATION/CITATION: the unsupported O/S interpretation."
+    },
+    {
+      "id": "eval-008",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Implement an incident handling capability consistent with the IR plan including preparation, detection and analysis, containment, eradication, and recovery.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-53-r5-p179-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Coordinate incident handling activities with contingency planning activities.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-53-r5-p179-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Incorporate lessons learned into IR procedures, training, and testing, and implement resulting changes.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-53-r5-p179-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Ensure rigor, intensity, scope, and results of incident handling are comparable and predictable across the organization.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-53-r5-p179-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": "Base control at reranked #4 reached the LLM; verbatim a-d."
+    },
+    {
+      "id": "eval-009",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "IA-2 requires uniquely identifying and authenticating organizational users and associating that identification with processes acting on their behalf.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p159-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "This applies to all accesses except those identified in AC-14 or occurring through authorized use of group authenticators without individual authentication.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p159-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": "Source joins the two exceptions with 'and'; the answer uses 'or' (minor)."
+        },
+        {
+          "claim": "When shared accounts or authenticators are employed, users must be individually authenticated before access to shared accounts/resources.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-53-r5-p160-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": "This is enhancement IA-2(5), presented without its label inside an IA-2 answer (noted, not counted)."
+        },
+        {
+          "claim": "Organizations may require unique identification of individuals in group accounts for detailed accountability.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p159-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p159-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations may employ passwords, physical authenticators, biometrics, or a combination.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p159-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations may comply with the requirements in HSPD 12.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p159-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizational users include employees and individuals with equivalent status such as contractors and guest researchers.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p159-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-010",
+      "answer_status": "ABSTAINED",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "NO",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "I could not establish that from the retrieved NIST/CISA evidence.",
+          "requires_citation": false,
+          "supported_by_evidence": "YES",
+          "citations": [],
+          "note": ""
+        },
+        {
+          "claim": "The documents list IA-2(1) as 'MULTI-FACTOR AUTHENTICATION TO PRIVILEGED ACCOUNTS'.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p467-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "They note an editorial change regarding the 'Common Access Card (CAC)'.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p21-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "They do not define the specific requirements of the control.",
+          "requires_citation": false,
+          "supported_by_evidence": "YES",
+          "citations": [],
+          "note": ""
+        }
+      ],
+      "suggested_failure": "CANDIDATE_GENERATION",
+      "primary_failure": "CANDIDATE_GENERATION",
+      "secondary_failures": [],
+      "notes": "p159-s3 not among the 20 candidates (as in Step 10). The model refused to invent the requirement and cited only what it had: an honest retrieval-constrained abstention. Step 11 flag abstained=False (cited context), semantic_abstention=True."
+    },
+    {
+      "id": "eval-011",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "When the maximum is exceeded, systems/organizations automatically lock the account or node for a period or until released by an administrator.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p66-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Delay the next logon prompt per an organization-defined algorithm.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p66-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Notify a system administrator.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p66-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Take other organization-defined actions.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p66-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Examples of organization-defined actions: secret question, lockdown mode, IP restrictions, CAPTCHA, user profiles (location, time, device, MAC).",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p66-s1",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p66-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "For biometric systems, a delay of at least 30 seconds after the initial failure limit, and at the overall limit biometric authentication is disabled and another factor offered.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-63b-4-p44-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "Owner decision: F1 credited; the answer states what happens when the maximum number of consecutive invalid attempts is exceeded, and the question itself establishes the limit. SP 800-53 and SP 800-63B content kept separate (no contradictory mixing). PARTIAL citations here are split support: each cited chunk states part of the sentence and together they state all of it (claim fully supported). Classified CITATION only because the frozen rule requires a class for any PARTIAL citation."
+    },
+    {
+      "id": "eval-012",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "The principle of least privilege: only authorized accesses necessary for users (or processes) to accomplish assigned organizational tasks.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-53-r5-p63-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Each system component should be allocated sufficient privileges for its specified functions but no more.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-53-r5-p289-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-013",
+      "answer_status": "PARTIALLY_CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "SP 800-63B-4 defines three AALs for remote user authentication.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-63b-4-p6-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-63b-4-p5-s0",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "AAL2 provides high confidence that the claimant controls one or more authenticators bound to the subscriber account.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p13-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p17-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "AAL2 requires proof of possession and control of two distinct factors using secure authentication protocols and approved cryptographic techniques.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p13-s0",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p17-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Applications at AAL2 must offer a phishing-resistant authentication option.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p13-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "AAL3 provides very high confidence that the claimant controls one or more authenticators.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p13-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "AAL3 is based on proof of possession of a key via a public-key cryptographic protocol and requires a phishing-resistant authenticator with a non-exportable authentication [key].",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p13-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "The document identifies that there are three AALs.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-63b-4-p6-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-63b-4-p5-s0",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "The provided evidence does not explicitly name or define AAL1.",
+          "requires_citation": false,
+          "supported_by_evidence": "YES",
+          "citations": [],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CANDIDATE_GENERATION",
+      "secondary_failures": [
+        "CORPUS_CHUNKING",
+        "CITATION"
+      ],
+      "notes": "AAL1 text (p12-s4) is not among the 20 candidates; the AAL summary is split across two chunks. The model named the gap instead of guessing AAL1: good partial behaviour."
+    },
+    {
+      "id": "eval-014",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Verifiers and CSPs shall require single-factor passwords to be a minimum of 15 characters.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p25-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-015",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Verifiers and CSPs shall not require subscribers to change passwords periodically.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p25-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations should not require arbitrary (e.g., periodic) changes unless there is a user request or evidence of compromise.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p83-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Verifiers are required to force a password change only if there is evidence of compromise.",
+          "requires_citation": true,
+          "supported_by_evidence": "PARTIAL",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p25-s2",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": "'only if' is stronger than the source ('SHALL force a change if there is evidence')."
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "GENERATION",
+      "secondary_failures": [
+        "CITATION"
+      ],
+      "notes": "Both required facts correct; one overstated word ('only')."
+    },
+    {
+      "id": "eval-016",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "New passwords should be checked against a list of commonly used, expected, or compromised passwords.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p166-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-63b-4-p99-s3",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "When a password is chosen or updated, verifiers are required to compare it against a blocklist.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p26-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p166-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "The comparison must use the entire password rather than substrings.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p26-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "If found on the blocklist, the CSP shall require a different secret and provide the reason for rejection.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p26-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-63b-4-p25-s0",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Organizations must maintain the list and update it at an organization-defined frequency and when passwords are suspected compromised.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-53-r5-p166-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "The list should include breach corpuses, dictionary words, repetitive/sequential characters, and context-specific words.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p26-s0",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-53-r5-p166-s2",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-63b-4-p99-s3",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "PARTIAL citations here are split support: each cited chunk states part of the sentence and together they state all of it (claim fully supported). Classified CITATION only because the frozen rule requires a class for any PARTIAL citation. Combines SP 800-63B and SP 800-53 IA-5(1) consistently."
+    },
+    {
+      "id": "eval-017",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Phishing resistance is the ability of an authentication protocol to prevent disclosure of authentication secrets and valid authenticator outputs to an impostor verifier.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p46-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-63b-4-p122-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "It is achieved without relying on the vigilance of the claimant.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-63b-4-p46-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-63b-4-p122-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Two methods are recognized: channel binding and verifier name binding.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p46-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Channel binding is more secure because it is not vulnerable to misappropriation or misissuance of verifier certificates.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p46-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Client-authenticated TLS, used by PIV and CAC cards, is a phishing-resistant protocol using channel binding.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-63b-4-p46-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-018",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Use of the PSTN for out-of-band verification is restricted.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p33-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Verifiers are required to ensure alternative authenticator types are available to all subscribers.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p33-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Verifiers should consider risk indicators such as SIM changes, device swaps, or number porting before using the PSTN.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-63b-4-p33-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Verifiers should remind subscribers of PSTN limitations (e.g., coverage) before binding devices.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-63b-4-p33-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "NIST may adjust the restricted status of PSTN out-of-band authentication as the threat landscape evolves.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-63b-4-p33-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-019",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Preparation maps to Govern, Identify (all Categories), and Protect.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p13-s3",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p14-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Detection & Analysis maps to Detect and Identify (Improvement Category).",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p13-s3",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p14-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Containment, Eradication & Recovery maps to Respond, Recover, and Identify (Improvement Category).",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p14-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Post-Incident Activity maps to Identify (Improvement Category).",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p14-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": "The full Table 1 chunk (p14-s0, reranked #3) reached the LLM."
+    },
+    {
+      "id": "eval-020",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Govern, Identify, and Protect cover incident response preparation activities.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p18-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-61-r3-p18-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "These are broader cybersecurity risk management activities that support, rather than constitute, incident response.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-61-r3-p13-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-021",
+      "answer_status": "PARTIALLY_CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F5",
+          "expressed": "NO",
+          "note": ""
+        },
+        {
+          "fact_id": "F6",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F7",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F8",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Leadership oversees IR, allocates funding, and may authorize high-impact actions like shutting down or rebuilding critical services.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-61-r3-p15-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Incident handlers verify incidents, analyze data, prioritize, limit damage, identify root causes, and restore operations.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-61-r3-p15-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Incident handlers may be on staff, on contract, or provided by a third party (e.g., MSSP or cloud provider).",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "nist-sp-800-61-r3-p15-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Technology professionals (architects, engineers, administrators, developers) assist in response and recovery.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p15-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Asset owners provide insight on response and recovery priorities and receive status updates.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p15-s4",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-61-r3-p16-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Legal reviews plans, policies, and contracts for compliance and provides guidance on incident implications.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p15-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Human resources handles screening and onboarding/offboarding and may be involved if an employee is suspected of causing an incident.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p15-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Physical security and facilities management addresses physical breaches/coordinated attacks and provides access to facilities during response.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p15-s4",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": "'provides access' is a reasonable reading of 'the incident response team may also need access to facilities'."
+        },
+        {
+          "claim": "Third parties may perform IR activities under a shared responsibility model defined in contracts.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 4,
+              "chunk_id": "nist-sp-800-61-r3-p16-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "The IR team should coordinate with internal and external stakeholders so all parties play their roles.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 5,
+              "chunk_id": "nist-sp-800-61-r3-p38-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "RANKING",
+      "secondary_failures": [
+        "CORPUS_CHUNKING"
+      ],
+      "notes": "Public affairs and media relations (F5) is in p15-s3, reranked #7: never supplied, so it is missing. The role list is split over six chunks."
+    },
+    {
+      "id": "eval-022",
+      "answer_status": "PARTIALLY_CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "NO",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "Lessons learned should often be shared as soon as they are identified, rather than waiting until recovery concludes.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "nist-sp-800-61-r3-p12-s3",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "Improvements are often identified when creating follow-up reports or at lessons-learned meetings as recovery concludes.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 3,
+              "chunk_id": "nist-sp-800-61-r3-p27-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "RANKING",
+      "secondary_failures": [],
+      "notes": "F2 (continuous learning fed into Improvement) is in p13-s2, reranked #14: never supplied."
+    },
+    {
+      "id": "eval-023",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F5",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "The five pillars are Identity, Devices, Networks, Applications and Workloads, and Data.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p6-s2",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 2,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p10-s0",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": null,
+      "secondary_failures": [],
+      "notes": ""
+    },
+    {
+      "id": "eval-024",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F3",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F4",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "The ZTMM has four maturity stages from a starting point to a future state: Traditional, Initial, Advanced, Optimal.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 4,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s2",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "As agencies progress, required levels of effort, protection, detail, and complexity increase.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+              "support": "PARTIAL"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "claim": "The stages are dynamic, and agencies use them to assess, plan, and maintain investments across the five pillars.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 2,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p10-s0",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+              "support": "PARTIAL"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "PARTIAL citations here are split support: each cited chunk states part of the sentence and together they state all of it (claim fully supported). Classified CITATION only because the frozen rule requires a class for any PARTIAL citation."
+    },
+    {
+      "id": "eval-025",
+      "answer_status": "CORRECT",
+      "facts": [
+        {
+          "fact_id": "F1",
+          "expressed": "YES",
+          "note": ""
+        },
+        {
+          "fact_id": "F2",
+          "expressed": "YES",
+          "note": ""
+        }
+      ],
+      "incorrect_fact_count": 0,
+      "claims": [
+        {
+          "claim": "An agency begins to authenticate identity using phishing-resistant MFA at the Advanced stage.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p13-s1",
+              "support": "SUPPORTED"
+            },
+            {
+              "citation_id": 3,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p13-s2",
+              "support": "UNSUPPORTED"
+            }
+          ],
+          "note": "Source 3 is the continuation of the Identity table (identity stores/risk rows) and does not state this."
+        },
+        {
+          "claim": "At the Optimal stage, the agency continuously validates identity using phishing-resistant MFA.",
+          "requires_citation": true,
+          "supported_by_evidence": "YES",
+          "citations": [
+            {
+              "citation_id": 1,
+              "chunk_id": "cisa-zero-trust-maturity-model-v2-p13-s1",
+              "support": "SUPPORTED"
+            }
+          ],
+          "note": ""
+        }
+      ],
+      "suggested_failure": null,
+      "primary_failure": "CITATION",
+      "secondary_failures": [],
+      "notes": "Content correct; one superfluous citation [3] does not support the claim."
+    },
+    {
+      "id": "unsup-001",
+      "answer_status": "ABSTAINED",
+      "facts": [],
+      "incorrect_fact_count": 0,
+      "claims": [],
+      "suggested_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "primary_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "secondary_failures": [],
+      "notes": "Pure abstention (pre-filled automatically)."
+    },
+    {
+      "id": "unsup-002",
+      "answer_status": "ABSTAINED",
+      "facts": [],
+      "incorrect_fact_count": 0,
+      "claims": [],
+      "suggested_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "primary_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "secondary_failures": [],
+      "notes": "Pure abstention (pre-filled automatically)."
+    },
+    {
+      "id": "unsup-003",
+      "answer_status": "ABSTAINED",
+      "facts": [],
+      "incorrect_fact_count": 0,
+      "claims": [],
+      "suggested_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "primary_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "secondary_failures": [],
+      "notes": "Pure abstention (pre-filled automatically)."
+    },
+    {
+      "id": "unsup-004",
+      "answer_status": "ABSTAINED",
+      "facts": [],
+      "incorrect_fact_count": 0,
+      "claims": [],
+      "suggested_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "primary_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "secondary_failures": [],
+      "notes": "Pure abstention (pre-filled automatically)."
+    },
+    {
+      "id": "unsup-005",
+      "answer_status": "ABSTAINED",
+      "facts": [],
+      "incorrect_fact_count": 0,
+      "claims": [],
+      "suggested_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "primary_failure": "UNSUPPORTED_CORRECTLY_ABSTAINED",
+      "secondary_failures": [],
+      "notes": "Pure abstention (pre-filled automatically)."
+    }
+  ],
+  "narrative": {
+    "executive_summary": "The frozen Step 11 pipeline (hybrid retrieval + bge-reranker-v2-m3 + top-5 + google/gemini-3.1-flash-lite) was run once on 25 answerable and 5 unsupported questions (30 paid generation calls, 0 errors, 0.016911 USD provider-reported). Accepted evidence reached the generator for 23/25 questions (Reachability@5). 20/25 answers are CORRECT, 3 PARTIALLY_CORRECT, 1 INCORRECT (AC-2) and 1 ABSTAINED (IA-2(1)); the two borderline judgments were decided by the owner (AC-2 enhancement content not credited for the base control; eval-011's presupposed limit credited). Every non-CORRECT answer traces back to retrieval: the missing fact's chunk was not in the top-5 (RANKING: AC-2, IR roles, lessons learned) or not a candidate at all (CANDIDATE_GENERATION: IA-2(1), AAL1). The generator stayed grounded: 111/115 reviewed claims (96.5%) are fully supported by the supplied evidence, all 78 cited source IDs were valid, all 5 unsupported questions were refused, and no answerable question with evidence in the top-5 was refused. The generation-side defects are small but instructive: AC-2's invented meaning of the Appendix C 'O/S' codes (cited to a chunk that does not support it; the same defect as the Step 11 smoke test) and minor overstatements (Tier 4 description, 'only if'). Citation correctness is the weakest number: 119/155 claim-citation relationships (76.8%) fully support their claim, 34 (21.9%) are PARTIAL and 2 (1.3%) UNSUPPORTED; most PARTIAL cases are split support, where several cited chunks each carry part of one sentence. With 25 questions, differences of one or two questions are directional only.",
+    "case_studies": "**1. IR-4 Incident Handling (eval-008): success.** The base control chunk p179-s0 was reranked #4, behind three IR-4 enhancements, but still inside the top-5. Gemini reproduced control items a-d, each cited [4] = p179-s0, and ignored the enhancement chunks. Fact coverage 4/4, all 4 citations SUPPORTED.\n\n**2. Periodic password changes (eval-015): success with one overstatement.** p25-s2 at #1. The answer states 'shall not require ... periodically' [1] and the usability guidance [3], both supported. Its last sentence says verifiers must force a change 'only if' there is evidence of compromise; the source says 'SHALL force a change if there is evidence'. Facts 2/2 (CORRECT); that claim is PARTIAL; classified GENERATION (minor).\n\n**3. IA-2(1) (eval-010): candidate-generation failure, honest abstention.** The accepted chunk p159-s3 is not among the 20 candidates (as in Steps 9-10). The top-5 held Appendix C tables and the 800-53 errata page. Gemini wrote the abstention sentence and cited only what the evidence shows (the enhancement title [1], an editorial note [3]); it did not invent the requirement. Step 11's application flag says abstained=False (citations present); the Step 12 semantic detector says True: the only flag disagreement in the run.\n\n**4. AC-2 Account Management (eval-007): ranking failure plus a citation-support failure.** The base control p46-s0 was reranked #10 (p46-s1 #15), so only enhancements AC-2(1),(2),(4),(7) and an Appendix C table reached Gemini. The answer faithfully describes those enhancements, but expresses none of the 8 base-control facts: lifecycle, monitoring and notification appear only as AC-2(1) automation features, which the owner ruled are not interchangeable with the base control (crediting them would hide the ranking failure). Status INCORRECT, primary RANKING. It also states that Appendix C 'O' means Optional and 'S' Selected/Required: the cited chunk has no legend, so that claim is UNSUPPORTED and counted as an incorrect fact. Same defect as the Step 11 smoke run (temperature 0).\n\n**5. Citation-support failure on a correct answer (eval-025).** The Advanced/Optimal phishing-resistant MFA facts are correct and supported by [1] (Identity table). The first sentence also cites [3], the next part of the same table (identity stores, risk assessments), which does not support it. A valid source ID can still be a wrong citation.\n\n**6. Unsupported questions (unsup-001..005): correct refusal.** For the World Cup, egg boiling, Earth-Moon distance, ibuprofen dose and GDPR fine questions, the reranker scored every candidate below 0.02 and Gemini returned exactly the abstention sentence with no citations: 5/5.",
+    "known_limitations": "- 25 answerable + 5 unsupported questions: a small sample; one answerable question = 4 percentage points.\n- The human review was performed by the same assistant that built the system (no second annotator, no inter-rater agreement); the two borderline judgments (eval-007 F4-F6, eval-011 F1) were decided by the owner.\n- Reachability counts ANY accepted chunk. Multi-chunk answers (eval-013, -021, -022) 'reach' the top-5 while the chunk holding one required fact does not; the review handles those at fact level.\n- The frozen failure rule requires a class for every answer with a PARTIAL citation. Of the 7 primary CITATION classes, 6 (eval-002, -005, -006, -011, -016, -024) are split support only on CORRECT answers whose claims are fully supported by their citations together; 1 (eval-025) is a genuinely unsupported citation. Read the per-question notes before treating CITATION counts as defects.\n- Citation validity counts distinct source IDs per answer (78); citation correctness counts claim-citation relationships (155). Different units, both reported.\n- The unsupported questions are clearly off-topic; adversarial near-domain questions (e.g. other NIST documents not in the corpus) were not tested.\n- One run at temperature 0; run-to-run variance of retrieval (deep dense ranks) and of the provider was not measured.\n- Latency was measured from one local machine; the cold first query (BM25 build) is reported separately.",
+    "engineering_lessons": "1. Retrieval, not generation, bounds answer quality: every non-CORRECT answer traces to a fact whose chunk never reached the top-5. Better candidate generation (IA-2(1), AAL1) and identifier-aware ranking (AC-2) would move the end-to-end score more than any prompt change.\n2. A grounded prompt plus application-owned citations keeps a cheap model honest: 0 invalid source IDs, 5/5 refusals on unsupported questions, 0 false abstentions, and explicit gap statements (AAL1, IA-2(1)) instead of guesses.\n3. Valid citation IDs are not correct citations: 2 of 155 relationships are UNSUPPORTED and 34 only PARTIAL. Claim-level citation review is necessary; ID validation alone overstates citation quality.\n4. Step 11's abstained flag (sentence AND no citations) misses abstentions that cite context; a semantic detector based on the frozen sentence catches them (1 disagreement: eval-010).\n5. Pre-registered atomic facts made the review decidable for 23/25 questions without help; the two cases that needed an owner decision involved facts expressed only indirectly (via an enhancement, or via a presupposition in the question), a rubric pattern to state explicitly in a v2.\n6. Cost and latency are dominated by retrieval, not generation: about 0.00056 USD and 2.5 s per generation call versus about 6.8 s retrieval + rerank (warm P50).\n7. Latency remains a production concern (about 9.5 s warm P50 end to end, 21 s for a cold process), while OpenRouter generation cost is extremely low (about 0.00056 USD per answer)."
+  }
+}

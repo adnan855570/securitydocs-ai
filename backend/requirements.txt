@@ -1,0 +1,39 @@
+# Step 14 (security): fastapi 0.115.12 pinned starlette 0.46.2, which has published
+# advisories (multipart DoS, Range parsing, Host/path URL reconstruction, StaticFiles
+# on Windows, HTTPEndpoint method dispatch). None was reachable by this app's
+# routes, but the deployment must not ship them. fastapi 0.141.1 allows a fixed
+# starlette; the full test suite passed unchanged after the upgrade.
+fastapi==0.141.1
+starlette==1.7.0
+uvicorn[standard]==0.34.2
+pydantic==2.11.4
+pydantic-settings==2.9.1
+# 1.1.0 -> 1.2.2: advisory in set_key()/unset_key() (symlink following); not used here.
+python-dotenv==1.2.2
+# Step 14: CA bundle used by httpx/pinecone for TLS. Versions before 2026.10.18
+# trusted a root whose intermediate CA keys were compromised (on-path TLS
+# interception risk for the OpenRouter/Pinecone API keys). Pinned explicitly
+# because it is otherwise an unpinned transitive dependency.
+certifi==2026.10.19
+
+# Ingestion: PDF text extraction
+pymupdf==1.28.2
+
+# Chunking: only LangChain's text splitters, not the full LangChain framework
+langchain-text-splitters==1.1.3
+
+# Embeddings: plain HTTP calls to OpenRouter (no SDK needed)
+httpx==0.28.1
+
+# Vector storage: official Pinecone SDK (no LangChain integration)
+pinecone==10.0.0
+
+# Step 13 rate limiting: client for the SHARED quota store (Redis-compatible).
+# Imported only when RATE_LIMIT_STORE=redis; local development uses the
+# in-memory store and needs no Redis server. Nothing is provisioned yet (Step 15).
+redis==8.0.1
+
+# Install together with constraints.txt, which also fixes the indirect packages:
+#   pip install -r requirements.txt -c constraints.txt
+# (pytest lives in requirements-dev.txt since Step 15, so the Docker image
+# installs only what the API needs at runtime.)

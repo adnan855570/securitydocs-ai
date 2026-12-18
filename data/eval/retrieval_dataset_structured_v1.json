@@ -1,0 +1,365 @@
+{
+  "version": "retrieval-structured-v1",
+  "description": "Step 8 benchmark for the structured-v1 corpus. Same 25 questions, categories and answer evidence as retrieval-v1; relevant_vector_ids are generated from the chunking-independent evidence anchors (data/eval/evidence_anchors_v1.json), which reproduce retrieval-v1 and retrieval-cleaned-v1 exactly. Relevance comes from the corpus, never from retrieval results.",
+  "namespace": "structured-v1",
+  "cases": [
+    {
+      "id": "eval-001",
+      "question": "What are the six Functions of the NIST Cybersecurity Framework 2.0 Core?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p31-s1",
+        "nist-csf-2-0-p8-s1",
+        "nist-sp-800-61-r3-p13-s0",
+        "nist-sp-800-61-r3-p7-s0"
+      ],
+      "expected_sources": [
+        "nist-csf-2.0.pdf",
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "Each chunk names all six Functions (Govern, Identify, Protect, Detect, Respond, Recover). CSF p8-c1 = Core structure; p31-c2 = glossary 'CSF Function'. SP 800-61r3 restates all six as CSF 2.0 Functions. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-002",
+      "question": "What is the purpose of the GOVERN function in NIST CSF 2.0?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p21-s0",
+        "nist-csf-2-0-p8-s1",
+        "nist-sp-800-61-r3-p13-s0"
+      ],
+      "expected_sources": [
+        "nist-csf-2.0.pdf",
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "All contain the GOVERN (GV) definition: risk management strategy, expectations and policy are established, communicated, and monitored. p8-c1 also explains its role for the other five Functions. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-003",
+      "question": "What does the RECOVER function of the Cybersecurity Framework do?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p27-s5",
+        "nist-csf-2-0-p9-s1",
+        "nist-sp-800-61-r3-p13-s0"
+      ],
+      "expected_sources": [
+        "nist-csf-2.0.pdf",
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "RECOVER (RC): assets and operations affected by a cybersecurity incident are restored. p9-c2 adds 'timely restoration of normal operations'; p27-c3 is the Core listing with RC.RP. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-004",
+      "question": "What are the four CSF Tiers?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p12-s2",
+        "nist-csf-2-0-p31-s2"
+      ],
+      "expected_sources": [
+        "nist-csf-2.0.pdf"
+      ],
+      "notes": "Both name Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), Adaptive (Tier 4). p12-c4 = Section 3.2; p31-c3 = glossary 'CSF Tier'. The Appendix B table (p29) only shows Tier 1 per chunk and is not counted. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-005",
+      "question": "What is a CSF Organizational Profile?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p11-s1",
+        "nist-csf-2-0-p31-s1",
+        "nist-csf-2-0-p6-s0",
+        "nist-csf-2-0-p6-s1"
+      ],
+      "expected_sources": [
+        "nist-csf-2.0.pdf"
+      ],
+      "notes": "p11-c1 (Section 3.1): describes an organization's current and/or target cybersecurity posture in terms of the Core's outcomes; Current vs Target Profile. p31-c2: glossary definition. p6-c1/p6-c2 (Section 1 overview, overlapping chunks): 'a mechanism for describing an organization's current and/or target cybersecurity posture' (added in a post-run ground-truth audit; does not change this case's rank). | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-006",
+      "question": "What does the CSF category GV.SC cover?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-csf-2-0-p22-s3"
+      ],
+      "expected_sources": [
+        "nist-csf-2.0.pdf"
+      ],
+      "notes": "Cybersecurity Supply Chain Risk Management (GV.SC) definition plus GV.SC-01..04. The p20 category table only lists the name/ID and is not counted. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-007",
+      "question": "What is AC-2 Account Management?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p46-s0",
+        "nist-sp-800-53-r5-p46-s1"
+      ],
+      "expected_sources": [
+        "nist-sp-800-53-r5.pdf"
+      ],
+      "notes": "p46-c1 = AC-2 heading + control items a-f; p46-c2 = control items g-l. Appendix summary tables mentioning AC-2 are not counted. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-008",
+      "question": "What does control IR-4 Incident Handling require?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p179-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-53-r5.pdf"
+      ],
+      "notes": "IR-4 control: incident handling capability covering preparation, detection and analysis, containment, eradication, and recovery; coordination with contingency planning; lessons learned. Split across c1/c2. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-009",
+      "question": "What does IA-2 Identification and Authentication (Organizational Users) require?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p159-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-53-r5.pdf"
+      ],
+      "notes": "Control statement: uniquely identify and authenticate organizational users. The IA-2 heading itself is alone in p159-c0 (page-header + heading only), which is not answer-bearing. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-010",
+      "question": "What does control enhancement IA-2(1) require?",
+      "category": "exact_identifier",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p159-s3"
+      ],
+      "expected_sources": [
+        "nist-sp-800-53-r5.pdf"
+      ],
+      "notes": "IA-2(1) Multi-factor Authentication to Privileged Accounts: 'Implement multi-factor authentication for access to privileged accounts' + factor definitions. Appendix table row (p468-c0) only names it. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-011",
+      "question": "What should a system do after a user enters the wrong password too many times in a row?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p66-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-53-r5.pdf"
+      ],
+      "notes": "AC-7 Unsuccessful Logon Attempts control text: limit consecutive invalid attempts; lock account/node, delay next prompt, notify admin. Heading is stranded in p66-c0 (not answer-bearing). REVIEW: p66-c2 (AC-7 discussion: 'automatic lockouts ... are usually temporary', delay algorithms) is borderline supporting evidence; deliberately NOT counted because it only discusses lockouts rather than stating the requirement. Counting it would move this case from rank 3 to rank 1. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": true
+    },
+    {
+      "id": "eval-012",
+      "question": "Which principle says users and processes should only get the access needed for their assigned tasks?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-53-r5-p289-s4",
+        "nist-sp-800-53-r5-p314-s3",
+        "nist-sp-800-53-r5-p63-s2"
+      ],
+      "expected_sources": [
+        "nist-sp-800-53-r5.pdf"
+      ],
+      "notes": "p63-c3: AC-6 Least Privilege control statement and discussion. p289-c4: SA-8(14) 'The principle of least privilege states that each system component is allocated sufficient privileges ... but no more'. p314-c4: SA-17(7) restates the same principle (both added in a post-run ground-truth audit; neither was retrieved, so the score is unchanged). | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-013",
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p12-s4",
+        "nist-sp-800-63b-4-p13-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-63b-4.pdf"
+      ],
+      "notes": "High-level AAL summary split across two chunks: c0 = AAL1 (+ start of AAL2), c1 = AAL2 and AAL3. Neither alone lists all three; each is partial answer evidence. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-014",
+      "question": "According to SP 800-63B-4, what is the minimum length for a password used as a single authentication factor?",
+      "category": "document_specific",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p25-s1"
+      ],
+      "expected_sources": [
+        "nist-sp-800-63b-4.pdf"
+      ],
+      "notes": "Both contain: 'SHALL require passwords that are used as a single-factor authentication mechanism to be a minimum of 15 characters'. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-015",
+      "question": "Should organizations force users to change their passwords periodically?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p25-s2"
+      ],
+      "expected_sources": [
+        "nist-sp-800-63b-4.pdf"
+      ],
+      "notes": "'Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically' (force a change only on evidence of compromise). | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-016",
+      "question": "Should new passwords be checked against a list of commonly used or compromised passwords?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p26-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-63b-4.pdf"
+      ],
+      "notes": "Verifiers SHALL compare the prospective secret against a blocklist of commonly used, expected, or compromised passwords; c1 lists examples (breach corpuses, dictionary words). | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-017",
+      "question": "What is phishing resistance in authentication?",
+      "category": "definition",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p46-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-63b-4.pdf"
+      ],
+      "notes": "Section 3.2.5: ability of the authentication protocol to prevent disclosure of secrets/outputs to an impostor verifier without relying on claimant vigilance. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-018",
+      "question": "Is using SMS or voice calls over the telephone network for out-of-band authentication restricted?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-63b-4-p33-s2",
+        "nist-sp-800-63b-4-p33-s3"
+      ],
+      "expected_sources": [
+        "nist-sp-800-63b-4.pdf"
+      ],
+      "notes": "Section 3.1.3.3: use of the PSTN for out-of-band verification is restricted (Sec. 3.2.9); p34-c0: NIST may adjust the restricted status of PSTN out-of-band authentication. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-019",
+      "question": "How do the phases of the previous SP 800-61 incident response life cycle map to CSF 2.0 Functions?",
+      "category": "cross_section",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p14-s0"
+      ],
+      "expected_sources": [
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "Table 1: Preparation -> Govern/Identify/Protect; Detection & Analysis -> Detect; Containment, Eradication & Recovery -> Respond/Recover; Post-Incident Activity -> Identify (Improvement). p14-c2 repeats only the tail of the table and is not counted. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-020",
+      "question": "In SP 800-61 Rev. 3, which CSF Functions cover incident response preparation activities?",
+      "category": "cross_section",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p13-s2",
+        "nist-sp-800-61-r3-p13-s3",
+        "nist-sp-800-61-r3-p14-s0",
+        "nist-sp-800-61-r3-p18-s0",
+        "nist-sp-800-61-r3-p18-s1"
+      ],
+      "expected_sources": [
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "p13-c3: preparation activities of Govern, Identify, and Protect; p14-c1: Preparation -> Govern/Identify/Protect; p18-c1: Table 2 covers Preparation (Govern, Identify, and Protect). | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-021",
+      "question": "Who is involved in incident response according to SP 800-61 Rev. 3, and what are their roles?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p14-s2",
+        "nist-sp-800-61-r3-p15-s0",
+        "nist-sp-800-61-r3-p15-s1",
+        "nist-sp-800-61-r3-p15-s2",
+        "nist-sp-800-61-r3-p15-s3",
+        "nist-sp-800-61-r3-p15-s4"
+      ],
+      "expected_sources": [
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "Section 2.2 role list spans five chunks: leadership, incident handlers (c1-c2), technology professionals, legal (c3), public affairs (c4), HR, physical security, asset owners (p16-c1). | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-022",
+      "question": "When should lessons learned from incident response be shared?",
+      "category": "semantic",
+      "relevant_vector_ids": [
+        "nist-sp-800-61-r3-p12-s3",
+        "nist-sp-800-61-r3-p13-s2"
+      ],
+      "expected_sources": [
+        "nist-sp-800-61-r3.pdf"
+      ],
+      "notes": "p12-c2: shared as soon as they are identified, not delayed until after recovery concludes. p13-c3: lessons from all Functions feed the Improvement category; organizations can learn new lessons at all times. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-023",
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "cisa-zero-trust-maturity-model-v2-p10-s0",
+        "cisa-zero-trust-maturity-model-v2-p6-s2"
+      ],
+      "expected_sources": [
+        "cisa-zero-trust-maturity-model-v2.pdf"
+      ],
+      "notes": "Both name Identity, Devices, Networks, Applications and Workloads, and Data. Figure captions and pillar tables are not counted. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-024",
+      "question": "What are the maturity stages in the CISA Zero Trust Maturity Model?",
+      "category": "list",
+      "relevant_vector_ids": [
+        "cisa-zero-trust-maturity-model-v2-p8-s0",
+        "cisa-zero-trust-maturity-model-v2-p8-s2",
+        "cisa-zero-trust-maturity-model-v2-p9-s0",
+        "cisa-zero-trust-maturity-model-v2-p9-s1"
+      ],
+      "expected_sources": [
+        "cisa-zero-trust-maturity-model-v2.pdf"
+      ],
+      "notes": "p8-c1 names Traditional -> Initial, Advanced, Optimal. p9-c1 defines Traditional and Initial; p9-c2 defines Advanced and Optimal. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    },
+    {
+      "id": "eval-025",
+      "question": "At which zero trust maturity stage does an agency use phishing-resistant MFA for identity authentication?",
+      "category": "document_specific",
+      "relevant_vector_ids": [
+        "cisa-zero-trust-maturity-model-v2-p13-s1"
+      ],
+      "expected_sources": [
+        "cisa-zero-trust-maturity-model-v2.pdf"
+      ],
+      "notes": "Identity pillar table, Authentication row: Advanced = begins to authenticate all identity using phishing-resistant MFA; Optimal = continuously validates identity with phishing-resistant MFA. | structured-v1: IDs derived from evidence-v1 anchors (scripts/build_ground_truth.py) and read before any structured retrieval run.",
+      "needs_review": false
+    }
+  ]
+}

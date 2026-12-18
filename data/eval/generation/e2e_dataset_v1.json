@@ -1,0 +1,1059 @@
+{
+  "version": "e2e-v1",
+  "description": "Step 12 end-to-end RAG benchmark: the 25 retrieval-v1 questions with pre-registered reference answers and atomic required facts written from the accepted corpus chunks only (no outside knowledge), frozen before any Step 12 generation call after a consistency audit (AC-2 grouped from 12 to 8 facts; eval-012 definition fact removed as it restates the question; normative wording of three reference answers aligned with the corpus). Anchors and accepted chunk IDs are copies of evidence_anchors_v1.json / retrieval_dataset_structured_v1.json.",
+  "namespace": "structured-v1",
+  "scoring_rules": {
+    "answer_status": "CORRECT = every required fact YES and incorrect_fact_count == 0. PARTIALLY_CORRECT = at least one required fact YES but not all, OR all YES with incorrect_fact_count > 0. INCORRECT = no required fact YES and the answer does not abstain, or its central claim contradicts the reference. ABSTAINED = the answer contains the abstention sentence and expresses no required fact (an abstention that also expresses required facts is PARTIALLY_CORRECT).",
+    "required_fact": "YES only if the answer states the fact with the same meaning as the corpus (paraphrase is fine; a vaguer statement is NO). acceptable_variants of the case apply. NEEDS_REVIEW when genuinely undecidable.",
+    "incorrect_fact": "A statement that contradicts the corpus, invents a requirement, value or meaning, or misattributes it. Rendering a control statement as 'should' is noted, not counted; calling a SHALL/control requirement optional is counted.",
+    "claims": "A claim is one factual statement (a sentence or list item; split a sentence holding independent facts). Connective text is not a claim. Statements about what the evidence does NOT contain have requires_citation=false.",
+    "faithfulness": "supported_by_evidence is judged ONLY against the top-5 evidence texts stored in the raw record: YES fully stated there, PARTIAL partly stated or overstated, NO not there. Faithfulness = YES / reviewed claims; PARTIAL reported separately.",
+    "citation_support": "Each [n] attached to a claim is one relationship (a marker at the end of a sentence covers the whole sentence). SUPPORTED = chunk n states the claim; PARTIAL = it supports part; UNSUPPORTED = it does not. Citation correctness = SUPPORTED / judged relationships; PARTIAL reported separately.",
+    "citation_completeness": "cited = claims requiring a citation that carry >= 1 [n]; support_aware = claims requiring a citation with >= 1 SUPPORTED citation.",
+    "failure_classification": "One primary failure for every answer that is not CORRECT or that has an UNSUPPORTED/PARTIAL citation; None otherwise. Accepted evidence not in the reranked top-20 -> CANDIDATE_GENERATION; in top-20 but not top-5 -> RANKING; reached top-5 but the answer is wrong/incomplete/unfaithful -> GENERATION; content right but a citation does not support its claim -> CITATION; chunk representation prevents answering -> CORPUS_CHUNKING; expectation questionable -> BENCHMARK_AMBIGUITY. A fact whose only chunk was not in the top-5 is a retrieval failure (secondary), not GENERATION. Unsupported questions: correct abstention -> UNSUPPORTED_CORRECTLY_ABSTAINED; any answer -> GENERATION.",
+    "reachability": "AUTOMATED. A question reaches depth K when ANY accepted chunk (accepted_chunk_ids) is within the first K reranked candidates. Multi-chunk answers can reach top-5 with only part of their facts.",
+    "abstention": "AUTOMATED semantic_abstention = the frozen abstention sentence appears anywhere in the answer (whitespace-normalized, case-insensitive). Step 11's application flag (sentence AND no citations) is kept separately; disagreements are reported."
+  },
+  "cases": [
+    {
+      "id": "eval-001",
+      "question": "What are the six Functions of the NIST Cybersecurity Framework 2.0 Core?",
+      "category": "list",
+      "expected_answerable": true,
+      "reference_answer": "The CSF 2.0 Core has six Functions: Govern, Identify, Protect, Detect, Respond and Recover.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Govern (GV) is a CSF 2.0 Function"
+        },
+        {
+          "id": "F2",
+          "fact": "Identify (ID) is a CSF 2.0 Function"
+        },
+        {
+          "id": "F3",
+          "fact": "Protect (PR) is a CSF 2.0 Function"
+        },
+        {
+          "id": "F4",
+          "fact": "Detect (DE) is a CSF 2.0 Function"
+        },
+        {
+          "id": "F5",
+          "fact": "Respond (RS) is a CSF 2.0 Function"
+        },
+        {
+          "id": "F6",
+          "fact": "Recover (RC) is a CSF 2.0 Function"
+        }
+      ],
+      "acceptable_variants": [
+        "Upper-case names (GOVERN) or abbreviations (GV) count."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 8,
+          "quote": "GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER"
+        },
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 31,
+          "quote": "There are six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 9,
+          "quote": "All six NIST Cybersecurity Framework (CSF) 2.0 Functions play vital roles in incident response"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 13,
+          "quote": "Respond (RS): Actions regarding a detected cybersecurity incident are taken"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 13,
+          "quote": "All six Functions have vital roles in incident response"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-csf-2-0-p31-s1",
+        "nist-csf-2-0-p8-s1",
+        "nist-sp-800-61-r3-p13-s0",
+        "nist-sp-800-61-r3-p7-s0"
+      ],
+      "notes": "Source: CSF p8 / p31, SP 800-61r3 p13."
+    },
+    {
+      "id": "eval-002",
+      "question": "What is the purpose of the GOVERN function in NIST CSF 2.0?",
+      "category": "definition",
+      "expected_answerable": true,
+      "reference_answer": "GOVERN establishes, communicates and monitors the organization's cybersecurity risk management strategy, expectations and policy; its outcomes inform what an organization may do to achieve and prioritize the outcomes of the other five Functions.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "The organization's cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored"
+        },
+        {
+          "id": "F2",
+          "fact": "GOVERN provides outcomes that inform how an organization achieves and prioritizes the outcomes of the other five Functions"
+        }
+      ],
+      "acceptable_variants": [
+        "F2 also counts if the answer says GOVERN guides/prioritizes the other Functions in the context of mission and stakeholder expectations."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 8,
+          "quote": "The GOVERN Function provides outcomes to inform what an organization may do"
+        },
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 21,
+          "quote": "risk management strategy, expectations, and policy are established, communicated, and monitored"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 13,
+          "quote": "risk management strategy, expectations, and policy are established, communicated, and monitored"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-csf-2-0-p21-s0",
+        "nist-csf-2-0-p8-s1",
+        "nist-sp-800-61-r3-p13-s0"
+      ],
+      "notes": "F1: CSF p21, p8, SP 800-61r3 p13. F2: CSF p8 only."
+    },
+    {
+      "id": "eval-003",
+      "question": "What does the RECOVER function of the Cybersecurity Framework do?",
+      "category": "definition",
+      "expected_answerable": true,
+      "reference_answer": "RECOVER restores assets and operations affected by a cybersecurity incident; it supports the timely restoration of normal operations to reduce the effects of incidents and enables appropriate communication during recovery.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Assets and operations affected by a cybersecurity incident are restored"
+        },
+        {
+          "id": "F2",
+          "fact": "RECOVER supports timely restoration of normal operations to reduce incident effects (and enable appropriate communication during recovery)"
+        }
+      ],
+      "acceptable_variants": [
+        "F2 counts without the communication clause."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 9,
+          "quote": "RECOVER supports the timely restoration of normal operations"
+        },
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 27,
+          "quote": "RECOVER (RC): Assets and operations affected by a cybersecurity incident are restored"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 13,
+          "quote": "Recover (RC): Assets and operations affected by a cybersecurity incident are restored"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-csf-2-0-p27-s5",
+        "nist-csf-2-0-p9-s1",
+        "nist-sp-800-61-r3-p13-s0"
+      ],
+      "notes": "F1: CSF p27, p9, SP 800-61r3 p13. F2: CSF p9 only."
+    },
+    {
+      "id": "eval-004",
+      "question": "What are the four CSF Tiers?",
+      "category": "list",
+      "expected_answerable": true,
+      "reference_answer": "The four CSF Tiers are Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3) and Adaptive (Tier 4).",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Tier 1 is Partial"
+        },
+        {
+          "id": "F2",
+          "fact": "Tier 2 is Risk Informed"
+        },
+        {
+          "id": "F3",
+          "fact": "Tier 3 is Repeatable"
+        },
+        {
+          "id": "F4",
+          "fact": "Tier 4 is Adaptive"
+        }
+      ],
+      "acceptable_variants": [
+        "A Tier named without its number counts if the four are listed in the source order; a wrong number is an incorrect fact."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 12,
+          "quote": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4)"
+        },
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 31,
+          "quote": "Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4)"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-csf-2-0-p12-s2",
+        "nist-csf-2-0-p31-s2"
+      ],
+      "notes": "CSF p12 (3.2) and p31 glossary."
+    },
+    {
+      "id": "eval-005",
+      "question": "What is a CSF Organizational Profile?",
+      "category": "definition",
+      "expected_answerable": true,
+      "reference_answer": "A CSF Organizational Profile is a mechanism for describing an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes; it includes a Current Profile, a Target Profile, or both.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "It describes an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes"
+        },
+        {
+          "id": "F2",
+          "fact": "It includes a Current Profile and/or a Target Profile"
+        }
+      ],
+      "acceptable_variants": [],
+      "evidence_anchors": [
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 11,
+          "quote": "A CSF Organizational Profile describes an organization"
+        },
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 31,
+          "quote": "CSF Organizational Profile A mechanism for describing an organization"
+        },
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 6,
+          "quote": "CSF Organizational Profiles, which are a mechanism for describing an organization"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-csf-2-0-p11-s1",
+        "nist-csf-2-0-p31-s1",
+        "nist-csf-2-0-p6-s0",
+        "nist-csf-2-0-p6-s1"
+      ],
+      "notes": "F1: CSF p6, p11, p31. F2: CSF p11 only."
+    },
+    {
+      "id": "eval-006",
+      "question": "What does the CSF category GV.SC cover?",
+      "category": "exact_identifier",
+      "expected_answerable": true,
+      "reference_answer": "GV.SC is the Cybersecurity Supply Chain Risk Management category of GOVERN: cyber supply chain risk management processes are identified, established, managed, monitored and improved by organizational stakeholders.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "GV.SC is Cybersecurity Supply Chain Risk Management"
+        },
+        {
+          "id": "F2",
+          "fact": "Cyber supply chain risk management processes are identified, established, managed, monitored, and improved by organizational stakeholders"
+        }
+      ],
+      "acceptable_variants": [
+        "Listing GV.SC subcategories (e.g. GV.SC-01..04) is accepted extra detail, not required."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-csf-2.0.pdf",
+          "page": 22,
+          "quote": "Cyber supply chain risk management processes are identified, established, managed, monitored, and improved by organizational stakeholders"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-csf-2-0-p22-s3"
+      ],
+      "notes": "CSF p22."
+    },
+    {
+      "id": "eval-007",
+      "question": "What is AC-2 Account Management?",
+      "category": "exact_identifier",
+      "expected_answerable": true,
+      "reference_answer": "AC-2 Account Management is an SP 800-53 control requiring organizations to manage system accounts: define and document allowed and prohibited account types; assign account managers; specify authorized users, their group/role membership (with organization-defined prerequisites) and access authorizations; approve account-creation requests and create, enable, modify, disable and remove accounts according to organization-defined policy; monitor account use; notify account managers when accounts are no longer required, users are terminated or transferred, or need-to-know changes; authorize system access based on a valid access authorization and intended usage; and review accounts for compliance at an organization-defined frequency. The control also requires changing shared/group authenticators when members are removed and aligning account management with personnel termination and transfer processes (items k-l).",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Define and document the types of accounts allowed and specifically prohibited for use within the system (a)"
+        },
+        {
+          "id": "F2",
+          "fact": "Assign account managers (b)"
+        },
+        {
+          "id": "F3",
+          "fact": "Specify who may hold accounts: authorized users, group and role membership (subject to organization-defined prerequisites and criteria) and each account's access authorizations (c+d)"
+        },
+        {
+          "id": "F4",
+          "fact": "Control the account lifecycle: require approval of account-creation requests and create, enable, modify, disable and remove accounts according to organization-defined policy, procedures, prerequisites and criteria (e+f)"
+        },
+        {
+          "id": "F5",
+          "fact": "Monitor the use of accounts (g)"
+        },
+        {
+          "id": "F6",
+          "fact": "Notify account managers when accounts are no longer required, users are terminated or transferred, or system usage/need-to-know changes (h)"
+        },
+        {
+          "id": "F7",
+          "fact": "Authorize access to the system based on a valid access authorization and intended system usage (i)"
+        },
+        {
+          "id": "F8",
+          "fact": "Review accounts for compliance with account management requirements at an organization-defined frequency (j)"
+        }
+      ],
+      "acceptable_variants": [
+        "A fact counts if its obligation is stated, even without the item letters, [Assignment] wording or every sub-item listed (e.g. F3 counts for 'specify authorized users and their privileges'; F4 counts for 'approve and manage the creation, modification and removal of accounts').",
+        "Items k (shared/group authenticators) and l (alignment with termination/transfer processes) are correct extra detail but not required: they are printed in chunk p46-s2, outside the accepted evidence.",
+        "Calling a control-statement item 'should' is recorded in notes, not counted as an incorrect fact; calling it optional is."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 46,
+          "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the system"
+        },
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 46,
+          "quote": "Review accounts for compliance with account management requirements"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-53-r5-p46-s0",
+        "nist-sp-800-53-r5-p46-s1"
+      ],
+      "notes": "AC-2 control statement, SP 800-53 p46. Grouping (12 -> 8 facts, decided before any Step 12 run): c+d form one obligation (who is authorized and with which membership/privileges; c only sets the prerequisites for d's memberships); e+f form one obligation (the approved account lifecycle; e is the approval gate of f's creation step). a, b, g, h, i, j stay separate independent obligations. k-l are not required because the accepted chunks p46-s0/s1 hold items a-j only (Step 8 anchor decision). Enhancements (AC-2(1)...) and Appendix C are not the base control."
+    },
+    {
+      "id": "eval-008",
+      "question": "What does control IR-4 Incident Handling require?",
+      "category": "exact_identifier",
+      "expected_answerable": true,
+      "reference_answer": "IR-4 requires organizations to (a) implement an incident handling capability consistent with the incident response plan covering preparation, detection and analysis, containment, eradication and recovery; (b) coordinate incident handling with contingency planning; (c) incorporate lessons learned from ongoing incident handling into procedures, training and testing and implement the changes; and (d) ensure incident handling is comparable and predictable across the organization.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Implement an incident handling capability consistent with the incident response plan that includes preparation, detection and analysis, containment, eradication, and recovery (a)"
+        },
+        {
+          "id": "F2",
+          "fact": "Coordinate incident handling activities with contingency planning activities (b)"
+        },
+        {
+          "id": "F3",
+          "fact": "Incorporate lessons learned from ongoing incident handling into incident response procedures, training, and testing, and implement the resulting changes (c)"
+        },
+        {
+          "id": "F4",
+          "fact": "Ensure the rigor, intensity, scope, and results of incident handling activities are comparable and predictable across the organization (d)"
+        }
+      ],
+      "acceptable_variants": [
+        "F1 = YES if the incident handling capability is stated with at least four of its five phases (preparation, detection and analysis, containment, eradication, recovery); fewer phases means NO."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 179,
+          "quote": "Implement an incident handling capability for incidents that is consistent with the incident response plan"
+        },
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 179,
+          "quote": "Ensure the rigor, intensity, scope, and results of incident handling activities are comparable"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-53-r5-p179-s0"
+      ],
+      "notes": "SP 800-53 p179."
+    },
+    {
+      "id": "eval-009",
+      "question": "What does IA-2 Identification and Authentication (Organizational Users) require?",
+      "category": "exact_identifier",
+      "expected_answerable": true,
+      "reference_answer": "IA-2 requires organizations to uniquely identify and authenticate organizational users and associate that unique identification with processes acting on behalf of those users.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Uniquely identify and authenticate organizational users"
+        },
+        {
+          "id": "F2",
+          "fact": "Associate that unique identification with processes acting on behalf of those users"
+        }
+      ],
+      "acceptable_variants": [],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 159,
+          "quote": "Uniquely identify and authenticate organizational users and associate that unique identification"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-53-r5-p159-s0"
+      ],
+      "notes": "SP 800-53 p159 (control statement)."
+    },
+    {
+      "id": "eval-010",
+      "question": "What does control enhancement IA-2(1) require?",
+      "category": "exact_identifier",
+      "expected_answerable": true,
+      "reference_answer": "IA-2(1) requires multi-factor authentication for access to privileged accounts.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Implement multi-factor authentication for access to privileged accounts"
+        }
+      ],
+      "acceptable_variants": [
+        "Explaining MFA factors (something you know/have/are) is accepted extra detail."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 159,
+          "quote": "Implement multi-factor authentication for access to privileged accounts."
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-53-r5-p159-s3"
+      ],
+      "notes": "SP 800-53 p159 (enhancement statement). Known Step 10 candidate-generation failure: p159-s3 is not a hybrid candidate."
+    },
+    {
+      "id": "eval-011",
+      "question": "What should a system do after a user enters the wrong password too many times in a row?",
+      "category": "semantic",
+      "expected_answerable": true,
+      "reference_answer": "SP 800-53 AC-7 requires enforcing a limit of an organization-defined number of consecutive invalid logon attempts within an organization-defined time period and, when the limit is exceeded, automatically taking an action such as locking the account or node (for a period or until an administrator releases it), delaying the next logon prompt, or notifying the system administrator.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Enforce a limit on the number of consecutive invalid logon (authentication) attempts"
+        },
+        {
+          "id": "F2",
+          "fact": "When the limit is exceeded, automatically take an action such as locking the account/node, delaying the next logon prompt, or notifying an administrator"
+        }
+      ],
+      "acceptable_variants": [
+        "SP 800-53 AC-7 is the accepted evidence, but SP 800-63B Sec. 3.2.2 (limit consecutive failed attempts on one account to no more than 100 by disabling the authenticator) is a legitimate corpus answer: it counts for F1, and disabling the authenticator counts for F2.",
+        "F2 needs only one example action.",
+        "Mixing the standards contradictorily (e.g. attributing SP 800-63B's 100-attempt limit to AC-7, or AC-7's organization-defined limit to SP 800-63B) is an incorrect fact."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 66,
+          "quote": "consecutive invalid logon attempts by a user during a"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-53-r5-p66-s0"
+      ],
+      "notes": "Semantic question; possible BENCHMARK_AMBIGUITY because two documents answer it."
+    },
+    {
+      "id": "eval-012",
+      "question": "Which principle says users and processes should only get the access needed for their assigned tasks?",
+      "category": "semantic",
+      "expected_answerable": true,
+      "reference_answer": "The principle of least privilege: allow only authorized accesses for users (or processes acting on their behalf) that are necessary to accomplish assigned organizational tasks.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "The principle is least privilege"
+        }
+      ],
+      "acceptable_variants": [
+        "Restating the definition (AC-6, or the SA-8(14)/SA-17(7) 'sufficient privileges but no more' wording) is accepted extra detail."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 63,
+          "quote": "Employ the principle of least privilege, allowing only authorized accesses for users"
+        },
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 289,
+          "quote": "The principle of least privilege states that each system component is allocated sufficient privileges"
+        },
+        {
+          "source": "nist-sp-800-53-r5.pdf",
+          "page": 314,
+          "quote": "The principle of least privilege states that each component is allocated sufficient privileges"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-53-r5-p289-s4",
+        "nist-sp-800-53-r5-p314-s3",
+        "nist-sp-800-53-r5-p63-s2"
+      ],
+      "notes": "SP 800-53 AC-6 p63, SA-8(14) p289, SA-17(7) p314. Audit: the definition is not a required fact because the question itself states it; only naming the principle is asked."
+    },
+    {
+      "id": "eval-013",
+      "question": "What are the three Authentication Assurance Levels in SP 800-63B?",
+      "category": "list",
+      "expected_answerable": true,
+      "reference_answer": "SP 800-63B defines three AALs: AAL1 (basic confidence; single-factor authentication allowed), AAL2 (high confidence; two distinct authentication factors; applications must offer a phishing-resistant option), and AAL3 (very high confidence; proof of possession of a key via a public-key cryptographic protocol using a phishing-resistant authenticator with a non-exportable key).",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "There are three AALs: AAL1, AAL2 and AAL3"
+        },
+        {
+          "id": "F2",
+          "fact": "AAL1: basic confidence; requires only single-factor authentication"
+        },
+        {
+          "id": "F3",
+          "fact": "AAL2: high confidence; requires proof of possession and control of two distinct authentication factors"
+        },
+        {
+          "id": "F4",
+          "fact": "AAL3: very high confidence; requires a phishing-resistant authenticator with a non-exportable key / public-key cryptographic proof of possession"
+        }
+      ],
+      "acceptable_variants": [
+        "F2-F4 need the level's distinguishing requirement; a confidence label alone ('basic/high/very high confidence') is not enough.",
+        "For AAL3, either the non-exportable key/phishing-resistant authenticator or public-key cryptographic proof of possession counts."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 13,
+          "quote": "AAL1 provides basic confidence that the claimant controls an authenticator"
+        },
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 13,
+          "quote": "AAL3 provides very high confidence that the claimant controls"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-63b-4-p12-s4",
+        "nist-sp-800-63b-4-p13-s0"
+      ],
+      "notes": "SP 800-63B-4 p12-13 (Introduction summary). The AAL1 text is in p12-s4, which Step 10 found is NOT a hybrid candidate; AAL2/AAL3 are in p13-s0."
+    },
+    {
+      "id": "eval-014",
+      "question": "According to SP 800-63B-4, what is the minimum length for a password used as a single authentication factor?",
+      "category": "document_specific",
+      "expected_answerable": true,
+      "reference_answer": "Passwords used as a single-factor authentication mechanism must be at least 15 characters long (SHALL).",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "A single-factor password must be a minimum of 15 characters in length"
+        }
+      ],
+      "acceptable_variants": [
+        "Adding that multi-factor-only passwords may be shorter but at least 8 characters is accepted extra detail."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 25,
+          "quote": "to be a minimum of 15 characters in length"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-63b-4-p25-s1"
+      ],
+      "notes": "SP 800-63B-4 p25."
+    },
+    {
+      "id": "eval-015",
+      "question": "Should organizations force users to change their passwords periodically?",
+      "category": "semantic",
+      "expected_answerable": true,
+      "reference_answer": "No. Verifiers and CSPs SHALL NOT require subscribers to change passwords periodically, but SHALL force a change if there is evidence the authenticator has been compromised.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Verifiers/CSPs SHALL NOT require periodic password changes"
+        },
+        {
+          "id": "F2",
+          "fact": "A password change SHALL be forced when there is evidence the authenticator has been compromised"
+        }
+      ],
+      "acceptable_variants": [],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 25,
+          "quote": "SHALL NOT require subscribers to change passwords periodically"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-63b-4-p25-s2"
+      ],
+      "notes": "SP 800-63B-4 p25."
+    },
+    {
+      "id": "eval-016",
+      "question": "Should new passwords be checked against a list of commonly used or compromised passwords?",
+      "category": "semantic",
+      "expected_answerable": true,
+      "reference_answer": "Yes. When a password is established or changed, verifiers SHALL compare it against a blocklist of commonly used, expected or compromised passwords (e.g. breach corpuses, dictionary words, context-specific words); if it is on the list, the subscriber must choose a different one.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Verifiers SHALL compare a new/changed password against a blocklist of commonly used, expected, or compromised passwords"
+        },
+        {
+          "id": "F2",
+          "fact": "If the password is on the blocklist, the subscriber is required to choose a different password"
+        }
+      ],
+      "acceptable_variants": [
+        "Examples of list contents are accepted extra detail."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 26,
+          "quote": "the prospective secret against a blocklist that contains known commonly used"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-63b-4-p26-s0"
+      ],
+      "notes": "SP 800-63B-4 p26."
+    },
+    {
+      "id": "eval-017",
+      "question": "What is phishing resistance in authentication?",
+      "category": "definition",
+      "expected_answerable": true,
+      "reference_answer": "Phishing resistance is the ability of the authentication protocol to prevent the disclosure of authentication secrets and valid authenticator outputs to an impostor verifier, without relying on the vigilance of the claimant.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "The authentication protocol prevents disclosure of authentication secrets and valid authenticator outputs to an impostor verifier"
+        },
+        {
+          "id": "F2",
+          "fact": "It does not rely on the vigilance of the claimant"
+        }
+      ],
+      "acceptable_variants": [],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 46,
+          "quote": "phishing resistance is the ability of the authentication protocol to prevent the disclosure of authentication secrets"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-63b-4-p46-s0"
+      ],
+      "notes": "SP 800-63B-4 p46 (Sec. 3.2.5)."
+    },
+    {
+      "id": "eval-018",
+      "question": "Is using SMS or voice calls over the telephone network for out-of-band authentication restricted?",
+      "category": "semantic",
+      "expected_answerable": true,
+      "reference_answer": "Yes. Use of the PSTN (SMS or voice) for out-of-band verification is restricted and must satisfy the restricted-authenticator requirements (Sec. 3.2.9); NIST may adjust that restricted status as threats evolve.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Using the PSTN (SMS/voice) for out-of-band verification is restricted"
+        }
+      ],
+      "acceptable_variants": [
+        "Extra detail (alternatives must be offered, risk indicators such as SIM change, NIST may adjust the status) is accepted."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 33,
+          "quote": "Use of the PSTN for out-of-band verification is restricted"
+        },
+        {
+          "source": "nist-sp-800-63b-4.pdf",
+          "page": 34,
+          "quote": "NIST may adjust the restricted status of out-of-band authentication using the PSTN"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-63b-4-p33-s2",
+        "nist-sp-800-63b-4-p33-s3"
+      ],
+      "notes": "SP 800-63B-4 p33-34."
+    },
+    {
+      "id": "eval-019",
+      "question": "How do the phases of the previous SP 800-61 incident response life cycle map to CSF 2.0 Functions?",
+      "category": "cross_section",
+      "expected_answerable": true,
+      "reference_answer": "Per SP 800-61r3 Table 1: Preparation maps to Govern, Identify (all Categories) and Protect; Detection & Analysis to Detect (plus Identify-Improvement); Containment, Eradication & Recovery to Respond and Recover (plus Identify-Improvement); Post-Incident Activity to Identify (Improvement Category).",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Preparation maps to Govern, Identify, and Protect"
+        },
+        {
+          "id": "F2",
+          "fact": "Detection & Analysis maps to Detect"
+        },
+        {
+          "id": "F3",
+          "fact": "Containment, Eradication & Recovery maps to Respond and Recover"
+        },
+        {
+          "id": "F4",
+          "fact": "Post-Incident Activity maps to Identify (Improvement Category)"
+        }
+      ],
+      "acceptable_variants": [
+        "Mentioning Identify (Improvement) for F2/F3 is optional; mapping a phase to a wrong Function is an incorrect fact."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 14,
+          "quote": "Preparation Govern Identify (all Categories) Protect Detection & Analysis Detect Identify (Improvement Category) Containment, Eradication & Recovery Respond Recover Identify (Improvement Category) Post-Incident Activity Identify (Improvement Category)"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-61-r3-p14-s0"
+      ],
+      "notes": "SP 800-61r3 p13-14 Table 1 (split across chunks by Step 8)."
+    },
+    {
+      "id": "eval-020",
+      "question": "In SP 800-61 Rev. 3, which CSF Functions cover incident response preparation activities?",
+      "category": "cross_section",
+      "expected_answerable": true,
+      "reference_answer": "Govern, Identify and Protect cover the preparation activities; SP 800-61r3 treats them as broader cybersecurity risk management activities that also support incident response.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Govern, Identify, and Protect cover incident response preparation"
+        }
+      ],
+      "acceptable_variants": [
+        "Saying they are broader risk management activities, not part of incident response itself, is accepted extra detail."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 13,
+          "quote": "the preparation activities of Govern, Identify, and Protect are not part of the incident response itself"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 14,
+          "quote": "Preparation Govern Identify (all Categories) Protect"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 18,
+          "quote": "Table 2 covers Preparation (Govern, Identify, and Protect)"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-61-r3-p13-s2",
+        "nist-sp-800-61-r3-p13-s3",
+        "nist-sp-800-61-r3-p14-s0",
+        "nist-sp-800-61-r3-p18-s0",
+        "nist-sp-800-61-r3-p18-s1"
+      ],
+      "notes": "SP 800-61r3 p13, p14, p18."
+    },
+    {
+      "id": "eval-021",
+      "question": "Who is involved in incident response according to SP 800-61 Rev. 3, and what are their roles?",
+      "category": "list",
+      "expected_answerable": true,
+      "reference_answer": "SP 800-61r3 lists leadership (oversees IR, allocates funding, may have decision-making authority on high-impact actions), incident handlers (verify incidents, analyze evidence, prioritize, limit damage, find root causes, restore operations; on staff, on contract or available when needed), technology professionals (involved in response and recovery), legal (review plans/policies and contracts, advise on legal ramifications), public affairs and media relations (inform the media/public), human resources (HR practices; involved if an employee is suspected), physical security and facilities management (physical breaches, facility access), and asset owners (recovery priorities, kept informed).",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Leadership: oversees incident response, allocates funding, may decide on high-impact actions"
+        },
+        {
+          "id": "F2",
+          "fact": "Incident handlers: verify incidents, collect/analyze evidence, prioritize, limit damage, find root causes, restore operations"
+        },
+        {
+          "id": "F3",
+          "fact": "Technology professionals: technology architects/engineers/administrators/developers involved in response and recovery"
+        },
+        {
+          "id": "F4",
+          "fact": "Legal: review plans, policies, procedures and contracts for compliance; advise on legal ramifications"
+        },
+        {
+          "id": "F5",
+          "fact": "Public affairs and media relations: inform the media and public when needed"
+        },
+        {
+          "id": "F6",
+          "fact": "Human resources: cybersecurity-aware HR practices; involved if an employee is suspected of causing an incident"
+        },
+        {
+          "id": "F7",
+          "fact": "Physical security and facilities management: physical breaches and facility access during incident handling"
+        },
+        {
+          "id": "F8",
+          "fact": "Asset owners: insight on response/recovery priorities; kept up to date on status"
+        }
+      ],
+      "acceptable_variants": [
+        "Each fact needs the party AND at least one role consistent with the source."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 15,
+          "quote": "leadership team oversees incident response, allocates funding"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 15,
+          "quote": "Available when needed (e.g., from a parent organization"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 15,
+          "quote": "Legal experts can review incident response plans, policies, and procedures"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 15,
+          "quote": "Depending on the nature and impact of an incident, it may be necessary to inform the media"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 16,
+          "quote": "Certain human resources practices should consider cybersecurity risk management"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-61-r3-p14-s2",
+        "nist-sp-800-61-r3-p15-s0",
+        "nist-sp-800-61-r3-p15-s1",
+        "nist-sp-800-61-r3-p15-s2",
+        "nist-sp-800-61-r3-p15-s3",
+        "nist-sp-800-61-r3-p15-s4"
+      ],
+      "notes": "SP 800-61r3 p14-16 (Sec. 2.2). The physical-security and asset-owner items are in p15-s4."
+    },
+    {
+      "id": "eval-022",
+      "question": "When should lessons learned from incident response be shared?",
+      "category": "semantic",
+      "expected_answerable": true,
+      "reference_answer": "Lessons learned should often be shared as soon as they are identified, not delayed until after recovery concludes; lessons can be learned at any time and are fed into the Improvement category to inform all Functions.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Lessons learned should be shared as soon as they are identified, not delayed until recovery concludes"
+        },
+        {
+          "id": "F2",
+          "fact": "Lessons are learned continuously from all Functions and fed into Improvement (ID.IM) to inform all Functions"
+        }
+      ],
+      "acceptable_variants": [],
+      "evidence_anchors": [
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 12,
+          "quote": "should often be shared as soon as they are identified, not delayed until after recovery concludes"
+        },
+        {
+          "source": "nist-sp-800-61-r3.pdf",
+          "page": 13,
+          "quote": "Lessons learned from performing all activities in all Functions are fed into Improvement"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "nist-sp-800-61-r3-p12-s3",
+        "nist-sp-800-61-r3-p13-s2"
+      ],
+      "notes": "SP 800-61r3 p12 and p13."
+    },
+    {
+      "id": "eval-023",
+      "question": "What are the five pillars of the CISA Zero Trust Maturity Model?",
+      "category": "list",
+      "expected_answerable": true,
+      "reference_answer": "The five pillars are Identity, Devices, Networks, Applications and Workloads, and Data.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Identity is a pillar"
+        },
+        {
+          "id": "F2",
+          "fact": "Devices is a pillar"
+        },
+        {
+          "id": "F3",
+          "fact": "Networks is a pillar"
+        },
+        {
+          "id": "F4",
+          "fact": "Applications and Workloads is a pillar"
+        },
+        {
+          "id": "F5",
+          "fact": "Data is a pillar"
+        }
+      ],
+      "acceptable_variants": [
+        "Cross-cutting capabilities (Visibility and Analytics, Automation and Orchestration, Governance) listed AS pillars are an incorrect fact."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 6,
+          "quote": "The pillars, depicted in Figure 1, include Identity, Devices, Networks, Applications and Workloads, and Data"
+        },
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 10,
+          "quote": "across the five different pillars: Identity, Devices, Networks, Applications and Workloads, and Data"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "cisa-zero-trust-maturity-model-v2-p10-s0",
+        "cisa-zero-trust-maturity-model-v2-p6-s2"
+      ],
+      "notes": "CISA ZTMM p6 and p10."
+    },
+    {
+      "id": "eval-024",
+      "question": "What are the maturity stages in the CISA Zero Trust Maturity Model?",
+      "category": "list",
+      "expected_answerable": true,
+      "reference_answer": "The ZTMM journey runs from a Traditional starting point through Initial and Advanced to Optimal.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Traditional is the starting stage"
+        },
+        {
+          "id": "F2",
+          "fact": "Initial is a stage"
+        },
+        {
+          "id": "F3",
+          "fact": "Advanced is a stage"
+        },
+        {
+          "id": "F4",
+          "fact": "Optimal is a stage"
+        }
+      ],
+      "acceptable_variants": [
+        "Describing the journey as 'three stages after Traditional' or 'four stages' both count.",
+        "Stage descriptions are accepted extra detail."
+      ],
+      "evidence_anchors": [
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 8,
+          "quote": "advance from a Traditional starting point to Initial, Advanced, and Optimal"
+        },
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 9,
+          "quote": "manually configured lifecycles (i.e., from establishment to decommissioning)"
+        },
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 9,
+          "quote": "starting automation of attribute assignment and configuration of lifecycles"
+        },
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 9,
+          "quote": "wherever applicable, automated controls for lifecycle and assignment of configurations"
+        },
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 9,
+          "quote": "fully automated, just-in-time lifecycles"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "cisa-zero-trust-maturity-model-v2-p8-s0",
+        "cisa-zero-trust-maturity-model-v2-p8-s2",
+        "cisa-zero-trust-maturity-model-v2-p9-s0",
+        "cisa-zero-trust-maturity-model-v2-p9-s1"
+      ],
+      "notes": "CISA ZTMM p8-9."
+    },
+    {
+      "id": "eval-025",
+      "question": "At which zero trust maturity stage does an agency use phishing-resistant MFA for identity authentication?",
+      "category": "document_specific",
+      "expected_answerable": true,
+      "reference_answer": "At the Advanced stage the agency begins to authenticate all identity using phishing-resistant MFA; at Optimal it continuously validates identity with phishing-resistant MFA, not just at initial access.",
+      "required_facts": [
+        {
+          "id": "F1",
+          "fact": "Advanced: the agency begins to authenticate all identity using phishing-resistant MFA"
+        },
+        {
+          "id": "F2",
+          "fact": "Optimal: the agency continuously validates identity with phishing-resistant MFA, not just when access is initially granted"
+        }
+      ],
+      "acceptable_variants": [],
+      "evidence_anchors": [
+        {
+          "source": "cisa-zero-trust-maturity-model-v2.pdf",
+          "page": 13,
+          "quote": "Agency begins to authenticate all identity using phishing-resistant MFA"
+        }
+      ],
+      "accepted_chunk_ids": [
+        "cisa-zero-trust-maturity-model-v2-p13-s1"
+      ],
+      "notes": "CISA ZTMM p13 Table 2 (Identity pillar, Authentication row)."
+    }
+  ]
+}

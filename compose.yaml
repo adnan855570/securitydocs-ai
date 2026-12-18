@@ -1,0 +1,86 @@
+# SecurityDocs AI - LOCAL full-stack validation with Docker (Step 15).
+#
+#   docker compose up --build        then open http://localhost:3000
+#   docker compose down              stop and remove the containers
+#
+# This file is for local use only. It is NOT a production deployment:
+#   - APP_ENV=development with the in-memory rate-limit store. Step 14 makes
+#     APP_ENV=production REFUSE to start with that store, on purpose; a real
+#     deployment needs a shared Redis store and https origins instead.
+#   - Ports are published on 127.0.0.1 only, so other machines on your network
+#     cannot reach the containers.
+#   - Host ports default to 3000 (UI) and 8000 (API). If they are busy, choose
+#     others, e.g. FRONTEND_PORT=3001 BACKEND_PORT=8001 docker compose up --build
+#     (the CORS origin and the browser's API URL below follow automatically).
+#
+# Secrets: the backend reads OPENROUTER_API_KEY / PINECONE_API_KEY from your
+# local, gitignored backend/.env at RUNTIME. They are never copied into an image.
+
+name: securitydocs-ai
+
+services:
+  backend:
+    build:
+      context: ./backend
+      # The source PDFs (gitignored, outside backend/) for the BM25 index;
+      # the Dockerfile copies them with `COPY --from=corpus`.
+      additional_contexts:
+        corpus: ./data/raw
+    image: securitydocs-backend:local
+    env_file:
+      - path: ./backend/.env
+        required: true
+    # These override any value in backend/.env, so the containers always run
+    # with the safe local configuration below (e.g. DEBUG stays false).
+    environment:
+      APP_ENV: development
+      DEBUG: "false"
+      RATE_LIMIT_ENABLED: "true"
+      RATE_LIMIT_MAX_REQUESTS: "5"
+      RATE_LIMIT_WINDOW_SECONDS: "86400"
+      GLOBAL_DAILY_QUERY_LIMIT: "300"
+      RATE_LIMIT_STORE: memory
+      # Browsers on your machine connect straight to the published port, so no
+      # proxy adds X-Forwarded-For: trust none. (All local requests reach the
+      # container from Docker's gateway address and share ONE quota.)
+      TRUSTED_PROXY_HOPS: "0"
+      # The frontend's origin as the browser sees it.
+      CORS_ALLOWED_ORIGINS: http://localhost:${FRONTEND_PORT:-3000},http://127.0.0.1:${FRONTEND_PORT:-3000}
+      WARMUP_ON_STARTUP: "true"
+      API_DOCS_ENABLED: "true"
+    ports:
+      # host 127.0.0.1:<BACKEND_PORT>  ->  container port 8000
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    # Hardening: the container cannot change its own files, has no Linux
+    # capabilities and cannot gain privileges (e.g. through setuid binaries).
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Inlined into the browser JavaScript at build time: the address the
+        # BROWSER uses to reach the backend (the published port above).
+        NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:${BACKEND_PORT:-8000}
+    image: securitydocs-frontend:local
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    # Start the UI only after the API passed its health check (warm-up done).
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+      # Next.js may write its runtime cache here; everything else stays read-only.
+      - /app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

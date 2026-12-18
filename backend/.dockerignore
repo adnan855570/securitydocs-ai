@@ -1,0 +1,28 @@
+# Everything the backend image must NOT contain (Step 15).
+# The Dockerfile copies only requirements, constraints and app/; this list also keeps
+# secrets and large local folders out of the build context sent to Docker.
+
+# Secrets: real keys are injected at runtime (compose env_file / platform env).
+.env
+.env.*
+*.pem
+*.key
+
+# Local environments, caches and tool state
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.jolli/
+
+# Not needed at runtime (tests run outside the image; scripts are offline/paid tools)
+tests/
+scripts/
+requirements-dev.txt
+README.md
+Dockerfile
+.dockerignore
