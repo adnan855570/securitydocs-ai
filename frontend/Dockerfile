@@ -7,7 +7,12 @@
 # the image that runs.
 
 # Node 24 LTS, exact version + digest so every rebuild starts from the same bytes.
-ARG NODE_IMAGE=node:24.22.1-bookworm-slim@sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205
+# Build image: has npm and a shell. It never runs in production.
+ARG NODE_IMAGE=node:24.24.0-trixie-slim@sha256:696012ce8fdf5dfaf5e4e65cfbfc0acb868dc62011226adcfb22e7f1b5e89cf7
+# Runtime image (Step 15C.1): Google's "distroless" holds the same Node 24.24.0 on Debian 13
+# and almost nothing else: no npm, shell, apt or Perl. Its tag names no exact version, so the
+# digest matters: after changing it, check `docker run --rm <image> --version`.
+ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 
 # --- Stage 1: install dependencies exactly as locked ---------------------------
 FROM ${NODE_IMAGE} AS deps
@@ -34,7 +39,7 @@ ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL} \
 RUN npm run build
 
 # --- Stage 3: minimal runtime ---------------------------------------------------
-FROM ${NODE_IMAGE} AS runtime
+FROM ${RUNTIME_IMAGE} AS runtime
 WORKDIR /app
 # NODE_ENV=production: the strict CSP (no 'unsafe-eval') and production React.
 # HOSTNAME=0.0.0.0: listen on the container's network interface.
@@ -48,15 +53,18 @@ COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 
-# The official Node image ships an unprivileged "node" user (uid 1000).
-USER node
+# The unprivileged "nonroot" user of the distroless image (already its default; stated
+# here so that it stays visible). As a number, a platform can verify it is not root.
+USER 65532
 
 # Documentation only: the port server.js listens on inside the container.
 EXPOSE 3000
 
-# Healthy once the page renders (node's built-in fetch; the slim image has no curl).
+# Healthy once the page renders. There is no shell or curl, so node itself makes the request.
+# It reads PORT, because a hosting platform may set another port than 3000.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD ["node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+    CMD ["/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
 
-# The Next.js production server (never `next dev`).
-CMD ["node", "server.js"]
+# The Next.js production server (never `next dev`). The image's entrypoint is already
+# /nodejs/bin/node, so only the script name follows.
+CMD ["server.js"]

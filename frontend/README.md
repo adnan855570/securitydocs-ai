@@ -34,8 +34,9 @@ Copy `.env.example` to `.env.local`:
 | Variable | Default | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | `http://127.0.0.1:8000` | Base URL of the FastAPI backend |
+| `ENABLE_HSTS` | blank | `true` adds the HSTS header; only for a site served over HTTPS |
 
-Every `NEXT_PUBLIC_*` value is inlined into the JavaScript sent to browsers at
+Both are read at build time, so rebuild after changing them. Every `NEXT_PUBLIC_*` value is inlined into the JavaScript sent to browsers at
 build time, so **never put an API key or any other secret here**.
 
 ## Development server

@@ -16,6 +16,9 @@
 CLAUDE.md
 CLAUDE.local.md
 
+# --- Private deployment notes (kept locally, not published) ---
+docs/deployment/
+
 # --- Local source documents (often large/licensed; keep folder via .gitkeep) ---
 data/raw/*
 !data/raw/.gitkeep
@@ -63,3 +66,6 @@ playwright-report/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Vulnerability scanner output (temporary; results are summarised in docs/security/) ---
+*-scout-report*

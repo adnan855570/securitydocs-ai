@@ -26,7 +26,7 @@ langchain-text-splitters==1.1.3
 httpx==0.28.1
 
 # Vector storage: official Pinecone SDK (no LangChain integration)
-pinecone==10.0.0
+pinecone==11.1.0
 
 # Step 13 rate limiting: client for the SHARED quota store (Redis-compatible).
 # Imported only when RATE_LIMIT_STORE=redis; local development uses the

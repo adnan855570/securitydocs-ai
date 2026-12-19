@@ -8,11 +8,13 @@
 # (compose.yaml does this automatically.) The PDFs are needed at runtime: the
 # BM25 index is rebuilt from them in memory at startup (app/retrieval/lexical.py).
 # They are not in Git, so a hosting platform cannot build this image from the
-# repository alone: build it locally and push it (docs/deployment/RENDER.md).
+# repository alone: build it locally and push it to a PRIVATE registry.
 
 # Exact Python patch version + image digest: rebuilds always start from the
 # same bytes (the tag alone can be re-pointed to a newer image).
-FROM python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70
+# "trixie" = Debian 13 (Step 15C.1): it has fixes that Debian 12 lacks. What is still
+# open, e.g. in perl-base and SQLite, is assessed in docs/security/CONTAINER_SECURITY.md.
+FROM python:3.12.16-slim-trixie@sha256:0f59c3b79279cf86522808185036a94dea807d1588f3c954763aeb2b380e15d6
 
 # No .pyc files (the code directory is read-only for the app user anyway),
 # unbuffered logs (appear immediately in `docker logs`), no pip cache/upgrade nag.
@@ -32,12 +34,22 @@ WORKDIR /srv/backend
 # constraints.txt (-c) fixes the version of EVERY package, including the ones our
 # packages pull in, to the versions the test suite ran with (Step 15A.1).
 COPY requirements.txt constraints.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
+# "pip check" stops the build if the packages do not fit together. pip is then removed:
+# the running API never installs anything. Debian's own packages are left alone, because
+# force-removing one (perl-base is "essential") would break the packages that need it.
+RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt && \
+    pip check && \
+    pip uninstall -y --root-user-action=ignore pip
 
 # A system user with no login shell and no home directory. The code below stays
 # owned by root, so even a compromised process cannot modify the application.
 RUN groupadd --system app && \
     useradd --system --gid app --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin app
+
+# Clear the setuid/setgid bits: programs such as `mount` and `su` would otherwise run as
+# root even when the app user starts them. The API needs none of them. compose.yaml blocks
+# this too (no-new-privileges), but a hosting platform may not offer that setting.
+RUN find / -xdev -type f -perm /6000 -exec chmod a-s {} +
 
 COPY app ./app
 COPY --from=corpus *.pdf /srv/data/raw/

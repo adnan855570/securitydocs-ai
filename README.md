@@ -10,11 +10,11 @@ Security standards are long, dense and spread across many documents, so finding 
 
 | Area | Technologies |
 |---|---|
-| **Frontend** | Next.js, React, TypeScript, Tailwind CSS |
-| **Backend** | Python, FastAPI, Pydantic, PyMuPDF, LangChain text splitters (splitting only) |
-| **Retrieval** | Pinecone (vector search), BM25, Reciprocal Rank Fusion, `bge-reranker-v2-m3` |
+| **Frontend** | Next.js, React, TypeScript, Tailwind CSS (Node.js 24.24.0 in Docker) |
+| **Backend** | Python 3.12 (3.12.16 in Docker), FastAPI, Pydantic, PyMuPDF, LangChain text splitters (splitting only) |
+| **Retrieval** | Pinecone (vector search, SDK 11.1.0), BM25, Reciprocal Rank Fusion, `bge-reranker-v2-m3` |
 | **Models** | OpenRouter: `text-embedding-3-small` (embeddings), `gemini-3.1-flash-lite` (answers) |
-| **Testing / Infrastructure** | Docker, pytest, Vitest, pip-audit, Bandit, detect-secrets |
+| **Testing / Infrastructure** | Docker (Debian 13 backend, distroless frontend), GitHub Actions, pytest, Vitest, pip-audit, Bandit, detect-secrets |
 
 ## RAG Architecture
 
@@ -66,6 +66,16 @@ One end-to-end run on 25 answerable and 5 unsupported questions. Answers were sc
 
 The [evaluation report](data/eval/generation/STEP12_EVALUATION_REPORT.md) covers the method, the weaker results and the failure analysis.
 
+### Retrieval regression after the Pinecone SDK upgrade
+
+Moving from SDK 10.0.0 to 11.1.0 was checked by repeating the retrieval step for all 30 questions:
+
+- Hit Rate@K and MRR are unchanged, and the top 20 passages are identical for all 25 scored questions.
+- **29 of 30** rankings match the earlier run. The exception is a question the documents do not cover. The rule set beforehand was 30 of 30, so this is recorded as an accepted exception.
+- In a controlled comparison, six saved question embeddings gave identical results with both SDK versions (**6 of 6**). The upgrade therefore did not cause the difference. Why the earlier run ranked that question differently is not known.
+
+Details: [container security report](docs/security/CONTAINER_SECURITY.md#retrieval-regression-with-pinecone-1110).
+
 ## Run Locally
 
 **You need:**
@@ -114,6 +124,26 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Configuration
+
+Local use needs only the two API keys. Every variable is explained in [`backend/.env.example`](backend/.env.example) and [`frontend/.env.example`](frontend/.env.example). A public deployment needs these changes:
+
+| Variable | Local | Production |
+|---|---|---|
+| `OPENROUTER_API_KEY`, `PINECONE_API_KEY` | Your keys | Separate keys with spending limits |
+| `APP_ENV` | `development` | `production` (refuses to start with unsafe settings) |
+| `DEBUG` | `false` | `false` |
+| `RATE_LIMIT_STORE` | `memory` | `redis` |
+| `REDIS_URL` | blank | Address of the Redis-compatible store (secret) |
+| `GLOBAL_DAILY_QUERY_LIMIT` | `300` | Your limit for all visitors together, per rolling 24 hours |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000,...` | The exact `https://` address of the frontend |
+| `TRUSTED_PROXY_HOPS` | `0` | Number of trusted proxies; test it on the platform |
+| `API_DOCS_ENABLED` | `true` | `false` |
+| `NEXT_PUBLIC_API_BASE_URL` (frontend) | `http://127.0.0.1:8000` | The backend's `https://` address |
+| `ENABLE_HSTS` (frontend) | blank | `true` |
+
+Set production secrets in the hosting platform, never in a file. The frontend values are built in, so rebuild it after changing them. The backend container always listens on port 8000; the frontend follows `PORT` (default 3000).
+
 ## Run with Docker
 
 Docker uses the same `backend/.env`, PDFs and Pinecone index as above. From the repository root:
@@ -124,6 +154,8 @@ docker compose up --build
 
 Open http://localhost:3000. If port 3000 or 8000 is busy, set `FRONTEND_PORT` and `BACKEND_PORT` first. Stop with `docker compose down`.
 
+`compose.yaml` is for local use only. The backend image contains the source PDFs, so keep it in a private registry.
+
 ## Demo
 
 > Demo video coming soon.
@@ -131,6 +163,15 @@ Open http://localhost:3000. If port 3000 or 8000 is busy, set `FRONTEND_PORT` an
 ## Security
 
 The application completed a dedicated security audit covering the API, frontend, AI-specific risks, dependencies and secrets. See [docs/security/STEP14_SECURITY_AUDIT.md](docs/security/STEP14_SECURITY_AUDIT.md).
+
+Both container images run as non-root users, start from base images pinned by digest, and were scanned with Docker Scout on 2026-12-19:
+
+| Image | Critical | High |
+|---|---|---|
+| Backend | 3 → 2 | 32 → 3 |
+| Frontend | 2 → 0 | 40 → 0 |
+
+The remaining backend findings have no Debian fix yet. No reachable path was found, based on reviewing the advisories and the image, not on attempted exploits. The [container security report](docs/security/CONTAINER_SECURITY.md) assesses each one.
 
 ## Limitations
 
@@ -143,5 +184,5 @@ The application completed a dedicated security audit covering the API, frontend,
 - [x] RAG implementation and evaluation
 - [x] Frontend
 - [x] Security audit
-- [x] Docker validation
-- [ ] Render deployment ([prepared](docs/deployment/RENDER.md), not deployed)
+- [x] Docker validation and container hardening
+- [ ] Render deployment (prepared, not deployed)

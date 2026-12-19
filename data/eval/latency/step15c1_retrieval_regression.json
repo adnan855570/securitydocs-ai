@@ -1,0 +1,3460 @@
+{
+  "created_utc": "2026-12-19T07:59:31Z",
+  "label": "image sha256:5c15fd8677a31098b66a3bf2a64872d01a3ce5e3fdc3d5814da3e3dd66d768c3",
+  "pinecone_sdk": "11.1.0",
+  "python": "3.12.16",
+  "compared_against": "../data/eval/generation/e2e_raw_v1.json",
+  "complete": true,
+  "questions": 30,
+  "top5_identical": 29,
+  "top20_identical": 29,
+  "all_reranked": true,
+  "max_score_diff": 0.002768439999999983,
+  "metrics_frozen": {
+    "question_count": 25,
+    "recall_at_k": {
+      "1": 0.76,
+      "3": 0.88,
+      "5": 0.92,
+      "10": 0.96
+    },
+    "mrr": 0.8140000000000001
+  },
+  "metrics_current": {
+    "question_count": 25,
+    "recall_at_k": {
+      "1": 0.76,
+      "3": 0.88,
+      "5": 0.92,
+      "10": 0.96
+    },
+    "mrr": 0.8140000000000001
+  },
+  "http_requests": {
+    "pinecone:securitydocs-rag": 2,
+    "pinecone:describe_index_stats": 1,
+    "openrouter:embeddings": 30,
+    "pinecone:search": 30,
+    "pinecone:rerank": 30
+  },
+  "latency_ms": {
+    "bm25_build_or_cache": {
+      "n": 30,
+      "mean": 0.002503333371350891,
+      "p50": 0.0024000000848900527,
+      "p95": 0.003275000199209899
+    },
+    "lexical_retrieve": {
+      "n": 30,
+      "mean": 4.05795999993946,
+      "p50": 2.4898500000745116,
+      "p95": 8.507349999717917
+    },
+    "embed_query": {
+      "n": 30,
+      "mean": 748.5635833334072,
+      "p50": 733.6236500000268,
+      "p95": 858.1580199999053
+    },
+    "pinecone_cached_index": {
+      "n": 30,
+      "mean": 0.002190000016829193,
+      "p50": 0.0021500000002561137,
+      "p95": 0.002954999968096672
+    },
+    "pinecone_search": {
+      "n": 30,
+      "mean": 280.54872666668115,
+      "p50": 262.8758000000744,
+      "p95": 365.28350499995673
+    },
+    "dense_retrieve_total": {
+      "n": 30,
+      "mean": 1029.5069100000092,
+      "p50": 995.4805999998371,
+      "p95": 1179.4254400001819
+    },
+    "rrf_fusion": {
+      "n": 30,
+      "mean": 0.29458000000583223,
+      "p50": 0.279949999821838,
+      "p95": 0.41819500008841715
+    },
+    "rerank": {
+      "n": 30,
+      "mean": 577.2677299999941,
+      "p50": 496.29555000001346,
+      "p95": 1101.0200049998048
+    }
+  },
+  "cases": [
+    {
+      "id": "eval-001",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.9987405,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s1",
+          "score": 0.99808073,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s2",
+          "score": 0.996503,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s0",
+          "score": 0.9955835,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p10-s0",
+          "score": 0.9912209,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s1",
+          "score": 0.98498523,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s3",
+          "score": 0.9757161,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s0",
+          "score": 0.9750598,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s3",
+          "score": 0.9588471,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p7-s1",
+          "score": 0.8789391,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s2",
+          "score": 0.8614217,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p10-s1",
+          "score": 0.82432055,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p19-s0",
+          "score": 0.80486643,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s1",
+          "score": 0.6955449,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p20-s1",
+          "score": 0.6586371,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p7-s2",
+          "score": 0.5448619,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s0",
+          "score": 0.49052545,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p11-s1",
+          "score": 0.4573185,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p20-s0",
+          "score": 0.39210403,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s0",
+          "score": 0.31605253,
+          "hybrid_rank": 16
+        }
+      ]
+    },
+    {
+      "id": "eval-002",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p8-s1",
+          "score": 0.99828595,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p16-s0",
+          "score": 0.97482115,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s2",
+          "score": 0.9727791,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s2",
+          "score": 0.9649213,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p10-s0",
+          "score": 0.9646559,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p21-s0",
+          "score": 0.9480585,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.92944044,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p5-s2",
+          "score": 0.8873999,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s3",
+          "score": 0.8794577,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s1",
+          "score": 0.7916601,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p21-s1",
+          "score": 0.7643643,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p20-s1",
+          "score": 0.76171577,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p22-s2",
+          "score": 0.7350715,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p14-s0",
+          "score": 0.7150262,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p21-s2",
+          "score": 0.60888475,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p22-s1",
+          "score": 0.57624394,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s0",
+          "score": 0.20181322,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p20-s0",
+          "score": 0.1435475,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p1-s0",
+          "score": 0.10320506,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s3",
+          "score": 0.05572029,
+          "hybrid_rank": 16
+        }
+      ]
+    },
+    {
+      "id": "eval-003",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p9-s1",
+          "score": 0.98549646,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p10-s0",
+          "score": 0.9508692,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p27-s5",
+          "score": 0.947381,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s1",
+          "score": 0.9272316,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p7-s0",
+          "score": 0.86488205,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s2",
+          "score": 0.8558512,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p27-s6",
+          "score": 0.84606963,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p28-s0",
+          "score": 0.7981868,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s3",
+          "score": 0.7318259,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s0",
+          "score": 0.67490816,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.5036945,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s1",
+          "score": 0.43686226,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p9-s0",
+          "score": 0.105948284,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p1-s1",
+          "score": 0.052618954,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p27-s0",
+          "score": 0.04232459,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s1",
+          "score": 0.02508314,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p41-s2",
+          "score": 0.022715755,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s0",
+          "score": 0.01822929,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p26-s0",
+          "score": 0.007785655,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s0",
+          "score": 0.006338922,
+          "hybrid_rank": 17
+        }
+      ]
+    },
+    {
+      "id": "eval-004",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p31-s2",
+          "score": 0.99373454,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p12-s2",
+          "score": 0.9882676,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p29-s0",
+          "score": 0.9467938,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p30-s0",
+          "score": 0.71102977,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p29-s2",
+          "score": 0.69832945,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.5851011,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p29-s1",
+          "score": 0.52597755,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p13-s0",
+          "score": 0.5252471,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s3",
+          "score": 0.43524128,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p30-s2",
+          "score": 0.286269,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p7-s2",
+          "score": 0.2590751,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p29-s3",
+          "score": 0.21733753,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s1",
+          "score": 0.21502088,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p2-s0",
+          "score": 0.17981842,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p7-s1",
+          "score": 0.15241033,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p1-s1",
+          "score": 0.10521054,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p29-s4",
+          "score": 0.10320506,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p30-s1",
+          "score": 0.0921962,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p11-s0",
+          "score": 0.07935289,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s0",
+          "score": 0.05899303,
+          "hybrid_rank": 14
+        }
+      ]
+    },
+    {
+      "id": "eval-005",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p11-s1",
+          "score": 0.99958104,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s1",
+          "score": 0.996503,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p11-s3",
+          "score": 0.9801673,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.9744834,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s3",
+          "score": 0.9712385,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s2",
+          "score": 0.96253246,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s0",
+          "score": 0.9587699,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p11-s4",
+          "score": 0.95379424,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p15-s3",
+          "score": 0.94509614,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p12-s0",
+          "score": 0.91715443,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p12-s1",
+          "score": 0.89460546,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p11-s2",
+          "score": 0.78481424,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s0",
+          "score": 0.68867785,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s0",
+          "score": 0.3338289,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s1",
+          "score": 0.29279748,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s2",
+          "score": 0.26020142,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s3",
+          "score": 0.20307462,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s1",
+          "score": 0.19269122,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p11-s0",
+          "score": 0.12474516,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p31-s1",
+          "score": 0.11066323,
+          "hybrid_rank": 20
+        }
+      ]
+    },
+    {
+      "id": "eval-006",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p22-s3",
+          "score": 0.95846003,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p18-s3",
+          "score": 0.9546474,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p23-s0",
+          "score": 0.92827886,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p22-s4",
+          "score": 0.91383046,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p20-s1",
+          "score": 0.7089184,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p22-s1",
+          "score": 0.45953086,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p22-s0",
+          "score": 0.3190153,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s1",
+          "score": 0.2856708,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p21-s0",
+          "score": 0.21783626,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s0",
+          "score": 0.20561503,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s2",
+          "score": 0.15152934,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p22-s2",
+          "score": 0.103748634,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p21-s4",
+          "score": 0.09807933,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p21-s2",
+          "score": 0.09585608,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s3",
+          "score": 0.08064661,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.06841291,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s1",
+          "score": 0.063366346,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p22-s1",
+          "score": 0.0607519,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p8-s0",
+          "score": 0.02096424,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p20-s0",
+          "score": 0.014672035,
+          "hybrid_rank": 10
+        }
+      ]
+    },
+    {
+      "id": "eval-007",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 10,
+      "first_relevant_rank": 10,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p47-s3",
+          "score": 0.93071055,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p47-s4",
+          "score": 0.9300781,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p48-s0",
+          "score": 0.90105337,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p456-s0",
+          "score": 0.86385167,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p48-s4",
+          "score": 0.8482194,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p49-s1",
+          "score": 0.8080672,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p50-s0",
+          "score": 0.7876047,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p163-s3",
+          "score": 0.7599387,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p63-s1",
+          "score": 0.70089483,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p46-s0",
+          "score": 0.65423226,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p47-s2",
+          "score": 0.62096643,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p49-s2",
+          "score": 0.5303733,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p455-s5",
+          "score": 0.52346605,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p46-s2",
+          "score": 0.5071559,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p46-s1",
+          "score": 0.46772686,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p47-s1",
+          "score": 0.43062615,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p46-s3",
+          "score": 0.39665228,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p47-s0",
+          "score": 0.37011155,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s3",
+          "score": 0.056756895,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p36-s1",
+          "score": 4.0694576e-05,
+          "hybrid_rank": 19
+        }
+      ]
+    },
+    {
+      "id": "eval-008",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 4,
+      "first_relevant_rank": 4,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p181-s0",
+          "score": 0.9870297,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p180-s2",
+          "score": 0.9598375,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p180-s5",
+          "score": 0.95150405,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p179-s0",
+          "score": 0.93033177,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p180-s3",
+          "score": 0.9235924,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p179-s4",
+          "score": 0.9187722,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p183-s2",
+          "score": 0.90414387,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p179-s3",
+          "score": 0.8620035,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p181-s5",
+          "score": 0.84556025,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p184-s0",
+          "score": 0.7981868,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p469-s1",
+          "score": 0.7962924,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p185-s0",
+          "score": 0.76629364,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p182-s1",
+          "score": 0.7604728,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p179-s2",
+          "score": 0.75833166,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p179-s1",
+          "score": 0.7322091,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p470-s0",
+          "score": 0.7314424,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p79-s3",
+          "score": 0.67832696,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p182-s0",
+          "score": 0.5848641,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p21-s2",
+          "score": 0.31997076,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p177-s2",
+          "score": 0.24006125,
+          "hybrid_rank": 13
+        }
+      ]
+    },
+    {
+      "id": "eval-009",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.002768439999999983,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p159-s0",
+          "score": 0.9985335,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p159-s1",
+          "score": 0.9953904,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p170-s5",
+          "score": 0.9893885,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p159-s2",
+          "score": 0.9763105,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p160-s3",
+          "score": 0.97608364,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p161-s1",
+          "score": 0.97161794,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p160-s0",
+          "score": 0.96073127,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p160-s1",
+          "score": 0.95695716,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p159-s4",
+          "score": 0.9512329,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p159-s3",
+          "score": 0.94728357,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p160-s2",
+          "score": 0.87568074,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p160-s5",
+          "score": 0.87557435,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p467-s0",
+          "score": 0.8556101,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p173-s2",
+          "score": 0.81227237,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p71-s3",
+          "score": 0.78596646,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p207-s3",
+          "score": 0.78082967,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p172-s3",
+          "score": 0.7014064,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p171-s0",
+          "score": 0.44565013,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p171-s3",
+          "score": 0.3619537,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p71-s2",
+          "score": 0.14866412,
+          "hybrid_rank": 19
+        }
+      ]
+    },
+    {
+      "id": "eval-010",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": null,
+      "first_relevant_rank": null,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p467-s0",
+          "score": 0.8050198,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p468-s2",
+          "score": 0.6686639,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p21-s1",
+          "score": 0.64097303,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p469-s1",
+          "score": 0.42274293,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p455-s2",
+          "score": 0.30054024,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p37-s2",
+          "score": 0.099996306,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p455-s1",
+          "score": 0.037326887,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p37-s0",
+          "score": 0.033907957,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p37-s1",
+          "score": 0.03085051,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p23-s0",
+          "score": 0.024940254,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p40-s3",
+          "score": 0.01627746,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p455-s0",
+          "score": 0.015906392,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p112-s1",
+          "score": 0.015424552,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p24-s2",
+          "score": 0.014785407,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p468-s1",
+          "score": 0.011508149,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p19-s2",
+          "score": 0.011288074,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p23-s3",
+          "score": 0.008847355,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p318-s0",
+          "score": 0.008644178,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p147-s1",
+          "score": 0.0004840624,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p260-s4",
+          "score": 0.0003327413,
+          "hybrid_rank": 13
+        }
+      ]
+    },
+    {
+      "id": "eval-011",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 3,
+      "first_relevant_rank": 3,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s1",
+          "score": 0.10743748,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s2",
+          "score": 0.06596494,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s0",
+          "score": 0.034036152,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p44-s0",
+          "score": 0.03179867,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p27-s0",
+          "score": 0.015906392,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p100-s3",
+          "score": 0.014117893,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p67-s1",
+          "score": 0.01302049,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p80-s3",
+          "score": 0.0123361,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p26-s2",
+          "score": 0.012288597,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s0",
+          "score": 0.0069306716,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p27-s1",
+          "score": 0.0065642493,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.006289902,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p79-s1",
+          "score": 0.0047000605,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p75-s1",
+          "score": 0.0034970103,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p85-s1",
+          "score": 0.0034698907,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s2",
+          "score": 0.0026522598,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s3",
+          "score": 0.0024438866,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p67-s0",
+          "score": 0.0012448432,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p377-s4",
+          "score": 0.001044386,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s2",
+          "score": 0.0005703157,
+          "hybrid_rank": 4
+        }
+      ]
+    },
+    {
+      "id": "eval-012",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p63-s2",
+          "score": 0.9845754,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p297-s5",
+          "score": 0.3351332,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p286-s3",
+          "score": 0.24544658,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p290-s0",
+          "score": 0.09252366,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p289-s4",
+          "score": 0.0751764,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p314-s3",
+          "score": 0.05165378,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p52-s4",
+          "score": 0.045352582,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p285-s1",
+          "score": 0.041462272,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p286-s1",
+          "score": 0.038683496,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p449-s2",
+          "score": 0.031026179,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p289-s0",
+          "score": 0.0279544,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p177-s0",
+          "score": 0.020924192,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p187-s3",
+          "score": 0.020332353,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p289-s6",
+          "score": 0.019493872,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p54-s2",
+          "score": 0.012673736,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p289-s5",
+          "score": 0.012241275,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p37-s0",
+          "score": 0.009898064,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p72-s3",
+          "score": 0.003678509,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s0",
+          "score": 0.0032476764,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p237-s1",
+          "score": 0.002923543,
+          "hybrid_rank": 20
+        }
+      ]
+    },
+    {
+      "id": "eval-013",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p13-s0",
+          "score": 0.99664956,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p6-s1",
+          "score": 0.9853279,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p17-s0",
+          "score": 0.92643696,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p5-s0",
+          "score": 0.9064877,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p15-s0",
+          "score": 0.8578872,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p15-s1",
+          "score": 0.8213309,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p15-s3",
+          "score": 0.82118756,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p12-s2",
+          "score": 0.7897206,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p171-s2",
+          "score": 0.7690802,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p114-s1",
+          "score": 0.64768684,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p15-s2",
+          "score": 0.45413926,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p45-s2",
+          "score": 0.40486038,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p20-s2",
+          "score": 0.29017562,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p4-s1",
+          "score": 0.18242553,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p435-s1",
+          "score": 0.08977329,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p69-s0",
+          "score": 0.08897849,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p98-s0",
+          "score": 0.03371654,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p41-s4",
+          "score": 0.009376237,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p41-s3",
+          "score": 0.009161027,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+          "score": 0.0015367271,
+          "hybrid_rank": 17
+        }
+      ]
+    },
+    {
+      "id": "eval-014",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p25-s1",
+          "score": 0.9984452,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p38-s3",
+          "score": 0.98076576,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p34-s4",
+          "score": 0.9656413,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.95506835,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p49-s2",
+          "score": 0.9353465,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p36-s1",
+          "score": 0.82204634,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p27-s2",
+          "score": 0.74816835,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s1",
+          "score": 0.44420308,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p128-s0",
+          "score": 0.42059958,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p166-s1",
+          "score": 0.35064372,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s2",
+          "score": 0.265309,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p17-s1",
+          "score": 0.16708273,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s1",
+          "score": 0.15495056,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s3",
+          "score": 0.13206616,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s3",
+          "score": 0.10539454,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p101-s0",
+          "score": 0.0921962,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s4",
+          "score": 0.08632348,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p27-s1",
+          "score": 0.083890386,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s2",
+          "score": 0.06979492,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p34-s0",
+          "score": 0.05975658,
+          "hybrid_rank": 15
+        }
+      ]
+    },
+    {
+      "id": "eval-015",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p25-s2",
+          "score": 0.82233185,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p173-s2",
+          "score": 0.7210562,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.69688743,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p166-s1",
+          "score": 0.11777492,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p166-s0",
+          "score": 0.09534947,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s0",
+          "score": 0.064653486,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s0",
+          "score": 0.058024745,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p101-s0",
+          "score": 0.043936532,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s1",
+          "score": 0.02665774,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p170-s0",
+          "score": 0.024376597,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p17-s0",
+          "score": 0.023464657,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s1",
+          "score": 0.019087434,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s3",
+          "score": 0.01461567,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s0",
+          "score": 0.0140636265,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p26-s1",
+          "score": 0.0072608665,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s2",
+          "score": 0.006338922,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p26-s0",
+          "score": 0.004905406,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p166-s2",
+          "score": 0.0043994132,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p25-s3",
+          "score": 0.0040072887,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s3",
+          "score": 0.0034429806,
+          "hybrid_rank": 19
+        }
+      ]
+    },
+    {
+      "id": "eval-016",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p26-s0",
+          "score": 0.9762654,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p166-s0",
+          "score": 0.9608783,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p166-s2",
+          "score": 0.90000373,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p25-s0",
+          "score": 0.8736466,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s3",
+          "score": 0.80882335,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s2",
+          "score": 0.13330235,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s4",
+          "score": 0.12357699,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s0",
+          "score": 0.09401018,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p26-s1",
+          "score": 0.0689125,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p27-s3",
+          "score": 0.03234433,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p26-s2",
+          "score": 0.02854415,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s0",
+          "score": 0.027376488,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s0",
+          "score": 0.024099445,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s1",
+          "score": 0.022715755,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p83-s1",
+          "score": 0.012479699,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p98-s1",
+          "score": 0.0123361,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p101-s0",
+          "score": 0.010860331,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s2",
+          "score": 0.007937994,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p25-s1",
+          "score": 0.0067449897,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p14-s1",
+          "score": 0.0029121784,
+          "hybrid_rank": 20
+        }
+      ]
+    },
+    {
+      "id": "eval-017",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s0",
+          "score": 0.999566,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s4",
+          "score": 0.9698426,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s2",
+          "score": 0.96210754,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p18-s2",
+          "score": 0.9492005,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p122-s0",
+          "score": 0.9313377,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s1",
+          "score": 0.92892635,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p47-s1",
+          "score": 0.92775697,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p39-s0",
+          "score": 0.84695786,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s3",
+          "score": 0.8352149,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p106-s1",
+          "score": 0.83318895,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p19-s0",
+          "score": 0.8037906,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p19-s3",
+          "score": 0.6635599,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p74-s1",
+          "score": 0.605799,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p106-s0",
+          "score": 0.5340962,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p22-s1",
+          "score": 0.5271948,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p23-s0",
+          "score": 0.50961185,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p47-s3",
+          "score": 0.13951357,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p70-s1",
+          "score": 0.054802597,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p71-s0",
+          "score": 0.012771867,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p76-s0",
+          "score": 0.0021489493,
+          "hybrid_rank": 15
+        }
+      ]
+    },
+    {
+      "id": "eval-018",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 3,
+      "first_relevant_rank": 3,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p32-s0",
+          "score": 0.8435088,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p90-s1",
+          "score": 0.78249633,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p33-s2",
+          "score": 0.7814974,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p29-s0",
+          "score": 0.605799,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p33-s3",
+          "score": 0.6025879,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p48-s3",
+          "score": 0.48604184,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p31-s2",
+          "score": 0.42286208,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p48-s2",
+          "score": 0.3316607,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p162-s0",
+          "score": 0.28766775,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p84-s1",
+          "score": 0.23510839,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p31-s3",
+          "score": 0.23091978,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p71-s0",
+          "score": 0.17539679,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p33-s1",
+          "score": 0.14270914,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p32-s1",
+          "score": 0.11318691,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p84-s2",
+          "score": 0.10951516,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p161-s3",
+          "score": 0.08678673,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p32-s2",
+          "score": 0.05470151,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p29-s1",
+          "score": 0.036562506,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p350-s0",
+          "score": 0.012241275,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p111-s0",
+          "score": 0.00698465,
+          "hybrid_rank": 19
+        }
+      ]
+    },
+    {
+      "id": "eval-019",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 3,
+      "first_relevant_rank": 3,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s3",
+          "score": 0.99390244,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p11-s1",
+          "score": 0.92093205,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p14-s0",
+          "score": 0.89805347,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s2",
+          "score": 0.89533985,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s0",
+          "score": 0.8773718,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p12-s0",
+          "score": 0.84479356,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s1",
+          "score": 0.84038997,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s2",
+          "score": 0.840259,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p11-s0",
+          "score": 0.8030194,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p12-s3",
+          "score": 0.7849791,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p48-s0",
+          "score": 0.6592955,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p11-s2",
+          "score": 0.6545636,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s1",
+          "score": 0.61647415,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s0",
+          "score": 0.563378,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p12-s2",
+          "score": 0.5310422,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s1",
+          "score": 0.5070796,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p31-s1",
+          "score": 0.4562886,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p5-s2",
+          "score": 0.35053253,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p12-s1",
+          "score": 0.31890923,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s0",
+          "score": 0.22017473,
+          "hybrid_rank": 20
+        }
+      ]
+    },
+    {
+      "id": "eval-020",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s1",
+          "score": 0.99528164,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s2",
+          "score": 0.99101454,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p11-s0",
+          "score": 0.9700135,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p11-s1",
+          "score": 0.9605836,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s0",
+          "score": 0.95719784,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s0",
+          "score": 0.9407897,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p14-s0",
+          "score": 0.93674946,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p31-s1",
+          "score": 0.89029425,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s3",
+          "score": 0.88700897,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p27-s2",
+          "score": 0.8782099,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s2",
+          "score": 0.8576489,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p27-s0",
+          "score": 0.8358858,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p32-s2",
+          "score": 0.81844676,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p39-s1",
+          "score": 0.80147004,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p5-s2",
+          "score": 0.78695047,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p38-s3",
+          "score": 0.78133065,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p41-s2",
+          "score": 0.7300013,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s1",
+          "score": 0.64321727,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s1",
+          "score": 0.5745141,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p20-s2",
+          "score": 0.5357057,
+          "hybrid_rank": 14
+        }
+      ]
+    },
+    {
+      "id": "eval-021",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-61-r3-p15-s4",
+          "score": 0.99540824,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p15-s0",
+          "score": 0.98913974,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p15-s2",
+          "score": 0.98752034,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p16-s0",
+          "score": 0.98365986,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p38-s1",
+          "score": 0.98159516,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p15-s1",
+          "score": 0.97891515,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p15-s3",
+          "score": 0.9753431,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p9-s0",
+          "score": 0.96628344,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p14-s2",
+          "score": 0.96432143,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p16-s2",
+          "score": 0.95938325,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p38-s2",
+          "score": 0.94957596,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p16-s3",
+          "score": 0.9383503,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p16-s1",
+          "score": 0.91625965,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p39-s1",
+          "score": 0.79198194,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p12-s0",
+          "score": 0.7678639,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p27-s2",
+          "score": 0.64779824,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p24-s1",
+          "score": 0.6460137,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p35-s2",
+          "score": 0.644337,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p36-s2",
+          "score": 0.5776145,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p36-s1",
+          "score": 0.38410324,
+          "hybrid_rank": 18
+        }
+      ]
+    },
+    {
+      "id": "eval-022",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-61-r3-p12-s3",
+          "score": 0.99268264,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p10-s3",
+          "score": 0.82118756,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p27-s2",
+          "score": 0.7153245,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p28-s1",
+          "score": 0.68246794,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p7-s0",
+          "score": 0.4174496,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p28-s0",
+          "score": 0.36274344,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s1",
+          "score": 0.35499188,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p26-s0",
+          "score": 0.33458942,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p21-s1",
+          "score": 0.30642325,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p26-s1",
+          "score": 0.28696787,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p27-s1",
+          "score": 0.28646857,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p43-s0",
+          "score": 0.256832,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p38-s3",
+          "score": 0.24508502,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p13-s2",
+          "score": 0.24166831,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p18-s0",
+          "score": 0.23126681,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p39-s1",
+          "score": 0.22901753,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s1",
+          "score": 0.1805397,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s3",
+          "score": 0.15241033,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p19-s2",
+          "score": 0.068662286,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p29-s1",
+          "score": 0.057918087,
+          "hybrid_rank": 14
+        }
+      ]
+    },
+    {
+      "id": "eval-023",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p6-s2",
+          "score": 0.99960953,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p10-s0",
+          "score": 0.9991959,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p12-s1",
+          "score": 0.9958175,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p29-s0",
+          "score": 0.9896718,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s0",
+          "score": 0.9840936,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p9-s1",
+          "score": 0.98087597,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s1",
+          "score": 0.96891505,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s0",
+          "score": 0.9593071,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p9-s0",
+          "score": 0.94639885,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p6-s3",
+          "score": 0.9455002,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+          "score": 0.9263037,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p12-s0",
+          "score": 0.920218,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s2",
+          "score": 0.8789391,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s2",
+          "score": 0.81640637,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s2",
+          "score": 0.8050198,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+          "score": 0.6391732,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p31-s3",
+          "score": 0.5631978,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s1",
+          "score": 0.4874446,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p9-s2",
+          "score": 0.3938512,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p5-s2",
+          "score": 0.10338596,
+          "hybrid_rank": 20
+        }
+      ]
+    },
+    {
+      "id": "eval-024",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+          "score": 0.9953904,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p10-s0",
+          "score": 0.9940659,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+          "score": 0.9722044,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s2",
+          "score": 0.96138906,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p6-s2",
+          "score": 0.9380106,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s2",
+          "score": 0.93686515,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p12-s1",
+          "score": 0.93593454,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s1",
+          "score": 0.93220687,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p4-s0",
+          "score": 0.91715443,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s0",
+          "score": 0.9094255,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p12-s0",
+          "score": 0.89442116,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p6-s3",
+          "score": 0.8850366,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s2",
+          "score": 0.8774768,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p32-s1",
+          "score": 0.87599933,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p31-s3",
+          "score": 0.8711464,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p9-s2",
+          "score": 0.82810634,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s0",
+          "score": 0.8118252,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s1",
+          "score": 0.5910743,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p5-s2",
+          "score": 0.36579645,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p4-s1",
+          "score": 0.3006429,
+          "hybrid_rank": 15
+        }
+      ]
+    },
+    {
+      "id": "eval-025",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": 1,
+      "first_relevant_rank": 1,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p13-s1",
+          "score": 0.938124,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p18-s2",
+          "score": 0.5369807,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p13-s2",
+          "score": 0.43950677,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p39-s0",
+          "score": 0.22918998,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p15-s2",
+          "score": 0.22490549,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s1",
+          "score": 0.17161581,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p14-s0",
+          "score": 0.16371268,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s0",
+          "score": 0.16211456,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p13-s0",
+          "score": 0.1606607,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p13-s0",
+          "score": 0.11818139,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p8-s2",
+          "score": 0.07765744,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p15-s0",
+          "score": 0.060086653,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p11-s1",
+          "score": 0.056756895,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p27-s2",
+          "score": 0.05439932,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p15-s1",
+          "score": 0.05419873,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p23-s2",
+          "score": 0.044931643,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p7-s0",
+          "score": 0.034618836,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s4",
+          "score": 0.029816542,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p9-s2",
+          "score": 0.014785407,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p46-s1",
+          "score": 0.014227047,
+          "hybrid_rank": 20
+        }
+      ]
+    },
+    {
+      "id": "unsup-001",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": null,
+      "first_relevant_rank": null,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-csf-2-0-p3-s0",
+          "score": 0.003692853,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p440-s2",
+          "score": 0.0027044294,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p7-s0",
+          "score": 0.002225671,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p2-s1",
+          "score": 0.0016356753,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s0",
+          "score": 0.00055277866,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p18-s2",
+          "score": 0.0005132579,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p92-s1",
+          "score": 0.00047285444,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p5-s1",
+          "score": 0.00019716943,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p6-s2",
+          "score": 0.00019260288,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p404-s0",
+          "score": 0.00019260288,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p120-s5",
+          "score": 0.00018093576,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p14-s1",
+          "score": 0.00015967865,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p183-s0",
+          "score": 0.00013873412,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p408-s1",
+          "score": 0.00013032975,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p1-s1",
+          "score": 0.00012632043,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p405-s1",
+          "score": 0.00011147904,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p362-s0",
+          "score": 9.83812e-05,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p336-s1",
+          "score": 6.402006e-05,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p251-s2",
+          "score": 5.694103e-05,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p27-s0",
+          "score": 4.720623e-05,
+          "hybrid_rank": 10
+        }
+      ]
+    },
+    {
+      "id": "unsup-002",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": null,
+      "first_relevant_rank": null,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p85-s0",
+          "score": 0.018617803,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p22-s1",
+          "score": 0.014728614,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p82-s1",
+          "score": 0.0094125895,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p59-s3",
+          "score": 0.008251599,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p56-s0",
+          "score": 0.0011879054,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p20-s0",
+          "score": 0.0011740822,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p81-s3",
+          "score": 0.0010202174,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p44-s0",
+          "score": 0.0010005044,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p16-s3",
+          "score": 0.0006462033,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p375-s1",
+          "score": 0.00052542303,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p35-s2",
+          "score": 0.0005152657,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p99-s0",
+          "score": 0.00010391067,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p37-s1",
+          "score": 5.307508e-05,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p35-s3",
+          "score": 4.832564e-05,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p290-s4",
+          "score": 4.720623e-05,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p17-s0",
+          "score": 4.4346274e-05,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p85-s2",
+          "score": 3.4808123e-05,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p113-s0",
+          "score": 3.4537254e-05,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p1-s1",
+          "score": 3.0006622e-05,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p57-s2",
+          "score": 2.9541427e-05,
+          "hybrid_rank": 5
+        }
+      ]
+    },
+    {
+      "id": "unsup-003",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": null,
+      "first_relevant_rank": null,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p51-s0",
+          "score": 0.0089161275,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p50-s3",
+          "score": 0.0075772414,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p59-s2",
+          "score": 0.0053018946,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p24-s1",
+          "score": 0.0043653264,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p355-s2",
+          "score": 0.003869391,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p360-s4",
+          "score": 0.0035657366,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p43-s2",
+          "score": 0.0035657366,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p408-s0",
+          "score": 0.0035380858,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p355-s4",
+          "score": 0.0018895386,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p380-s0",
+          "score": 0.0012893283,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p5-s1",
+          "score": 0.0012351678,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p213-s3",
+          "score": 0.0011513996,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p31-s1",
+          "score": 0.000981172,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p356-s0",
+          "score": 0.0009622126,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-csf-2-0-p12-s0",
+          "score": 0.00081355654,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p150-s0",
+          "score": 0.000712446,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p219-s2",
+          "score": 0.00060945016,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p148-s5",
+          "score": 0.00054847926,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p113-s4",
+          "score": 0.0005132579,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p356-s1",
+          "score": 0.00050137425,
+          "hybrid_rank": 11
+        }
+      ]
+    },
+    {
+      "id": "unsup-004",
+      "top5_same": true,
+      "top20_same": true,
+      "diff_positions": [],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": null,
+      "first_relevant_rank": null,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-63b-4-p41-s3",
+          "score": 0.0026626128,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p60-s2",
+          "score": 0.0021239663,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p44-s0",
+          "score": 0.00083935994,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p55-s2",
+          "score": 0.00048029725,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p42-s0",
+          "score": 0.00040448149,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p42-s1",
+          "score": 0.0003597694,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p96-s1",
+          "score": 0.0001535624,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p347-s1",
+          "score": 0.00015000567,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p116-s4",
+          "score": 0.00013982208,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p187-s4",
+          "score": 0.00013238186,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p69-s1",
+          "score": 0.000117744596,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s0",
+          "score": 0.00011412239,
+          "hybrid_rank": 14
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p41-s2",
+          "score": 0.000100713994,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p58-s0",
+          "score": 7.602479e-05,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p66-s1",
+          "score": 7.141902e-05,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p315-s3",
+          "score": 7.141902e-05,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p375-s1",
+          "score": 7.0863265e-05,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p55-s1",
+          "score": 4.1986306e-05,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p81-s2",
+          "score": 4.165958e-05,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p28-s1",
+          "score": 2.586743e-05,
+          "hybrid_rank": 8
+        }
+      ]
+    },
+    {
+      "id": "unsup-005",
+      "top5_same": false,
+      "top20_same": false,
+      "diff_positions": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "max_score_diff": 0.0,
+      "frozen_first_relevant_rank": null,
+      "first_relevant_rank": null,
+      "reranked": true,
+      "ranking": [
+        {
+          "chunk_id": "nist-sp-800-53-r5-p438-s2",
+          "score": 0.0012893283,
+          "hybrid_rank": 8
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p254-s3",
+          "score": 0.0012843081,
+          "hybrid_rank": 1
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p273-s2",
+          "score": 0.0010362669,
+          "hybrid_rank": 16
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p5-s1",
+          "score": 0.00078547397,
+          "hybrid_rank": 5
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p83-s3",
+          "score": 0.0007379196,
+          "hybrid_rank": 20
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p403-s1",
+          "score": 0.00069054146,
+          "hybrid_rank": 12
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p260-s4",
+          "score": 0.00044945232,
+          "hybrid_rank": 9
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p186-s3",
+          "score": 0.00043055706,
+          "hybrid_rank": 3
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p196-s4",
+          "score": 0.00036973887,
+          "hybrid_rank": 7
+        },
+        {
+          "chunk_id": "cisa-zero-trust-maturity-model-v2-p5-s3",
+          "score": 0.00035836728,
+          "hybrid_rank": 15
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p106-s1",
+          "score": 0.0003125878,
+          "hybrid_rank": 17
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p274-s0",
+          "score": 0.00026530237,
+          "hybrid_rank": 10
+        },
+        {
+          "chunk_id": "nist-sp-800-61-r3-p16-s3",
+          "score": 0.00024536948,
+          "hybrid_rank": 2
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p347-s1",
+          "score": 0.00023231418,
+          "hybrid_rank": 19
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p260-s3",
+          "score": 0.00021824206,
+          "hybrid_rank": 11
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p330-s2",
+          "score": 0.00020662983,
+          "hybrid_rank": 6
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p263-s5",
+          "score": 0.00020342697,
+          "hybrid_rank": 13
+        },
+        {
+          "chunk_id": "nist-sp-800-63b-4-p80-s3",
+          "score": 0.00014202364,
+          "hybrid_rank": 18
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p196-s5",
+          "score": 7.843789e-05,
+          "hybrid_rank": 4
+        },
+        {
+          "chunk_id": "nist-sp-800-53-r5-p81-s2",
+          "score": 5.1442217e-05,
+          "hybrid_rank": 14
+        }
+      ]
+    }
+  ]
+}

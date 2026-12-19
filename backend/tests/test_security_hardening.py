@@ -516,6 +516,19 @@ def test_other_methods_are_rejected_without_cost(answer_fn, method) -> None:
     assert answer_fn.calls == 0
 
 
+# --- Vulnerable dependency stays out (Step 15C.1) -------------------------------------------
+
+def test_orjson_is_not_pinned_again() -> None:
+    """orjson has a critical flaw without a fixed release (CVE-2026-120506)."""
+    # Only the part before "==" matters; comment lines may mention the name.
+    names = {line.split("==")[0].strip().lower()
+             for file in ("requirements.txt", "requirements-dev.txt", "constraints.txt")
+             for line in (BACKEND_DIR / file).read_text(encoding="utf-8").splitlines()
+             if not line.startswith("#")}
+    assert "pinecone" in names   # the files were really read
+    assert "orjson" not in names
+
+
 # --- API docs exposure toggle ---------------------------------------------------------------
 
 def test_api_docs_can_be_disabled() -> None:
