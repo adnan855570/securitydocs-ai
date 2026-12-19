@@ -1,6 +1,6 @@
 # Container security (Steps 15C.1 and 15D.1)
 
-Checked on 2026-12-19. Backend 1.0.1 and the frontend run on Render; backend 1.0.2 exists only locally. Vulnerability data changes daily: scan again before every release.
+Checked on 2026-12-19. Backend 1.0.2 and the frontend run on Render. Vulnerability data changes daily: scan again before every release.
 
 | Image | Base at runtime | User |
 |---|---|---|
@@ -150,7 +150,7 @@ Render states that its services [run in unprivileged containers](https://render.
 
 ## Client identity on Render
 
-The question quota counts per visitor address. In production with backend 1.0.1, one visitor had more than one quota. Severity: medium. Backend 1.0.2 fixes this and is not deployed yet.
+The question quota counts per visitor address. In production with backend 1.0.1, one visitor had more than one quota. Severity: medium. Backend 1.0.2 fixes this and runs in production since 2026-12-19. The investigation and the production tests are in the [incident report](CLIENT_IDENTITY_INCIDENT.md).
 
 ### What is known
 
@@ -160,7 +160,7 @@ The question quota counts per visitor address. In production with backend 1.0.1,
 | **Confirmed** | Fake `X-Forwarded-For` values had no visible effect (84 shuffled requests in 6 variants, up to three fake addresses). Both endpoints use the same code |
 | **Confirmed** | A request that brings its own `CF-Connecting-IP` is refused at the edge with 403 (error 1000). A forged `True-Client-IP` is not refused |
 | **Inferred** | The app used the address of a changing Render proxy instead of the visitor's. The chosen addresses were not recorded, so this is not proven |
-| **Inferred** | Different visitors could share a quota. This was not tested from a second network |
+| **Inferred** | Different visitors could share a quota. This was not tested with 1.0.1. With 1.0.2, a phone on another network had its own quota (observed by the author) |
 | **Not excluded** | Other ways to influence the old identity. Only the variants above were tried |
 
 ### The fix
@@ -185,7 +185,7 @@ A header is only as trustworthy as the path it takes:
 
 - A visitor with both IPv4 and IPv6 can have two quotas. People behind one shared address have one together.
 - The global query budget still applies to everyone together. It limits the number of questions, not money: use spending limits at the providers.
-- **Do not go back to 1.0.1 if 1.0.2 fails:** that restores the problem. Suspend the backend until it is fixed.
+- **Do not go back to 1.0.1 if 1.0.2 has a problem:** that restores this one. Suspend the backend until it is fixed.
 
 ## Verification
 

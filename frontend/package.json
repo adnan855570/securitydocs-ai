@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "node -e \"const fs = require('fs'); for (const d of ['public', '.next/static']) fs.cpSync(d, '.next/standalone/' + d, { recursive: true })\" && node .next/standalone/server.js",
+    "start": "node -e \"const fs = require('fs'); const copy = (d) => fs.cpSync(d, '.next/standalone/' + d, { recursive: true }); copy('.next/static'); if (fs.existsSync('public')) copy('public')\" && node .next/standalone/server.js",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

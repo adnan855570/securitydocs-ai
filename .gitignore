@@ -12,8 +12,7 @@
 # --- Local AI-tool state (logs/profiles of coding assistants; never source) ---
 .jolli/
 .claude/
-# Private working notes of the project owner: kept locally, not published (Step 15A.1).
-CLAUDE.md
+# Personal notes. The project's CLAUDE.md is public (working rules only).
 CLAUDE.local.md
 
 # --- Private deployment notes (kept locally, not published) ---

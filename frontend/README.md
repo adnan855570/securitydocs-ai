@@ -98,7 +98,7 @@ src/
 
 ## How the query limit works in the UI
 
-The public demo allows **5 accepted queries per client IP per rolling 24 hours**
+The live demo allows **10 accepted queries per client IP per rolling 24 hours** (the backend's default is 5)
 (a backend setting; every number on the page comes from the backend).
 The limit is enforced by the **backend** (before any paid work); the frontend only
 displays it:
