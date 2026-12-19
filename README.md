@@ -372,20 +372,3 @@ securitydocs-ai/
 
 **Ideas, not implemented:** lighter chunk headings to fix the control ID problem, filters by document, a larger and independently reviewed benchmark, query rewriting.
 
-## Documentation
-
-- [Retrieval experiments](docs/evaluation/RETRIEVAL_EXPERIMENTS.md): what was tried, what helped, what failed
-- [Answer evaluation](data/eval/generation/STEP12_EVALUATION_REPORT.md): every question, score and failure
-- [Security audit](docs/security/STEP14_SECURITY_AUDIT.md): threat model, findings and fixes
-- [Container security](docs/security/CONTAINER_SECURITY.md): scans and remaining findings
-- [Incident report](docs/security/CLIENT_IDENTITY_INCIDENT.md): the unstable quota in production
-- [Backend](backend/README.md) and [frontend](frontend/README.md) notes for developers
-- [CLAUDE.md](CLAUDE.md): rules for AI coding assistants in this repository
-
-## About
-
-Developed by **Adnan Khan** as a portfolio project in practical AI engineering: retrieval, evaluation, security and running a system in production. AI coding assistants were used during development.
-
-No licence has been chosen yet. The code is public to read, but no permission for reuse is granted so far. The NIST and CISA documents belong to their publishers.
-
-*Always check the cited source before relying on an answer.*
