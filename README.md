@@ -63,32 +63,28 @@ All screenshots show the deployed application on 2026-12-19.
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Browser"]
-    subgraph Render["Hosting on Render"]
-        F["Next.js frontend<br/>serves the page"]
-        E["Cloudflare and Render<br/>HTTPS entry"]
-        subgraph API["FastAPI backend"]
-            V["Request checks"]
-            Q["Quota and<br/>global limit"]
-            H["Dense search + BM25<br/>merged with RRF"]
-            K["Reranking<br/>20 to 5 passages"]
-            G["Answer and<br/>citation check"]
-        end
-        R[("Redis")]
+    F["Next.js frontend<br/>serves the page"]
+    E["Cloudflare and Render<br/>HTTPS entry"]
+    subgraph API["FastAPI backend"]
+        V["Request checks"] --> Q["Quota and global limit"]
+        Q --> H["Dense search + BM25<br/>merged with RRF"]
+        H --> K["Reranking<br/>20 to 5 passages"]
+        K --> G["Answer and citation check"]
     end
+    R[("Redis<br/>question counts")]
     O["OpenRouter<br/>embeddings and LLM"]
     P[("Pinecone<br/>vectors and reranker")]
 
     U -->|"loads page"| F
-    U -->|"asks question"| E
-    E --> V --> Q --> H --> K --> G
+    U <-->|"question / answer<br/>with citations"| E
+    E <--> V
     Q <--> R
-    H <--> O
     H <--> P
     K <--> P
+    H <--> O
     G <--> O
-    G -->|"answer, citations, evidence"| U
 ```
 
 The browser calls the FastAPI backend directly. Next.js serves the page and is not a proxy for the API, so no provider key ever reaches the frontend.
