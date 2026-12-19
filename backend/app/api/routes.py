@@ -39,7 +39,7 @@ from app.ingestion.corpus_manifest import CorpusError
 from app.ingestion.structured_chunker import DOCUMENT_TITLES
 from app.retrieval.dense import RetrievalError
 from app.retrieval.reranker import RerankError
-from app.security.client_ip import resolve_client_ip
+from app.security.client_ip import ClientIdentityError, resolve_client_ip
 from app.security.rate_limit import RateLimiter, RateLimitResult, RateLimitStoreError, get_rate_limiter
 from app.vectorstore.pinecone_store import VectorStoreError
 
@@ -66,6 +66,9 @@ QUOTA_MESSAGE = ("The public research demo allows {limit} queries per rolling 24
 
 BUDGET_MESSAGE = ("The public research demo has reached its overall query budget for now. "
                   "Please try again later.")
+
+# The quota store or the client identity failed; the reason goes to the server log only.
+UNAVAILABLE_MESSAGE = "The service is temporarily unavailable. Please try again later."
 
 AnswerFn = Callable[[str], RAGAnswer]
 
@@ -110,7 +113,21 @@ def _reset_at(result: RateLimitResult) -> str | None:
 def _quota_unavailable(exc: RateLimitStoreError) -> HTTPException:
     """Fail CLOSED: without a working quota store no paid request is run."""
     logger.error("Rate-limit store failed: %s", exc)
-    return HTTPException(status_code=503, detail="The service is temporarily unavailable. Please try again later.")
+    return HTTPException(status_code=503, detail=UNAVAILABLE_MESSAGE)
+
+
+def _client_id(request: Request) -> str:
+    """Whose quota this request belongs to. Both routes use it, so they always agree.
+
+    Fail CLOSED (Step 15D.1): without a reliable identity nothing is counted and no paid
+    work runs. 503, not 400: the visitor did nothing wrong and cannot fix it, our hosting
+    setup is at fault. No quota headers are sent, because no attempt was counted.
+    """
+    try:
+        return resolve_client_ip(request, settings.trusted_proxy_hops, settings.client_ip_header)
+    except ClientIdentityError as exc:
+        logger.error("Client identity unavailable: %s", exc)
+        raise HTTPException(status_code=503, detail=UNAVAILABLE_MESSAGE) from exc
 
 
 # response_model: FastAPI documents the JSON shape on /docs.
@@ -131,7 +148,7 @@ def query(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     # Count this accepted request BEFORE any paid work (embedding, Pinecone, Gemini).
-    client_id = resolve_client_ip(request, settings.trusted_proxy_hops)
+    client_id = _client_id(request)
     try:
         quota = limiter.consume(client_id)
     except RateLimitStoreError as exc:
@@ -197,7 +214,7 @@ def query(
 def quota(request: Request, limiter: RateLimiter = Depends(get_rate_limiter)) -> JSONResponse:
     """This client's quota right now. Reading it never consumes a query."""
     try:
-        result = limiter.status(resolve_client_ip(request, settings.trusted_proxy_hops))
+        result = limiter.status(_client_id(request))
     except RateLimitStoreError as exc:
         raise _quota_unavailable(exc) from exc
     return JSONResponse(

@@ -7,7 +7,7 @@ hands the app), so the peer address and headers are fully controlled.
 import pytest
 from starlette.requests import Request
 
-from app.security.client_ip import UNKNOWN_CLIENT, normalize_ip, resolve_client_ip
+from app.security.client_ip import UNKNOWN_CLIENT, ClientIdentityError, normalize_ip, resolve_client_ip
 
 
 def _request(peer: str | None = "192.0.2.10", forwarded: str | None = None) -> Request:
@@ -45,6 +45,68 @@ def test_spoofing_left_entries_cannot_change_the_key() -> None:
     first = resolve_client_ip(_request(peer="10.0.0.1", forwarded="1.1.1.1, 203.0.113.7"), 1)
     second = resolve_client_ip(_request(peer="10.0.0.1", forwarded="2.2.2.2, 203.0.113.7"), 1)
     assert first == second == "203.0.113.7"
+
+
+# --- Step 15D.1: identity from CF-Connecting-IP ------------------------------------------
+
+CF = "cf-connecting-ip"
+VISITOR = "203.0.113.7"
+
+
+def _header_request(*headers: tuple[str, str], peer: str = "10.0.0.1") -> Request:
+    """A request with exactly these header lines (the same name may appear twice)."""
+    scope = {"type": "http", "method": "GET", "path": "/api/quota", "client": (peer, 50000),
+             "headers": [(name.encode(), value.encode()) for name, value in headers]}
+    return Request(scope)
+
+
+@pytest.mark.parametrize("peer", ["10.0.0.1", "10.0.0.2", "172.16.5.9"])
+@pytest.mark.parametrize("forged", [
+    [],
+    [("x-forwarded-for", "6.6.6.6")],
+    [("x-forwarded-for", "6.6.6.6, 7.7.7.7, 8.8.8.8")],
+    [("x-forwarded-for", "6.6.6.6"), ("x-forwarded-for", "7.7.7.7")],
+    [("true-client-ip", "6.6.6.6")],
+    [("x-real-ip", "6.6.6.6"), ("forwarded", "for=6.6.6.6")],
+    [("cf_connecting_ip", "6.6.6.6")],   # another name: some servers confuse "_" and "-"
+])
+def test_proxy_changes_and_forged_headers_never_change_the_identity(peer, forged) -> None:
+    # The production problem: one visitor had several identities.
+    assert resolve_client_ip(_header_request(*forged, (CF, VISITOR), peer=peer), 0, CF) == VISITOR
+
+
+def test_different_visitors_behind_one_proxy_are_distinct() -> None:
+    assert resolve_client_ip(_header_request((CF, "198.51.100.9")), 0, CF) == "198.51.100.9" != VISITOR
+
+
+@pytest.mark.parametrize("lines", [
+    [],                                         # missing
+    [(CF, "")],
+    [(CF, "not-an-ip")],
+    [(CF, "203.0.113.7:443")],
+    [(CF, "203.0.113.7, 198.51.100.9")],        # a list is ambiguous
+    [(CF, VISITOR), (CF, "198.51.100.9")],      # so are two lines
+    [(CF, VISITOR), (CF, VISITOR)],
+])
+def test_untrustworthy_header_is_refused_instead_of_using_the_proxy(lines) -> None:
+    with pytest.raises(ClientIdentityError) as info:
+        resolve_client_ip(_header_request(*lines, ("x-forwarded-for", "6.6.6.6")), 0, CF)
+    # The message goes to the log: it names the header but never an address.
+    assert CF in str(info.value) and "203.0.113" not in str(info.value) and "10.0.0.1" not in str(info.value)
+
+
+@pytest.mark.parametrize("value, expected", [
+    ("::ffff:203.0.113.7", VISITOR),
+    ("2001:db8:1:2::10", "2001:db8:1:2::/64"),
+    ("2001:db8:1:2:ffff::99", "2001:db8:1:2::/64"),
+])
+def test_configured_header_keeps_the_ipv6_rules(value, expected) -> None:
+    assert resolve_client_ip(_header_request((CF, value)), 0, CF) == expected
+
+
+def test_without_the_setting_the_header_is_ignored() -> None:
+    # Local use or another host: nobody checks this header there, so anyone could forge it.
+    assert resolve_client_ip(_header_request((CF, VISITOR)), 0) == "10.0.0.1"
 
 
 @pytest.mark.parametrize("raw, expected", [

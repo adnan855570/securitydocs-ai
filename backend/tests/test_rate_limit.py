@@ -288,6 +288,65 @@ def test_spoofed_forwarded_for_is_ignored_without_trusted_proxy(answer_fn) -> No
     assert codes == [200] * 5 + [429]
 
 
+def test_quota_follows_the_visitor_behind_changing_proxies(answer_fn, store, monkeypatch) -> None:
+    """Step 15D.1, as on Render: the connection may come from a different proxy each time."""
+    monkeypatch.setattr(settings, "client_ip_header", "cf-connecting-ip")
+    limiter = RateLimiter(store, limit=5, window_s=DAY, global_limit=7)
+    app.dependency_overrides[get_rate_limiter] = lambda: limiter   # cleared by the answer_fn fixture
+    visitor, other = {"CF-Connecting-IP": "203.0.113.7"}, {"CF-Connecting-IP": "198.51.100.9"}
+
+    def remaining(headers: dict, proxy: int) -> int:
+        return _client((f"10.0.0.{proxy}", 1)).get("/api/quota", headers=headers).json()["remaining"]
+
+    def ask(headers: dict, proxy: int) -> int:
+        return _client((f"10.0.0.{proxy}", 1)).post("/api/query", json={"question": "q?"}, headers=headers).status_code
+
+    for used in range(1, 6):
+        forged = {"X-Forwarded-For": f"6.6.6.{used}", "True-Client-IP": f"7.7.7.{used}"}
+        assert ask(visitor | forged, proxy=used) == 200
+        # /api/quota sees exactly what /api/query counted, through any proxy.
+        assert [remaining(visitor, proxy) for proxy in (1, 2, 3)] == [5 - used] * 3
+    assert ask(visitor, proxy=9) == 429
+
+    # Another visitor behind the same proxy has a quota of their own ...
+    assert remaining(other, proxy=1) == 5
+    # ... until the global budget (7) is used up: 5 + 2, then refused.
+    assert [ask(other, proxy=1) for _ in range(3)] == [200, 200, 503]
+    assert answer_fn.calls == 7
+
+
+@pytest.mark.parametrize("headers", [
+    [],
+    [("CF-Connecting-IP", "not-an-ip")],
+    [("CF-Connecting-IP", "203.0.113.7, 198.51.100.9")],
+    [("CF-Connecting-IP", "203.0.113.7"), ("CF-Connecting-IP", "203.0.113.7")],
+    [("X-Forwarded-For", "203.0.113.7")],
+])
+def test_unknown_identity_is_refused_before_quota_budget_and_paid_work(answer_fn, store, monkeypatch, headers) -> None:
+    monkeypatch.setattr(settings, "client_ip_header", "cf-connecting-ip")
+    limiter = RateLimiter(store, limit=5, window_s=DAY, global_limit=7)
+    app.dependency_overrides[get_rate_limiter] = lambda: limiter
+    with _client() as client:
+        responses = [client.post("/api/query", json={"question": "q?"}, headers=headers) for _ in range(10)]
+        quota = client.get("/api/quota", headers=headers)
+        health = client.get("/health", headers=headers)
+
+    assert {r.status_code for r in responses} == {503} and quota.status_code == 503
+    # No quota headers: the frontend then does not say "this attempt counted".
+    assert "RateLimit-Remaining" not in responses[0].headers
+    assert "203.0.113" not in responses[0].text and "connecting" not in responses[0].text.lower()
+    assert answer_fn.calls == 0                                        # no paid work
+    # Nothing was counted, for the visitor, a proxy, or everyone together.
+    assert limiter.status("203.0.113.7").remaining == limiter.status(CLIENT[0]).remaining == 5
+    assert store.peek(rate_limit.GLOBAL_KEY, 7, DAY, limiter.clock()).remaining == 7
+    assert health.status_code == 200                                   # independent of the identity
+
+
+def test_invalid_question_is_still_422_when_the_identity_is_unknown(answer_fn, monkeypatch) -> None:
+    monkeypatch.setattr(settings, "client_ip_header", "cf-connecting-ip")
+    assert _ask(_client(), question="   ").status_code == 422
+
+
 def test_concurrent_api_requests_cannot_bypass_the_limit(answer_fn) -> None:
     with _client() as client:
         barrier = threading.Barrier(12)

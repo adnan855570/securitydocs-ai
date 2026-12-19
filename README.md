@@ -137,12 +137,17 @@ Local use needs only the two API keys. Every variable is explained in [`backend/
 | `REDIS_URL` | blank | Address of the Redis-compatible store (secret) |
 | `GLOBAL_DAILY_QUERY_LIMIT` | `300` | Your limit for all visitors together, per rolling 24 hours |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000,...` | The exact `https://` address of the frontend |
-| `TRUSTED_PROXY_HOPS` | `0` | Number of trusted proxies; test it on the platform |
+| `CLIENT_IP_HEADER` | blank | `cf-connecting-ip` on Render, see below |
+| `TRUSTED_PROXY_HOPS` | `0` | `0` together with `CLIENT_IP_HEADER`; on other hosts the number of trusted proxies |
 | `API_DOCS_ENABLED` | `true` | `false` |
 | `NEXT_PUBLIC_API_BASE_URL` (frontend) | `http://127.0.0.1:8000` | The backend's `https://` address |
 | `ENABLE_HSTS` (frontend) | blank | `true` |
 
 Set production secrets in the hosting platform, never in a file. The frontend values are built in, so rebuild it after changing them. The backend container always listens on port 8000; the frontend follows `PORT` (default 3000).
+
+**Recognising visitors:** the quota counts per network address. Set `CLIENT_IP_HEADER` only on a host that guarantees this header; Render's public traffic passes through Cloudflare, which sets it and refuses forged ones. Requests over Render's private network skip that check, so run only trusted services there. If the header is missing or ambiguous, the API refuses the question with 503 instead of guessing. Acceptance testing of this setting in production is still pending. See [client identity](docs/security/CONTAINER_SECURITY.md#client-identity-on-render).
+
+`GLOBAL_DAILY_QUERY_LIMIT` limits the number of questions, not money. Set spending limits at the providers as well.
 
 ## Run with Docker
 
@@ -185,4 +190,4 @@ The remaining backend findings have no Debian fix yet. No reachable path was fou
 - [x] Frontend
 - [x] Security audit
 - [x] Docker validation and container hardening
-- [ ] Render deployment (prepared, not deployed)
+- [ ] Render deployment (running, final checks in progress)

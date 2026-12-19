@@ -1,17 +1,18 @@
-# Container security (Step 15C.1)
+# Container security (Steps 15C.1 and 15D.1)
 
-Checked on 2026-12-19. Nothing has been uploaded or deployed. Vulnerability data changes daily: scan again before every release.
+Checked on 2026-12-19. Backend 1.0.1 and the frontend run on Render; backend 1.0.2 exists only locally. Vulnerability data changes daily: scan again before every release.
 
 | Image | Base at runtime | User |
 |---|---|---|
-| Backend `ghcr.io/adnan855570/securitydocs-backend:1.0.1` | `python:3.12.16-slim-trixie` (Debian 13) | `app` (uid 999) |
+| Backend `ghcr.io/adnan855570/securitydocs-backend:1.0.2` | `python:3.12.16-slim-trixie` (Debian 13) | `app` (uid 999) |
 | Frontend `securitydocs-frontend:1.0.1` | `gcr.io/distroless/nodejs24-debian13:nonroot` (Node 24.24.0) | `nonroot` (uid 65532) |
 
 Every base image is pinned by SHA-256 digest in the Dockerfiles. These exact local images were both scanned and tested:
 
 | Image | ID | Size |
 |---|---|---|
-| Backend | `sha256:5c15fd8677a31098b66a3bf2a64872d01a3ce5e3fdc3d5814da3e3dd66d768c3` | 448 MB |
+| Backend 1.0.2 | `sha256:e5a077991b633660f0c0e01555be0972ab74320cedb553f846cd0171d35180b5` | 448 MB |
+| Backend 1.0.1 (used for the retrieval regression below) | `sha256:5c15fd8677a31098b66a3bf2a64872d01a3ce5e3fdc3d5814da3e3dd66d768c3` | 448 MB |
 | Frontend | `sha256:aa0c3a955a08296cfcf766e9d913cb1479954d0456bc791ee7d60b38dfd9ee31` | 298 MB |
 
 ## Docker Scout: before and after
@@ -22,6 +23,8 @@ Every base image is pinned by SHA-256 digest in the Dockerfiles. These exact loc
 | Backend | **after** | **2** | **3** | 7 | 27 | 1 | 40 |
 | Frontend | before | 2 | 40 | 30 | 46 | 0 | 118 |
 | Frontend | **after** | **0** | **0** | 0 | 8 | 0 | 8 |
+
+"After" is backend 1.0.1. Backend 1.0.2 has the same packages and exactly the same findings: only three application files changed.
 
 ## What changed
 
@@ -145,11 +148,51 @@ Debian also keeps a few old, disputed issues open as "unimportant" without a sco
 
 Render states that its services [run in unprivileged containers](https://render.com/blog/host-a-dev-environment-on-render-with-vs-code-and-tailscale). What exactly that restricts is not specified, so treat the third row as missing there.
 
+## Client identity on Render
+
+The question quota counts per visitor address. In production with backend 1.0.1, one visitor had more than one quota. Severity: medium. Backend 1.0.2 fixes this and is not deployed yet.
+
+### What is known
+
+| Kind | Statement |
+|---|---|
+| **Confirmed** | Identical `GET /api/quota` requests, without any forged header and on one connection, returned two different quotas at random (24 requests) |
+| **Confirmed** | Fake `X-Forwarded-For` values had no visible effect (84 shuffled requests in 6 variants, up to three fake addresses). Both endpoints use the same code |
+| **Confirmed** | A request that brings its own `CF-Connecting-IP` is refused at the edge with 403 (error 1000). A forged `True-Client-IP` is not refused |
+| **Inferred** | The app used the address of a changing Render proxy instead of the visitor's. The chosen addresses were not recorded, so this is not proven |
+| **Inferred** | Different visitors could share a quota. This was not tested from a second network |
+| **Not excluded** | Other ways to influence the old identity. Only the variants above were tried |
+
+### The fix
+
+`CLIENT_IP_HEADER=cf-connecting-ip` makes the app read the visitor's address from that one header and ignore all forwarding headers and the connection address. Addresses are grouped as before: IPv4 written as IPv6 counts as IPv4, and IPv6 counts per /64 network.
+
+- **Missing, invalid, repeated, or a list of addresses:** `/api/query` and `/api/quota` answer 503. Nothing is counted for the visitor or the global budget, and no paid call is made. It is 503 and not 400, because the visitor cannot cause or repair it. The log names the header, never an address.
+- **`/health` does not depend on the identity.** It stays 200 even when every question is refused, so also watch the 503 rate of `/api/quota`.
+- **Together with `TRUSTED_PROXY_HOPS` above 0,** the app refuses to start: two sources of identity would be ambiguous.
+- **No other header is accepted** as a value. The setting is off by default.
+
+### Why the header can be trusted here, and only here
+
+A header is only as trustworthy as the path it takes:
+
+- **Public requests:** [Render documents](https://render.com/articles/host-pocketbase-on-render) that Cloudflare adds `CF-Connecting-IP` and refuses requests that already contain it. The refusal was also tested.
+- **Private network:** Render also documents that requests between services in the same workspace and region bypass Cloudflare and can contain any value. Such a service could pretend to be any visitor. Only trusted services may run there.
+- **Assumption:** Render's servers cannot be reached publicly without passing Cloudflare. Cloudflare [recommends authenticating that connection](https://developers.cloudflare.com/fundamentals/reference/http-headers/) before relying on the header. Render operates it, so this project cannot check it.
+- **On any other host, leave the setting off.** Nobody checks the header there, and everyone can forge it.
+
+### Remaining limits
+
+- A visitor with both IPv4 and IPv6 can have two quotas. People behind one shared address have one together.
+- The global query budget still applies to everyone together. It limits the number of questions, not money: use spending limits at the providers.
+- **Do not go back to 1.0.1 if 1.0.2 fails:** that restores the problem. Suspend the backend until it is fixed.
+
 ## Verification
 
 | Check | Result |
 |---|---|
-| Backend tests inside the final image, no network, read-only | 690 passed |
+| Backend 1.0.2 tests inside the final image, no network, read-only | 741 passed |
+| Backend 1.0.2 with a real Redis and two server processes | 40 parallel requests of one visitor: exactly 5 accepted. 30 parallel visitors: the global budget held exactly. Requests without a valid identity: 503, nothing written to Redis |
 | Frontend lint, types, tests, build | Clean, 88 passed |
 | `pip check`, `pip-audit`, `npm audit` | No conflicts, no known vulnerabilities |
 | The five PDFs in the final image | All fingerprints match |

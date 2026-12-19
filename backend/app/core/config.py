@@ -76,7 +76,7 @@ class Settings(BaseSettings):
     # off (every entry expires immediately), and a limit of 0 blocks everyone.
     rate_limit_max_requests: int = Field(5, ge=1)
     rate_limit_window_seconds: int = Field(86_400, ge=1)
-    # Step 14: cost ceiling across ALL clients together, in the same rolling
+    # Step 14: limit on QUESTIONS (not money) for ALL clients together, in the same rolling
     # window (a sliding log, like the per-IP limit; not a calendar day). Many
     # IPs each using their own 5 queries can never exceed this. 0 = no ceiling.
     global_daily_query_limit: int = Field(300, ge=0)
@@ -91,6 +91,10 @@ class Settings(BaseSettings):
     # development). The production value must be verified against the hosting
     # provider's current documentation before deployment (Step 15).
     trusted_proxy_hops: int = Field(0, ge=0, le=10)
+    # Step 15D.1: read the visitor's address from this header instead (on Render:
+    # cf-connecting-ip). Safe ONLY where the host guarantees the header, see
+    # app/security/client_ip.py. Literal: headers that visitors can forge are refused.
+    client_ip_header: Literal["cf-connecting-ip"] | None = None
     # Browser origins allowed to call the API (comma-separated). Never "*".
     cors_allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     # Build the BM25 index and open the Pinecone index when the API starts,
@@ -119,6 +123,14 @@ class Settings(BaseSettings):
             if not _ORIGIN_PATTERN.fullmatch(origin):
                 raise ValueError(f"CORS origin must look like https://host[:port] with no path: {origin!r}")
         return value
+
+    @model_validator(mode="after")
+    def _one_source_of_client_identity(self) -> "Settings":
+        """Two ways to find the visitor's address would be ambiguous: allow one (Step 15D.1)."""
+        if self.client_ip_header and self.trusted_proxy_hops > 0:
+            raise ValueError("CLIENT_IP_HEADER and TRUSTED_PROXY_HOPS are alternatives: "
+                             "set TRUSTED_PROXY_HOPS=0 when CLIENT_IP_HEADER is used")
+        return self
 
     @model_validator(mode="after")
     def _refuse_unsafe_production(self) -> "Settings":
@@ -154,7 +166,7 @@ class Settings(BaseSettings):
         if _is_blank(self.pinecone_api_key):
             problems.append("PINECONE_API_KEY must be set")
         if self.global_daily_query_limit == 0:
-            problems.append("GLOBAL_DAILY_QUERY_LIMIT must be > 0 (cost ceiling)")
+            problems.append("GLOBAL_DAILY_QUERY_LIMIT must be > 0 (query budget for all visitors together)")
         if not self.cors_origins:
             problems.append("CORS_ALLOWED_ORIGINS must list the public frontend origin")
         for origin in self.cors_origins:
@@ -167,8 +179,9 @@ class Settings(BaseSettings):
         if self.app_env != "production":
             return []
         warnings = []
-        if self.trusted_proxy_hops == 0:
-            warnings.append("TRUSTED_PROXY_HOPS=0: behind a reverse proxy every user would share the proxy's IP")
+        if self.trusted_proxy_hops == 0 and not self.client_ip_header:
+            warnings.append("TRUSTED_PROXY_HOPS=0 and no CLIENT_IP_HEADER: behind a reverse proxy, "
+                            "visitors would be identified by the proxy's IP")
         if self.api_docs_enabled:
             warnings.append("API_DOCS_ENABLED=true: /docs, /redoc and /openapi.json are public")
         if self.redis_url is not None and not self.redis_url.get_secret_value().startswith("rediss://"):

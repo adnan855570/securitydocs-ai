@@ -14,11 +14,18 @@ Rules:
   the client and is never trusted.
   Example, N = 1:  "X-Forwarded-For: 6.6.6.6, 203.0.113.7"  ->  203.0.113.7
   (6.6.6.6 was typed by the client; 203.0.113.7 was added by our proxy).
+- client_ip_header = "cf-connecting-ip" (Step 15D.1): the visitor's address is in
+  this ONE header, and every forwarding header and the peer address are ignored.
+  This is a property of the DEPLOYMENT, not of the header: anyone can send a header
+  with this name. On Render it is trustworthy for public requests, because they pass
+  through Cloudflare, which sets the header and refuses requests that bring their own
+  (HTTP 403, error 1000). It is NOT checked on Render's private network: a service in
+  the same workspace and region could send any value. Elsewhere, leave it switched off.
+  If the header is missing or ambiguous, resolve_client_ip raises instead of guessing:
+  on Render the peer is a proxy, so using it could give one visitor several quotas and
+  let different visitors share one.
 - Run uvicorn with --no-proxy-headers so uvicorn does not rewrite the peer
   address itself: all proxy logic lives here.
-- The correct production value (and whether the host uses X-Forwarded-For or
-  another header) must be verified against the host's current documentation
-  before deployment (Step 15) and audited in Step 14. Nothing here assumes Render.
 
 IPv6: one user typically controls a whole /64 network, so IPv6 clients are
 grouped by their /64 prefix; otherwise rotating addresses would bypass the quota.
@@ -31,6 +38,10 @@ from starlette.requests import Request
 # Returned when no usable address exists; all such requests share one bucket
 # (stricter, never looser).
 UNKNOWN_CLIENT = "unknown"
+
+
+class ClientIdentityError(Exception):
+    """The configured client_ip_header is missing or ambiguous. The message contains no address."""
 
 
 def normalize_ip(value: str | None) -> str | None:
@@ -50,8 +61,20 @@ def normalize_ip(value: str | None) -> str | None:
     return str(address)
 
 
-def resolve_client_ip(request: Request, trusted_proxy_hops: int) -> str:
-    """The quota key of the client that sent `request` (see module docstring)."""
+def resolve_client_ip(request: Request, trusted_proxy_hops: int, client_ip_header: str | None = None) -> str:
+    """The quota key of the client that sent `request` (see module docstring).
+
+    Raises ClientIdentityError if client_ip_header is configured but unusable.
+    """
+    if client_ip_header:
+        # getlist returns one entry per header line: exactly one line is expected.
+        lines = request.headers.getlist(client_ip_header)
+        # A list such as "a, b" is not a valid address, so normalize_ip returns None for it.
+        client = normalize_ip(lines[0]) if len(lines) == 1 else None
+        if client is None:
+            raise ClientIdentityError(f"{client_ip_header}: expected one valid address in one line, "
+                                      f"got {len(lines)} line(s)")
+        return client
     # request.client is the TCP peer (None in some test/ASGI setups).
     peer = request.client.host if request.client else None
     if trusted_proxy_hops > 0:

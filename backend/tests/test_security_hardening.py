@@ -276,6 +276,9 @@ def _settings(**values) -> Settings:
     {"cors_allowed_origins": "http://localhost:3000/"},        # trailing slash never matches
     {"cors_allowed_origins": "https://ok.example,https://x.example/path"},
     {"app_env": "prod"},
+    {"client_ip_header": "x-forwarded-for"},                   # Step 15D.1: visitors can forge these two
+    {"client_ip_header": "true-client-ip"},
+    {"client_ip_header": "cf-connecting-ip", "trusted_proxy_hops": 1},   # two competing identity sources
 ])
 def test_dangerous_or_malformed_settings_are_rejected(values) -> None:
     with pytest.raises(ValidationError):
@@ -319,6 +322,18 @@ def test_safe_production_configuration_starts_and_warns_only_on_deliberate_choic
     warnings = _settings(**(SAFE_PRODUCTION | {"trusted_proxy_hops": 0, "api_docs_enabled": True,
                                                "redis_url": SecretStr("redis://h:6379/0")})).production_warnings()
     assert len(warnings) == 3
+
+
+def test_production_accepts_the_client_ip_header_only_without_proxy_hops() -> None:
+    by_header = SAFE_PRODUCTION | {"client_ip_header": "cf-connecting-ip"}
+    # 0 hops is correct with the header, so there is nothing to warn about.
+    assert _settings(**(by_header | {"trusted_proxy_hops": 0})).production_warnings() == []
+    with pytest.raises(ValidationError, match="TRUSTED_PROXY_HOPS"):
+        _settings(**(by_header | {"trusted_proxy_hops": 1}))
+
+
+def test_client_ip_header_is_off_by_default() -> None:
+    assert _settings().client_ip_header is None
 
 
 def test_development_keeps_convenient_defaults() -> None:
