@@ -36,7 +36,9 @@ ARG ENABLE_HSTS=
 ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL} \
     ENABLE_HSTS=${ENABLE_HSTS} \
     NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+# public/ is optional and currently empty, and Git does not store empty folders. Create it
+# if it is missing, so that the COPY in stage 3 also works in a fresh clone. Existing files stay.
+RUN mkdir -p public && npm run build
 
 # --- Stage 3: minimal runtime ---------------------------------------------------
 FROM ${RUNTIME_IMAGE} AS runtime

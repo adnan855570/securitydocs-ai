@@ -104,3 +104,18 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+  # Builds the image from the tracked files only, as a hosting platform does. This catches
+  # files that exist on a developer's computer but not in Git. Nothing is uploaded.
+  frontend-image:
+    name: Frontend Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the production image
+        run: docker build frontend
