@@ -62,6 +62,12 @@ All screenshots show the deployed application on 2026-12-19.
 
 ## Architecture
 
+### Animated Architecture Walkthrough
+
+https://github.com/user-attachments/assets/6bb598f1-79de-4103-a50d-1d757abe4649
+
+### System Architecture Diagram
+
 ```mermaid
 flowchart TB
     U["Browser"]
